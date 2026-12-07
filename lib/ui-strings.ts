@@ -10,15 +10,57 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  toolName: "Mashup Maker",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  brandTagline: "Mix two songs in your browser",
+  footerMadeWith: "Free, no account, nothing uploaded.",
+
+  // Drop decks
+  deckA: "Track A",
+  deckB: "Track B",
+  deckAHint: "The song that carries the mix",
+  deckBHint: "The song that joins in",
+  dropPrompt: "Drop an audio file here, or choose one",
+  changeTrack: "Change song",
+  removeTrack: "Remove",
+  reading: "Reading the audio…",
+  bpmLabel: "BPM",
+  keyLabel: "Key",
+  detectNote: "Detection looks uncertain for this file — the mix will still land on the beat.",
+  errorDecode: "That file would not open as audio. Try an MP3, WAV, M4A, OGG or FLAC.",
+  errorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+
+  // Primary action
+  primaryNotReady: "Add both songs",
+  primaryReady: "Blend these two songs",
+  primaryWorking: "Blending…",
+  freeNote: "Runs in your browser — your songs never leave your device.",
+
+  // Progress stages
+  stageBlend: "Matching the tempos and blending…",
+  stageEncode: "Encoding the MP3…",
+  progressLabel: "Blending progress",
+
+  // Result
+  resultHeading: "Your mashup",
+  resultEmptyHint: "Pick two songs above, then blend.",
+  play: "Play",
+  pause: "Pause",
+  playAria: "Play the mashup",
+  pauseAria: "Pause the mashup",
+  seekLabel: "Seek in the mashup",
+  download: "Download MP3",
+  downloadNote: "192 kbps MP3 · {duration}",
+  startOver: "Start over",
+
+  // Errors
+  errorGeneric: "Something went wrong while blending. Try two different files.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +70,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

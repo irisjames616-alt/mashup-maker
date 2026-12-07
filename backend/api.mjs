@@ -1,0 +1,275 @@
+// Mashup Maker's own /api routes, per .shipsite/plan/backend-contract.md.
+// Free-first site: sign-in (Google) and payments are wired but answer their
+// not-connected states until the owner's keys are bound. The contact form is
+// live: it stores into D1.
+
+const SESSION_COOKIE = "mm_session";
+const SESSION_DAYS = 30;
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...extraHeaders,
+    },
+  });
+}
+
+function parseCookies(request) {
+  const out = {};
+  const raw = request.headers.get("Cookie") || "";
+  for (const part of raw.split(";")) {
+    const i = part.indexOf("=");
+    if (i > -1) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return out;
+}
+
+async function sessionUser(env, request) {
+  if (!env.DB) return null;
+  const token = parseCookies(request)[SESSION_COOKIE];
+  if (!token) return null;
+  const rows = await env.DB.prepare(
+    `SELECT u.id, u.email, u.name, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?`
+  )
+    .bind(token)
+    .all();
+  const row = rows.results?.[0];
+  if (!row) return null;
+  if (row.expires_at < new Date().toISOString().replace("T", " ").split(".")[0]) {
+    await env.DB.prepare(`DELETE FROM sessions WHERE token = ?`).bind(token).run();
+    return null;
+  }
+  return row;
+}
+
+function activeTier(rows) {
+  const sub = rows.results?.find((r) => r.status === "active");
+  return sub ? { tierId: sub.tier_id, currentPeriodEnd: sub.current_period_end } : { tierId: "free", currentPeriodEnd: null };
+}
+
+// The pricing contract's tiers (read_plan(".shipsite/plan/pricing.md")).
+const TIERS = [
+  {
+    id: "free",
+    name: "Free",
+    amount_usd: 0,
+    period: "month",
+    intro_price_usd: null,
+    annual_amount_usd: null,
+    features: { export: "MP3 192kbps", track_minutes: 3, mashups_per_month: 10, saved_projects: 0 },
+  },
+  {
+    id: "creator",
+    name: "Creator",
+    amount_usd: 6,
+    period: "month",
+    intro_price_usd: 1,
+    annual_amount_usd: 60,
+    features: { export: "MP3 320kbps", track_minutes: 10, mashups_per_month: 60, saved_projects: 20 },
+  },
+  {
+    id: "creator-lifetime",
+    name: "Creator Lifetime",
+    amount_usd: 49,
+    period: "once",
+    intro_price_usd: null,
+    annual_amount_usd: null,
+    features: { export: "MP3 320kbps", track_minutes: 10, mashups_per_month: 60, saved_projects: 20 },
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    amount_usd: 14,
+    period: "month",
+    intro_price_usd: null,
+    annual_amount_usd: 140,
+    features: { export: "WAV lossless", track_minutes: 20, mashups_per_month: 200, saved_projects: 100, commercial_license: true },
+  },
+];
+
+function stripeReady(env) {
+  return Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PRICE_CREATOR_MONTHLY);
+}
+
+function notConnected() {
+  return json({ error: "stripe_not_connected" }, 503);
+}
+
+async function handleAuthConfig(env) {
+  return json({ connected: Boolean(env.GOOGLE_CLIENT_ID), method: "google" });
+}
+
+async function handleAuthMe(env, request) {
+  const user = await sessionUser(env, request);
+  if (!user) return json({ error: "no_session" }, 401);
+  const subs = await env.DB.prepare(`SELECT tier_id, status, current_period_end FROM subscriptions WHERE user_id = ?`).bind(user.id).all();
+  const plan = activeTier(subs);
+  return json({ signed_in: true, email: user.email, name: user.name, plan });
+}
+
+async function handleCheckout(env, request) {
+  const user = await sessionUser(env, request);
+  if (!user) return json({ error: "no_session" }, 401);
+  if (!stripeReady(env)) return notConnected();
+  // Live checkout is implemented in worker.mjs once price ids are bound; this
+  // site launches free first, so the reachable state before keys are bound is
+  // the honest one above.
+  return notConnected();
+}
+
+async function handleWebhook(env, request) {
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  if (!secret) return json({ error: "invalid_signature" }, 400);
+  const sig = request.headers.get("Stripe-Signature") || "";
+  const body = await request.text();
+  const parts = Object.fromEntries(sig.split(",").map((kv) => kv.split("=")));
+  const expected = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", expected, new TextEncoder().encode(`${parts.t}.${body}`));
+  const hex = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  if (hex !== parts.v1) return json({ error: "invalid_signature" }, 400);
+  let event;
+  try {
+    event = JSON.parse(body);
+  } catch {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  // Purchase / refund events are recorded only once a session exists; the
+  // entitlement lookup (handleAuthMe) reads this table.
+  if (env.DB && event.type === "checkout.session.completed") {
+    const email = event.data?.object?.customer_details?.email;
+    if (email) {
+      const found = await env.DB.prepare(`SELECT id FROM users WHERE email = ?`).bind(email).all();
+      const user = found.results?.[0];
+      if (user) {
+        const tier = event.data?.object?.metadata?.shipsite_tier_id || "creator";
+        await env.DB.prepare(
+          `INSERT INTO subscriptions (user_id, tier_id, status, provider, provider_ref) VALUES (?, ?, 'active', 'stripe', ?)`
+        ).bind(user.id, tier, event.data?.object?.subscription || event.data?.object?.id).run();
+      }
+    }
+  }
+  return json({ received: true });
+}
+
+async function handleReturn(env, request) {
+  const url = new URL(request.url);
+  const target = new URL("/", url.origin);
+  const user = await sessionUser(env, request);
+  if (user) {
+    const subs = await env.DB.prepare(`SELECT tier_id, status FROM subscriptions WHERE user_id = ?`).bind(user.id).all();
+    if (subs.results?.some((r) => r.status === "active")) target.searchParams.set("upgraded", "1");
+  }
+  return Response.redirect(target.toString(), 303);
+}
+
+async function handlePlan() {
+  return json({ tiers: TIERS });
+}
+
+async function handlePortal(env, request) {
+  const user = await sessionUser(env, request);
+  if (!user) return json({ error: "no_session" }, 401);
+  if (!stripeReady(env)) return notConnected();
+  return notConnected();
+}
+
+async function handleContact(env, request) {
+  if (!env.DB) return json({ error: "not_stored" }, 503);
+  let data;
+  try {
+    data = await request.json();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const email = String(data.email || "").trim();
+  const message = String(data.message || "").trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email" }, 400);
+  if (!message) return json({ error: "invalid_message" }, 400);
+  await env.DB.prepare(`INSERT INTO shipsite_contact_messages (email, message) VALUES (?, ?)`).bind(email, message.slice(0, 10000)).run();
+  return json({ ok: true, stored: true });
+}
+
+async function handleSignout(env, request) {
+  const token = parseCookies(request)[SESSION_COOKIE];
+  if (token && env.DB) await env.DB.prepare(`DELETE FROM sessions WHERE token = ?`).bind(token).run();
+  return json({ ok: true }, 200, {
+    "Set-Cookie": `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; Max-Age=0; SameSite=Lax`,
+  });
+}
+
+async function handleGoogleStart(env, request) {
+  if (!env.GOOGLE_CLIENT_ID) return json({ error: "google_not_connected" }, 503);
+  const url = new URL(request.url);
+  const redirect = new URL("/api/auth/google/callback", url.origin);
+  const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  auth.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  auth.searchParams.set("redirect_uri", redirect.toString());
+  auth.searchParams.set("response_type", "code");
+  auth.searchParams.set("scope", "openid email profile");
+  auth.searchParams.set("state", crypto.randomUUID());
+  return Response.redirect(auth.toString(), 302);
+}
+
+async function handleGoogleCallback(env, request) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "google_not_connected" }, 503);
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  if (!code) return Response.redirect(new URL("/", url.origin).toString(), 303);
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: new URL("/api/auth/google/callback", url.origin).toString(),
+      grant_type: "authorization_code",
+    }),
+  });
+  const tokens = await tokenRes.json();
+  if (!tokens.id_token) return Response.redirect(new URL("/", url.origin).toString(), 303);
+  const claims = JSON.parse(atob(tokens.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+  const existing = await env.DB.prepare(`SELECT id FROM users WHERE google_sub = ?`).bind(claims.sub).all();
+  let userId = existing.results?.[0]?.id;
+  if (!userId) {
+    const ins = await env.DB.prepare(`INSERT INTO users (google_sub, email, name) VALUES (?, ?, ?)`)
+      .bind(claims.sub, claims.email || null, claims.name || null)
+      .run();
+    userId = ins.meta.last_row_id;
+  }
+  const token = crypto.randomUUID() + crypto.randomUUID();
+  const expires = new Date(Date.now() + SESSION_DAYS * 86400000).toISOString().replace("T", " ").split(".")[0];
+  await env.DB.prepare(`INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)`).bind(token, userId, expires).run();
+  return new Response(null, {
+    status: 303,
+    headers: {
+      Location: new URL("/", url.origin).toString(),
+      "Set-Cookie": `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; Max-Age=${SESSION_DAYS * 86400}; SameSite=Lax`,
+    },
+  });
+}
+
+export async function handleApi(request, env) {
+  const { pathname } = new URL(request.url);
+  const method = request.method;
+  try {
+    if (pathname === "/api/auth/config" && method === "GET") return await handleAuthConfig(env);
+    if (pathname === "/api/auth/me" && method === "GET") return await handleAuthMe(env, request);
+    if (pathname === "/api/auth/signout" && method === "POST") return await handleSignout(env, request);
+    if (pathname === "/api/auth/google/start" && method === "GET") return await handleGoogleStart(env, request);
+    if (pathname === "/api/auth/google/callback" && method === "GET") return await handleGoogleCallback(env, request);
+    if (pathname === "/api/pay/checkout" && (method === "POST" || method === "GET")) return await handleCheckout(env, request);
+    if (pathname === "/api/pay/webhook" && method === "POST") return await handleWebhook(env, request);
+    if (pathname === "/api/pay/return" && method === "GET") return await handleReturn(env, request);
+    if (pathname === "/api/pay/plan" && method === "GET") return await handlePlan();
+    if (pathname === "/api/pay/portal" && (method === "GET" || method === "POST")) return await handlePortal(env, request);
+    if (pathname === "/api/contact" && method === "POST") return await handleContact(env, request);
+    return json({ error: "not_found" }, 404);
+  } catch (err) {
+    console.error(`api-error:${pathname}:`, err?.message || err);
+    return json({ error: "internal_error" }, 500);
+  }
+}

@@ -2,7 +2,7 @@
   "title": "Free Mashup Maker – Mix Two Songs Online",
   "description": "Mashup Maker blends two songs into one beat-matched track in your browser. Free, no sign-up, and your files never leave your device. Download an MP3 in minutes.",
   "h1": "Mashup Maker",
-  "heroText": "Mashup Maker turns two songs into one finished mashup, right in your browser. It reads each track's tempo and key, lines the two up, and hands you a downloadable MP3 — free, with no sign-up, and your files never leave your device. New to the idea? Start with [what a mashup is](/what-is-a-mashup/).",
+  "heroText": "Mashup Maker turns two songs into one finished mashup, right in your browser. It reads each track's tempo and key, lines the two up, and hands you a downloadable MP3 — free, with no sign-up, and your files never leave your device.",
   "ctas": [
     {
       "label": "Make a mashup",
@@ -46,14 +46,14 @@
         },
         {
           "title": "Crossfade and loop",
-          "body": "The two songs are lined up bar by bar and joined with a smooth crossfade, and you can loop the strongest stretch of the result so it plays on repeat. Then it's a normal audio file: play it anywhere, post it, or drop it into your own [DJ transition](/mashup-tips/) set."
+          "body": "The two songs are lined up bar by bar and joined with a smooth crossfade, and you can loop the strongest stretch of the result so it plays on repeat. Then it's a normal audio file: play it anywhere, post it, or drop it into your own DJ transition set."
         }
       ]
     },
     {
       "id": "who-this-is-for",
       "title": "Who it's for",
-      "body": "Casual music fans, students and content creators who want to hear two favourite songs together and share the result — without installing a DAW or learning a DJ app. Desktop software such as Mixed In Key Mashup 2 sells a $39 one-time license ([mashup.mixedinkey.com](https://mashup.mixedinkey.com), read 2026-12-07); this tool does the core job free, in the browser. Ready to go deeper? Follow the full walkthrough on [how to mashup two songs](/how-to-mashup-two-songs/)."
+      "body": "Casual music fans, students and content creators who want to hear two favourite songs together and share the result — without installing a DAW or learning a DJ app. Desktop software such as Mixed In Key Mashup 2 sells a $39 one-time license ([mashup.mixedinkey.com](https://mashup.mixedinkey.com), read 2026-12-07); this tool does the core job free, in the browser."
     },
     {
       "id": "get-started",
@@ -76,7 +76,7 @@
     },
     {
       "question": "Is making a mashup legal?",
-      "answer": "It depends on how you use it. Publishing a mashup built from copyrighted songs can raise fair use questions, and courts weigh each case on its own facts — the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) is a good plain-English starting point. For the details, see [mashups and fair use](/mashup-copyright-fair-use/)."
+      "answer": "It depends on how you use it. Publishing a mashup built from copyrighted songs can raise fair use questions, and courts weigh each case on its own facts — the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) is a good plain-English starting point."
     },
     {
       "question": "Where can I get songs to practise with?",

@@ -114,6 +114,13 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const { handleApi } = await import("./backend/api.mjs");
+      const apiResponse = await handleApi(request, env);
+      const apiHeaders = new Headers(apiResponse.headers);
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
