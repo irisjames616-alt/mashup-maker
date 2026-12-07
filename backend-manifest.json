@@ -1,0 +1,21 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "authEnabled": false,
+  "backendMode": "WORKER_REQUIRED",
+  "routes": [
+    { "path": "/api/health", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["ok"] },
+    { "path": "/api/auth/config", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/auth/me", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/auth/signout", "method": "POST", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/auth/google/start", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/auth/google/callback", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/checkout", "method": "POST", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/webhook", "method": "POST", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/return", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/plan", "method": "GET", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/pay/status", "method": "GET", "implementation": "handler", "samples": [{}], "responseKeys": ["keysBound", "mode", "plan"] },
+    { "path": "/api/pay/portal", "method": "POST", "implementation": "handler", "samples": [{}] },
+    { "path": "/api/contact", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": { "email": "smoke@example.com", "message": "Backend behavior smoke probe." } } }] },
+    { "path": "/api/_site/events", "method": "POST", "implementation": "handler", "samples": [{ "request": { "body": { "name": "page_view", "path": "/smoke", "props": {} } } }], "responseKeys": ["ok", "id"] }
+  ]
+}

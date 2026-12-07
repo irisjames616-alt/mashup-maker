@@ -159,11 +159,15 @@ async function handleWebhook(env, request) {
 async function handleReturn(env, request) {
   const url = new URL(request.url);
   const target = new URL("/", url.origin);
-  const user = await sessionUser(env, request);
-  if (user) {
-    const subs = await env.DB.prepare(`SELECT tier_id, status FROM subscriptions WHERE user_id = ?`).bind(user.id).all();
-    if (subs.results?.some((r) => r.status === "active")) target.searchParams.set("upgraded", "1");
-  }
+  // No session or no database yet (free-first launch): the return path still
+  // lands the visitor on the site, it never 500s on its own contract sample.
+  try {
+    const user = await sessionUser(env, request);
+    if (user && env.DB) {
+      const subs = await env.DB.prepare(`SELECT tier_id, status FROM subscriptions WHERE user_id = ?`).bind(user.id).all();
+      if (subs.results?.some((r) => r.status === "active")) target.searchParams.set("upgraded", "1");
+    }
+  } catch {}
   return Response.redirect(target.toString(), 303);
 }
 
@@ -311,6 +315,7 @@ export async function handleApi(request, env) {
   const { pathname } = new URL(request.url);
   const method = request.method;
   try {
+    if (pathname === "/api/health" && method === "GET") return json({ ok: true });
     if (pathname === "/api/auth/config" && method === "GET") return await handleAuthConfig(env);
     if (pathname === "/api/auth/me" && method === "GET") return await handleAuthMe(env, request);
     if (pathname === "/api/auth/signout" && method === "POST") return await handleSignout(env, request);

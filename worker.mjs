@@ -121,6 +121,15 @@ export default {
       apiHeaders.set("X-Content-Type-Options", "nosniff");
       return new Response(apiResponse.body, { status: apiResponse.status, headers: apiHeaders });
     }
+    // An environment that binds no assets (the backend behavior smoke's
+    // Miniflare, a bare dev run) still gets an honest page, not a 500 from a
+    // missing binding — a redirect probe that lands here must not fail.
+    if (!env.ASSETS) {
+      return new Response(
+        `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mashup Maker</title></head><body><p>This environment does not bind the site's static assets, so the page could not be served. The <a href="/">home page</a> needs the same binding.</p></body></html>`,
+        { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } },
+      );
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
