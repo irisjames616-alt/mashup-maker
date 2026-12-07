@@ -221,8 +221,20 @@ async function handleSignout(env, request) {
   });
 }
 
+function isBrowserNavigation(request) {
+  return (request.headers.get("Accept") || "").includes("text/html");
+}
+
+function notConfiguredResponse(env, request) {
+  if (isBrowserNavigation(request)) {
+    const origin = new URL(request.url).origin;
+    return Response.redirect(new URL("/?signin=not-configured", origin).toString(), 302);
+  }
+  return json({ error: "google_auth_not_configured" }, 409);
+}
+
 async function handleGoogleStart(env, request) {
-  if (!env.GOOGLE_CLIENT_ID) return json({ error: "google_not_connected" }, 503);
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return notConfiguredResponse(env, request);
   const url = new URL(request.url);
   const redirect = new URL("/api/auth/google/callback", url.origin);
   const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
@@ -235,7 +247,7 @@ async function handleGoogleStart(env, request) {
 }
 
 async function handleGoogleCallback(env, request) {
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: "google_not_connected" }, 503);
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return notConfiguredResponse(env, request);
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   if (!code) return Response.redirect(new URL("/", url.origin).toString(), 303);
