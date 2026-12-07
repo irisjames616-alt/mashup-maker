@@ -62,6 +62,7 @@ const primary = {
   pauseAria: "Pause the mashup",
   seekLabel: "Seek in the mashup",
   download: "Download MP3",
+  comingSoon: "Paid plans are coming soon",
   downloadNote: "192 kbps MP3 · {duration}",
   startOver: "Start over",
 

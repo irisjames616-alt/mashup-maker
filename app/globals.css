@@ -151,7 +151,7 @@ body {
 /* Skip link */
 .mm-skip {
   position: absolute;
-  left: 16px; top: -48px;
+  left: 24px; top: -48px;
   z-index: 60;
   background: var(--accent);
   color: var(--ink-on-accent);
@@ -162,6 +162,9 @@ body {
   transition: top 0.15s ease;
 }
 .mm-skip:focus { top: 12px; }
+@media (min-width: 1168px) {
+  .mm-skip { left: calc(50% - var(--mm-content) / 2 + 24px); }
+}
 
 /* Header */
 .mm-header {
@@ -241,10 +244,10 @@ body {
 }
 
 /* Hero */
+/* The hero, tool band and sections are plain bands; the .container inside
+   each sets the shared content edge (1120px + 24px) for the whole page. */
 .mm-hero {
-  max-width: var(--mm-content);
-  margin: 0 auto;
-  padding: 56px 24px 32px;
+  padding: 56px 0 32px;
 }
 .mm-hero h1 {
   font-family: var(--font-display), sans-serif;
@@ -265,9 +268,7 @@ body {
 
 /* Tool band */
 .mm-toolband {
-  max-width: var(--mm-content);
-  margin: 0 auto;
-  padding: 0 24px 56px;
+  padding: 0 0 56px;
 }
 .mm-tool {
   background: var(--surface);
@@ -542,13 +543,11 @@ body {
 }
 .mm-download:hover { filter: brightness(1.08); }
 .mm-download-note { color: var(--text-quiet); font-size: 14px; margin: 0; }
+.mm-tier-soon { color: var(--text-quiet); font-size: 14px; margin: 0; }
 .mm-result-summary { color: var(--text-quiet); font-size: 14px; margin: 10px 0 0; }
 
 /* Sections below the tool */
 .mm-sections {
-  max-width: var(--mm-content);
-  margin: 0 auto;
-  padding: 0 24px;
   display: flex;
   flex-direction: column;
   gap: 72px;

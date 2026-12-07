@@ -124,14 +124,9 @@ export default function PricingPage() {
                   <p className="mm-tier-body">{richText(tier.body)}</p>
                   {tier.cta &&
                     (tier.cta.checkout ? (
-                      <a
-                        className="mm-primary mm-tier-cta"
-                        href={`/api/pay/checkout?plan=${tier.cta.checkout}`}
-                        data-shipsite-checkout
-                        data-product={tier.cta.checkout}
-                      >
-                        {tier.cta.label}
-                      </a>
+                      // The site launches free first: payments are not connected,
+                      // so paid plans show as coming soon with nothing to buy today.
+                      <p className="mm-tier-soon">{t.comingSoon}</p>
                     ) : (
                       <Link className="mm-secondary mm-tier-cta" href={tier.cta.href}>
                         {tier.cta.label}
