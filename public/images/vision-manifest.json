@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07T13:31:20.458Z",
+  "assets": {
+    "/images/bedroom-listener.png": {
+      "path": "/images/bedroom-listener.png",
+      "width": 1698,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A young person in a hoodie sits cross-legged on a bed with floral sheets, adjusting headphones while looking at an open Asus laptop; a wardrobe stands in the background.",
+      "subjectTags": [
+        "bedroom",
+        "headphones",
+        "laptop",
+        "listening",
+        "person",
+        "bed"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T13:31:20.458Z",
+      "sourceEtag": "51004e43b1a0678add24b45bb0c49a80"
+    },
+    "/images/desk-notebook.png": {
+      "path": "/images/desk-notebook.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An open spiral notebook with handwritten pages, a black pen, a coffee cup printed with 1963, and a small toy car on a wooden desk with a blurred brick background.",
+      "subjectTags": [
+        "notebook",
+        "coffee",
+        "pen",
+        "desk",
+        "handwriting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T13:31:20.458Z",
+      "sourceEtag": "4c21e440ce60707f88dd3bd83d8d33dd"
+    },
+    "/images/desk-speakers.png": {
+      "path": "/images/desk-speakers.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A small white desktop speaker sits beside an open laptop and a dark tablet on a glossy white desk, lit by a warm lamp with an espresso cup nearby.",
+      "subjectTags": [
+        "desk",
+        "speaker",
+        "laptop",
+        "warm-light",
+        "tablet",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T13:31:20.458Z",
+      "sourceEtag": "3b1bc269ef7dff91ace077ca028c504b"
+    },
+    "/images/dj-controller-hands.png": {
+      "path": "/images/dj-controller-hands.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand moving a fader on a small mixing controller with red and white fader caps and printed channel markings.",
+      "subjectTags": [
+        "hands",
+        "mixer",
+        "faders",
+        "dj",
+        "close-up",
+        "audio-gear"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T13:31:20.458Z",
+      "sourceEtag": "aef79827bf19e9080ab8e6c1fb3b3e9a"
+    },
+    "/images/hero-studio.png": {
+      "path": "/images/hero-studio.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A man works on music production at a desk in a dim attic bedroom at night, using a laptop and a small keyboard controller, with studio monitors and a lit pendant lamp nearby.",
+      "subjectTags": [
+        "bedroom",
+        "music-production",
+        "laptop",
+        "studio-monitors",
+        "night",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T13:31:20.458Z",
+      "sourceEtag": "7b2035574d504dd29f8f9c6073790627"
+    },
+    "/images/listener-phone.png": {
+      "path": "/images/listener-phone.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A man wearing sunglasses and a scarf sits outdoors holding a phone with a white wired earbud in one ear, green trees in the background.",
+      "subjectTags": [
+        "person",
+        "earbud",
+        "phone",
+        "music",
+        "outdoors",
+        "listening"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T13:31:20.458Z",
+      "sourceEtag": "b6ca805ff2638730bff6977f65f95d11"
+    },
+    "/images/studio-monitors-pricing.png": {
+      "path": "/images/studio-monitors-pricing.png",
+      "width": 1880,
+      "height": 1251,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A home studio desk with two monitor speakers, a monitor displaying a DAW arrangement, a second dark monitor, a tablet, laptop, keyboard, audio interfaces and acoustic paneling.",
+      "subjectTags": [
+        "studio",
+        "monitors",
+        "desk",
+        "laptop",
+        "audio equipment",
+        "daw"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T13:31:20.458Z",
+      "sourceEtag": "8835b6c50df6da4e0b4cce9ed2e2bc45"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-07T13:31:20.458Z"
+  }
+}

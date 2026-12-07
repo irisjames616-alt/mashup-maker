@@ -1,0 +1,42 @@
+{
+  "title": "Privacy Policy – Mashup Maker",
+  "description": "How Mashup Maker handles the data you give it: account details, uploaded songs, payment processing through Stripe, and how to have your data deleted.",
+  "h1": "Privacy policy",
+  "heroText": "This page explains what Mashup Maker collects, what it does with your songs, and how to have it deleted. It is written to be read, not to be escaped from.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "We keep the smallest set of data the service needs to work.",
+      "items": [
+        {
+          "title": "Account data",
+          "body": "If you sign in, we store your email address so you can return to your plan and your saved projects. Without an account, nothing about you is stored."
+        },
+        {
+          "title": "Your audio",
+          "body": "Songs you upload are processed to make your mashup and are not published, shared or used to train anything. Saved projects keep only what you choose to save."
+        },
+        {
+          "title": "Payment data",
+          "body": "Card details never reach us. Payments run through Stripe, which handles them under its own privacy policy; we receive only the payment status and the plan it belongs to."
+        },
+        {
+          "title": "Basic usage data",
+          "body": "We keep ordinary server logs for security and to fix problems. They are not sold and not used to build advertising profiles."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "You can delete your account from the account page, which removes your saved projects. For anything else, including a copy of your data or a full deletion request, write to us through the contact form and we will handle it directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy policy"
+  }
+}

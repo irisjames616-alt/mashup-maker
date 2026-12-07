@@ -1,0 +1,16 @@
+{
+  "name": "Mashup Maker",
+  "short_name": "Mashup Maker",
+  "description": "Make a beat-matched mashup from two songs right in your browser. Free, no sign-up, no queue — your files never leave your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#10241c",
+  "theme_color": "#10241c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/bedroom-listener.png",
+    "/images/desk-notebook.png",
+    "/images/desk-speakers.png",
+    "/images/dj-controller-hands.png",
+    "/images/hero-studio.png",
+    "/images/listener-phone.png",
+    "/images/studio-monitors-pricing.png",
+    "/images/vision-manifest.json",
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-creator.svg",
+    "/images/entities/plan-creator-lifetime.svg",
+    "/images/entities/plan-pro.svg"
+  ],
+  "missing": []
+}

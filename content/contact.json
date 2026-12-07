@@ -1,0 +1,42 @@
+{
+  "title": "Contact – Mashup Maker",
+  "description": "Reach Mashup Maker through the message form: a mashup result that sounds wrong, a billing question, a privacy or deletion request, or a missing feature.",
+  "h1": "Contact us",
+  "heroText": "Write to us with the message form on this page. A person reads every message. Tell us what you were doing and what you expected, and we can usually sort it in one reply.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "The more precise your message, the faster the fix.",
+      "items": [
+        {
+          "title": "A result that sounds off",
+          "body": "Name the two songs, the section where it goes wrong — the crossfade, the beat matching, a key clash — and what you expected to hear. That is usually enough for us to reproduce it."
+        },
+        {
+          "title": "Billing and plans",
+          "body": "The email on the account, the date and amount of the charge, and what happened. For money back, see the [refund policy](/refund-policy/) first so your message has what we need."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Say what you want removed: your account, saved projects, or everything. We confirm in writing once it is done."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell us the job you were trying to finish, not just the control you looked for. Real use cases decide what gets built next."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot clear rights to a song, tell you whether your mashup is legally protected, or give legal advice on fair use. We also cannot debug third-party software or recover projects that were never saved."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact"
+  }
+}

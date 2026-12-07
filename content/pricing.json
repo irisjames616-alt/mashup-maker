@@ -1,0 +1,145 @@
+{
+  "title": "Pricing – Mashup Maker Plans",
+  "description": "Mashup Maker plans: a free browser mixer, Creator from $6/month with a $1 first month, and Pro for longer tracks and lossless export. Cancel anytime.",
+  "h1": "Mashup Maker pricing",
+  "heroText": "Mashup Maker plans are for people who keep mixing two songs into finished tracks: a few mashups a month or a batch for a set, a podcast intro or a wedding first dance. Pick the plan by how long your songs run and how you want the result.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every plan uses the same mixer. The plans differ in how many mashups you can make, how long each song can run, and what you get back as a file.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "For a first try. Load two songs, hear the crossfade, and keep what the browser tool gives you at no cost. Its limits are shown right in the tool."
+        },
+        {
+          "title": "Creator — $1 for your first month, then $6/month",
+          "body": "Regular price $6.00. New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects."
+        },
+        {
+          "title": "Creator yearly — $5/month",
+          "body": "The same Creator plan billed once: $60 a year instead of $72. Save 17%. Same 60 mashups per month, 10-minute songs, MP3 export and 20 saved projects."
+        },
+        {
+          "title": "Creator Lifetime — $49 once",
+          "body": "Pay once, keep the Creator limits for good: 60 mashups per month, 10-minute songs, MP3 320 kbps export, 20 saved projects. No renewals."
+        },
+        {
+          "title": "Pro — $14/month",
+          "body": "For longer sources and cleaner results: 200 mashups per month, songs up to 20 minutes, WAV lossless plus MP3 320 kbps export, 100 saved projects."
+        },
+        {
+          "title": "Pro yearly — $11.67/month",
+          "body": "Pro billed once a year: $140 instead of $168. Save 17%. Same 200 mashups, 20-minute songs, WAV and MP3 export, 100 saved projects."
+        }
+      ],
+      "table": {
+        "columns": [
+          "Plan",
+          "Price",
+          "Mashups / month",
+          "Song length",
+          "Export",
+          "Saved projects"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "Tool's free limits",
+              "Browser tool limit",
+              "Browser tool format",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Creator",
+              "$6/month or $60/year",
+              "60",
+              "10 min",
+              "MP3 320 kbps",
+              "20"
+            ],
+            "status": "working",
+            "recordKey": "plan-creator",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Creator Lifetime",
+              "$49 once",
+              "60",
+              "10 min",
+              "MP3 320 kbps",
+              "20"
+            ],
+            "status": "working",
+            "recordKey": "plan-creator-lifetime",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Pro",
+              "$14/month or $140/year",
+              "200",
+              "20 min",
+              "WAV lossless + MP3 320 kbps",
+              "100"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "compare-note",
+      "title": "What separates the plans",
+      "body": "Only the four columns in the table above differ between plans. The mixing itself — beat matching, key detection, the crossfade — is identical on every plan, and every paid plan can export MP3."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does the $1 first month include?",
+      "answer": "Everything in Creator for your first month: 60 mashups, songs up to 10 minutes, MP3 320 kbps export and 20 saved projects, for $1. It applies to new customers only. After the first month the plan renews at $6/month, and you can cancel before that happens."
+    },
+    {
+      "question": "Do the plans change how the mashup sounds, or only the limits?",
+      "answer": "The mixing engine is the same on every plan: beat matching, key detection and the crossfade work identically whether you pay or not. Plans change how many mashups you can make each month, how long each song can run, the file format you export, and how many projects are saved."
+    },
+    {
+      "question": "Monthly or yearly — which should I pick?",
+      "answer": "Both Creator plans carry the same limits. Monthly suits someone trying the paid plan for a project or two. Yearly bills $60 once instead of $72 over twelve months, so it becomes the cheaper choice once you expect to keep mixing past about ten months — three months on the monthly plan costs far less than $60."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes, any time, from your account. Cancelling stops the next charge and keeps your plan active until the end of the period you have already paid for. Saved projects stay available on the free tool within its limits."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Cancel first, then write to us through the contact form if a charge went wrong: tell us which charge, when, and why. Our [refund and cancellation policy](/refund-policy/) explains what we check and what we return."
+    },
+    {
+      "question": "Is there still a free option?",
+      "answer": "Yes. The [free browser tool](/) mixes two songs at no cost and needs no account to start. Paid plans exist for people who hit its limits on mashups per month, song length or export format."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Mashup Maker pricing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker"
+    }
+  }
+}
