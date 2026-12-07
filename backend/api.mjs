@@ -285,6 +285,28 @@ async function handleGoogleCallback(env, request) {
   });
 }
 
+// The site's event record (owner-accounts.md "Events"): one row per reported
+// visit or key action. Accepts { name, path, props } from lib/track.ts.
+async function handleEvents(env, request) {
+  if (!env.DB) return json({ ok: false, error: "no_database" }, 503);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad_json" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name.slice(0, 100) : "";
+  if (!name) return json({ error: "missing_name" }, 400);
+  const path = typeof body?.path === "string" ? body.path.slice(0, 512) : null;
+  const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props) : null;
+  const id = `evt_${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  const occurredAt = new Date().toISOString();
+  await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)`)
+    .bind(id, name, path, props, occurredAt)
+    .run();
+  return json({ ok: true, id });
+}
+
 export async function handleApi(request, env) {
   const { pathname } = new URL(request.url);
   const method = request.method;
@@ -301,6 +323,7 @@ export async function handleApi(request, env) {
     if (pathname === "/api/pay/status" && method === "GET") return handlePayStatus(env, request);
     if (pathname === "/api/pay/portal" && (method === "GET" || method === "POST")) return await handlePortal(env, request);
     if (pathname === "/api/contact" && method === "POST") return await handleContact(env, request);
+    if (pathname === "/api/_site/events" && method === "POST") return await handleEvents(env, request);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     console.error(`api-error:${pathname}:`, err?.message || err);

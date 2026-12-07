@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { track } from "../../lib/track";
 import type { SiteConfig } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
 
@@ -30,6 +31,11 @@ export function SiteHeader({
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  // A page_view is reported when the page is shown, never on load of anything else.
+  useEffect(() => {
+    track("page_view");
+  }, [pathname]);
 
   return (
     <header className="mm-header">

@@ -9,6 +9,7 @@ import { blendTracks } from "../../lib/audio/mix";
 import { encodeMp3 } from "../../lib/audio/mp3";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { LimitCard, OfferCard, type PaywallOffer } from "../Paywall";
+import { track } from "../../lib/track";
 
 type Track = {
   name: string;
@@ -186,6 +187,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     const a = tracks.a;
     const b = tracks.b;
     if (!a || !b || working) return;
+    track("task_start", { operation: "browser-mashup" });
     setPlaying(false);
     setPosition(0);
     try {
@@ -203,6 +205,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         return { url, duration: mixed.durationSec, peaks: mixed.peaks };
       });
       setPhase({ kind: "done" });
+      track("task_complete", { operation: "browser-mashup", durationSec: Math.round(mixed.durationSec) });
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest" }));
     } catch {
       setPhase({ kind: "error", message: t.errorGeneric });
@@ -449,7 +452,13 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             </output>
           </div>
           <div className="mm-result-actions">
-            <a className="primary-btn mm-download" href={result.url} download="mashup.mp3" data-download="mp3">
+            <a
+              className="primary-btn mm-download"
+              href={result.url}
+              download="mashup.mp3"
+              data-download="mp3"
+              onClick={() => track("export", { format: "mp3" })}
+            >
               {t.download}
             </a>
             <span className="mm-download-note">{formatMessage(t.downloadNote, { duration: fmt(result.duration) })}</span>
