@@ -1,8 +1,8 @@
 {
   "title": "Free Mashup Maker – Mix Two Songs Online",
-  "description": "Mashup Maker blends two songs into one beat-matched track in your browser. Free, no sign-up, and your files never leave your device. Download an MP3 in minutes.",
+  "description": "Mashup Maker blends two songs into one beat-matched track in your browser. Free, no sign-up, and your files stay on your device. Download an MP3 in minutes.",
   "h1": "Mashup Maker",
-  "heroText": "Mashup Maker turns two songs into one finished mashup, right in your browser. It reads each track's tempo and key, lines the two up, and hands you a downloadable MP3 — free, with no sign-up, and your files never leave your device.",
+  "heroText": "Mashup Maker turns two songs into one finished mashup, right in your browser. It reads each track's tempo and key, lines the two up, and hands you a downloadable MP3 — free, with no sign-up, and your files stay on your device.",
   "ctas": [
     {
       "label": "Make a mashup",
@@ -17,11 +17,11 @@
   ],
   "sections": [
     {
-      "body": "Mashup Maker runs entirely on this page. Drop in two songs from your device — MP3, WAV or anything your browser can decode, up to 80 MB each — and it returns a finished, beat-matched blend you can play on its own waveform, scrub through, and download as an MP3. No account, nothing uploaded to a server.",
+      "body": "Mashup Maker runs entirely on this page. Drop in two songs from your device — MP3, WAV or anything your browser can decode, up to 80 MB each — and it returns a finished, beat-matched blend you can play on its own waveform, scrub through, and download as an MP3. No account, no upload step.",
       "id": "tool",
       "items": [
         {
-          "body": "Everything happens on your device, so there is nothing to wait for and nothing uploaded to a server. Your songs stay on your machine, and the mashup is ready as fast as your own computer can decode them.",
+          "body": "The mixing happens on your device, so there is no upload queue. Your songs stay on your machine, and the mashup is ready as fast as your own computer can decode them.",
           "title": "No queue"
         },
         {

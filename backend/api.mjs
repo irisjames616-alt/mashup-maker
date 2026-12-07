@@ -99,7 +99,7 @@ function notConnected() {
 }
 
 async function handleAuthConfig(env) {
-  return json({ connected: Boolean(env.GOOGLE_CLIENT_ID), method: "google" });
+  return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
 }
 
 async function handleAuthMe(env, request) {

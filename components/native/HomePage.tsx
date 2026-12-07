@@ -1,7 +1,7 @@
 import MashupTool from "./MashupTool";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { richText } from "@/lib/rich-text";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 export default function HomePage({ content, config }: NativeRouteProps) {
@@ -81,7 +81,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   {content.faq.map((qa) => (
                     <details className="mm-faq" key={qa.question}>
                       <summary>{qa.question}</summary>
-                      <p>{qa.answer}</p>
+                      <p>{richText(qa.answer)}</p>
                     </details>
                   ))}
                 </div>

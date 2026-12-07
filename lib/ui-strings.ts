@@ -19,7 +19,7 @@ const primary = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   brandTagline: "Mix two songs in your browser",
-  footerMadeWith: "Free, no account, nothing uploaded.",
+  footerMadeWith: "Free, no account, no upload step.",
 
   // Drop decks
   deckA: "Track A",
@@ -46,7 +46,7 @@ const primary = {
   primaryNotReady: "Add both songs",
   primaryReady: "Blend these two songs",
   primaryWorking: "Blending…",
-  freeNote: "Runs in your browser — your songs never leave your device.",
+  freeNote: "Runs in your browser — your songs stay on your device.",
 
   // Progress stages
   stageBlend: "Matching the tempos and blending…",
@@ -73,7 +73,7 @@ const primary = {
   limitTitle: "That song runs past the free 3-minute limit",
   limitFreeLabel: "Free",
   limitPaidLabel: "Creator",
-  limitUnlimited: "unlimited",
+  limitNotCapped: "not capped",
   limitWorkaround: "Free still blends the first 3 minutes of each song — press Blend below and hear that now.",
   offerButton: "Get Creator — $1 first month",
   offerTerms: "then $6/month",

@@ -12,19 +12,19 @@
       "items": [
         {
           "title": "Account data",
-          "body": "If you sign in, we store your email address so you can return to your plan and your saved projects. Without an account, nothing about you is stored."
+          "body": "If you sign in, we store your email address so you can return to your plan and your saved projects. Without an account, we have no account data to store."
         },
         {
           "title": "Your audio",
-          "body": "Songs you upload are processed to make your mashup and are not published, shared or used to train anything. Saved projects keep only what you choose to save."
+          "body": "Songs you upload are processed to make your mashup; we do not publish them, share them or train on them. Saved projects keep only what you choose to save."
         },
         {
           "title": "Payment data",
-          "body": "Card details never reach us. Payments run through Stripe, which handles them under its own privacy policy; we receive only the payment status and the plan it belongs to."
+          "body": "Card details go to Stripe, not to us. Payments run through Stripe, which handles them under its own privacy policy; we receive the payment status and the plan it belongs to."
         },
         {
           "title": "Basic usage data",
-          "body": "We keep ordinary server logs for security and to fix problems. They are not sold and not used to build advertising profiles."
+          "body": "We keep ordinary server logs for security and to fix problems. We do not sell them or build advertising profiles from them."
         }
       ]
     },

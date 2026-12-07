@@ -353,7 +353,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
           limit={{ free: 3, paid: 10, unit: "minute" }}
           freeLabel={t.limitFreeLabel}
           paidLabel={t.limitPaidLabel}
-          unlimitedLabel={t.limitUnlimited}
+          unlimitedLabel={t.limitNotCapped}
           workaround={t.limitWorkaround}
         />
       ) : overLimit && !keysBound ? (
