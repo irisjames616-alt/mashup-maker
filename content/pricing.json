@@ -6,33 +6,32 @@
   "ctas": [],
   "sections": [
     {
-      "id": "plans",
-      "title": "Plans",
       "body": "Every plan uses the same mixer. The plans differ in how many mashups you can make, how long each song can run, and what you get back as a file.",
+      "id": "plans",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "For a first try. Load two songs, hear the crossfade, and keep what the browser tool gives you at no cost. Its limits are shown right in the tool."
+          "body": "For a first try. Load two songs, hear the crossfade, and keep what the browser tool gives you at no cost. Its limits are shown right in the tool.",
+          "title": "Free — $0"
         },
         {
-          "title": "Creator — $1 for your first month, then $6/month",
-          "body": "Regular price $6.00. New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects."
+          "body": "Regular price $6.00. New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects.",
+          "title": "Creator — $1 for your first month, then $6/month"
         },
         {
-          "title": "Creator yearly — $5/month",
-          "body": "The same Creator plan billed once: $60 a year instead of $72. Save 17%. Same 60 mashups per month, 10-minute songs, MP3 export and 20 saved projects."
+          "body": "The same Creator plan billed once: $60 a year instead of $72. Save 17%. Same 60 mashups per month, 10-minute songs, MP3 export and 20 saved projects.",
+          "title": "Creator yearly — $5/month"
         },
         {
-          "title": "Creator Lifetime — $49 once",
-          "body": "Pay once, keep the Creator limits for good: 60 mashups per month, 10-minute songs, MP3 320 kbps export, 20 saved projects. No renewals."
+          "body": "Pay once, keep the Creator limits for good: 60 mashups per month, 10-minute songs, MP3 320 kbps export, 20 saved projects. No renewals.",
+          "title": "Creator Lifetime — $49 once"
         },
         {
-          "title": "Pro — $14/month",
-          "body": "For longer sources and cleaner results: 200 mashups per month, songs up to 20 minutes, WAV lossless plus MP3 320 kbps export, 100 saved projects."
+          "body": "For longer sources and cleaner results: 200 mashups per month, songs up to 20 minutes, WAV lossless plus MP3 320 kbps export, 100 saved projects.",
+          "title": "Pro — $14/month"
         },
         {
-          "title": "Pro yearly — $11.67/month",
-          "body": "Pro billed once a year: $140 instead of $168. Save 17%. Same 200 mashups, 20-minute songs, WAV and MP3 export, 100 saved projects."
+          "body": "Pro billed once a year: $140 instead of $168. Save 17%. Same 200 mashups, 20-minute songs, WAV and MP3 export, 100 saved projects.",
+          "title": "Pro yearly — $11.67/month"
         }
       ],
       "table": {
@@ -99,38 +98,39 @@
           }
         ],
         "lastCheckedAt": "2026-12-08"
-      }
+      },
+      "title": "Plans"
     },
     {
+      "body": "Only the four columns in the table above differ between plans. The mixing itself — beat matching, key detection, the crossfade — is identical on every plan, and every paid plan can export MP3 320 kbps; Pro adds lossless WAV. The free browser tool always exports the browser's own format at no cost.",
       "id": "compare-note",
-      "title": "What separates the plans",
-      "body": "Only the four columns in the table above differ between plans. The mixing itself — beat matching, key detection, the crossfade — is identical on every plan, and every paid plan can export MP3."
+      "title": "What separates the plans"
     }
   ],
   "faq": [
     {
-      "question": "What does the $1 first month include?",
-      "answer": "Everything in Creator for your first month: 60 mashups, songs up to 10 minutes, MP3 320 kbps export and 20 saved projects, for $1. It applies to new customers only. After the first month the plan renews at $6/month, and you can cancel before that happens."
+      "answer": "The $1 first month is the full Creator plan: 60 mashups, songs up to 10 minutes, MP3 320 kbps export and 20 saved projects. After the first month it continues at the regular $6 per month, and you can cancel before then and pay nothing more. It is open to first-time customers only.",
+      "question": "What does the $1 first month include?"
     },
     {
-      "question": "Do the plans change how the mashup sounds, or only the limits?",
-      "answer": "The mixing engine is the same on every plan: beat matching, key detection and the crossfade work identically whether you pay or not. Plans change how many mashups you can make each month, how long each song can run, the file format you export, and how many projects are saved."
+      "answer": "The mixing is identical on every plan — the same beat matching, key detection and crossfade. Plans change the allowances: how many mashups per month, how long each song can run, and what you export (MP3 320 kbps on paid plans, WAV lossless on Pro).",
+      "question": "Do the plans change how the mashup sounds, or only the limits?"
     },
     {
-      "question": "Monthly or yearly — which should I pick?",
-      "answer": "Both Creator plans carry the same limits. Monthly suits someone trying the paid plan for a project or two. Yearly bills $60 once instead of $72 over twelve months, so it becomes the cheaper choice once you expect to keep mixing past about ten months — three months on the monthly plan costs far less than $60."
+      "answer": "Yearly is cheaper per month — Creator is $5/month billed as $60 a year, Pro is $11.67/month billed as $140 a year. Pick monthly if you want to stop any time without a year committed; pick yearly if you expect to keep making mashups and want the 17% saving.",
+      "question": "Monthly or yearly — which should I pick?"
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, any time, from your account. Cancelling stops the next charge and keeps your plan active until the end of the period you have already paid for. Saved projects stay available on the free tool within its limits."
+      "answer": "Yes. Monthly and yearly subscriptions can be cancelled any time from your account; you keep your plan until the end of the period you have paid for. Creator Lifetime is a one-time purchase and needs no cancelling.",
+      "question": "Can I cancel?"
     },
     {
-      "question": "How do refunds work?",
-      "answer": "Cancel first, then write to us through the contact form if a charge went wrong: tell us which charge, when, and why. Our [refund and cancellation policy](/refund-policy/) explains what we check and what we return."
+      "answer": "Refunds follow the refund policy linked in the footer: subscriptions can be refunded within 14 days of a charge if you have used only a small part of the plan's allowance, and the one-time Creator Lifetime purchase within 14 days of buying.",
+      "question": "How do refunds work?"
     },
     {
-      "question": "Is there still a free option?",
-      "answer": "Yes. The [free browser tool](/) mixes two songs at no cost and needs no account to start. Paid plans exist for people who hit its limits on mashups per month, song length or export format."
+      "answer": "Yes — the browser tool on the home page stays free with no account. Paid plans are for longer songs, cleaner exports and saved projects, not for access to the mixer itself.",
+      "question": "Is there still a free option?"
     }
   ],
   "schema": {

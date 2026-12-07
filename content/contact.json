@@ -6,37 +6,47 @@
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to include",
       "body": "The more precise your message, the faster the fix.",
+      "id": "what-to-write",
       "items": [
         {
-          "title": "A result that sounds off",
-          "body": "Name the two songs, the section where it goes wrong — the crossfade, the beat matching, a key clash — and what you expected to hear. That is usually enough for us to reproduce it."
+          "body": "Name the two songs, the section where it goes wrong — the crossfade, the beat matching, a key clash — and what you expected to hear. That is usually enough for us to reproduce it.",
+          "title": "A result that sounds off"
         },
         {
-          "title": "Billing and plans",
-          "body": "The email on the account, the date and amount of the charge, and what happened. For money back, see the [refund policy](/refund-policy/) first so your message has what we need."
+          "body": "The email on the account, the date and amount of the charge, and what happened. For money back, see the [refund policy](/refund-policy/) first so your message has what we need.",
+          "title": "Billing and plans"
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Say what you want removed: your account, saved projects, or everything. We confirm in writing once it is done."
+          "body": "Say what you want removed: your account, saved projects, or everything. We confirm in writing once it is done.",
+          "title": "Privacy and deletion"
         },
         {
-          "title": "A missing feature",
-          "body": "Tell us the job you were trying to finish, not just the control you looked for. Real use cases decide what gets built next."
+          "body": "Tell us the job you were trying to finish, not just the control you looked for. Real use cases decide what gets built next.",
+          "title": "A missing feature"
         }
-      ]
+      ],
+      "title": "What to include"
     },
     {
+      "body": "We cannot clear rights to a song, tell you whether your mashup is legally protected, or give legal advice on fair use. We also cannot debug third-party software or recover projects that were never saved.",
       "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We cannot clear rights to a song, tell you whether your mashup is legally protected, or give legal advice on fair use. We also cannot debug third-party software or recover projects that were never saved."
+      "title": "What we cannot help with"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact"
-  }
+  },
+  "faq": [
+    {
+      "answer": "We read every message sent through this form and reply by email, usually within a couple of business days. Billing and privacy requests are handled first.",
+      "question": "How fast do you reply?"
+    },
+    {
+      "answer": "Not through the form yet. Describe the two songs and the section where it goes wrong instead — that is enough for us to reproduce most problems.",
+      "question": "Can I attach my mashup to the message?"
+    }
+  ]
 }

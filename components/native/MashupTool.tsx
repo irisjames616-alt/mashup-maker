@@ -8,6 +8,7 @@ import { analyzeTrack } from "../../lib/audio/analyze";
 import { blendTracks } from "../../lib/audio/mix";
 import { encodeMp3 } from "../../lib/audio/mp3";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { LimitCard, OfferCard, type PaywallOffer } from "../Paywall";
 
 type Track = {
   name: string;
@@ -29,6 +30,22 @@ type Phase =
 
 const MAX_FILE_BYTES = 80 * 1024 * 1024;
 const MAX_LIMIT_LABEL = "80 MB";
+const FREE_TRACK_SECONDS = 180;
+
+function trackOverLimit(track: Track | null): boolean {
+  return track ? track.buffer.duration > FREE_TRACK_SECONDS : false;
+}
+
+/** The first FREE_TRACK_SECONDS of a buffer, for the free plan; pass anything else through. */
+function freeClip(ctx: AudioContext | null, buffer: AudioBuffer): AudioBuffer {
+  if (!ctx || buffer.duration <= FREE_TRACK_SECONDS) return buffer;
+  const frames = Math.min(buffer.length, Math.floor(FREE_TRACK_SECONDS * buffer.sampleRate));
+  const out = ctx.createBuffer(buffer.numberOfChannels, frames, buffer.sampleRate);
+  for (let c = 0; c < buffer.numberOfChannels; c++) {
+    out.copyToChannel(buffer.getChannelData(c).subarray(0, frames), c);
+  }
+  return out;
+}
 
 export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [tracks, setTracks] = useState<Record<SlotId, Track | null>>({ a: null, b: null });
@@ -46,6 +63,8 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const resultRef = useRef<HTMLDivElement | null>(null);
 
   const [result, setResult] = useState<{ url: string; duration: number; peaks: number[] } | null>(null);
+  const [plan, setPlan] = useState<"free" | "paid">("free");
+  const [keysBound, setKeysBound] = useState(false);
 
   const context = useCallback(() => {
     if (!contextRef.current) {
@@ -55,6 +74,26 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   }, []);
 
   useEffect(() => () => {}, []);
+
+  // The plan follows the visitor's account; without one, the free limits apply.
+  // One call tells us both the payment setup and the plan, so no unauthenticated
+  // /api/auth/me request (which answers 401 by contract) ever fires.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/pay/status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { keysBound?: boolean; plan?: string } | null) => {
+        if (!cancelled && data) {
+          setKeysBound(Boolean(data.keysBound));
+          const p = data.plan ?? "free";
+          setPlan(!p || p === "free" ? "free" : "paid");
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Draw the waveform whenever a result exists.
   useEffect(() => {
@@ -117,6 +156,16 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     }
   }
 
+  async function loadExample(slot: SlotId, url: string, name: string) {
+    try {
+      const res = await fetch(url);
+      const blob = await res.blob();
+      await loadFile(slot, new File([blob], name));
+    } catch {
+      setPhase({ kind: "error", message: t.errorDecode });
+    }
+  }
+
   function removeTrack(slot: SlotId) {
     setTracks((s) => ({ ...s, [slot]: null }));
     setPhase({ kind: "idle" });
@@ -124,6 +173,14 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
 
   const ready = Boolean(tracks.a && tracks.b);
   const working = phase.kind === "working";
+  const overLimit = plan === "free" && (trackOverLimit(tracks.a) || trackOverLimit(tracks.b));
+  const creatorOffer: PaywallOffer = {
+    id: "creator-intro",
+    tierId: "creator",
+    button: t.offerButton,
+    terms: t.offerTerms,
+    href: "/api/pay/checkout?plan=creator",
+  };
 
   async function start() {
     const a = tracks.a;
@@ -133,7 +190,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     setPosition(0);
     try {
       setPhase({ kind: "working", stage: "blend", progress: 0 });
-      const mixed = await blendTracks(a.buffer, b.buffer, a.bpm, b.bpm, (p) =>
+      const mixed = await blendTracks(freeClip(context(), a.buffer), freeClip(context(), b.buffer), a.bpm, b.bpm, (p) =>
         setPhase({ kind: "working", stage: "blend", progress: p }),
       );
       setPhase({ kind: "working", stage: "encode", progress: 0.7 });
@@ -252,17 +309,63 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   }
 
   return (
-    <section className="mm-tool" aria-label={t.toolName} data-capability="browser-mashup" data-operation="browser-mashup">
+    <section
+      className="mm-tool"
+      aria-label={t.toolName}
+      data-capability="browser-mashup"
+      data-operation="browser-mashup"
+      data-state={phase.kind === "working" ? "working" : phase.kind === "error" ? "error" : phase.kind === "done" ? "success" : "idle"}
+    >
       <div className="mm-deck-grid">
         <Deck slot="a" />
         <Deck slot="b" />
       </div>
 
+      <div className="mm-examples">
+        <button
+          type="button"
+          className="mm-quiet-link"
+          data-shipsite-example
+          onClick={() => void loadExample("a", "/examples/miss-you.mp3", "miss-you.mp3")}
+        >
+          {t.exampleA}
+        </button>
+        <button
+          type="button"
+          className="mm-quiet-link"
+          data-shipsite-example
+          onClick={() => void loadExample("b", "/examples/new-start.mp3", "new-start.mp3")}
+        >
+          {t.exampleB}
+        </button>
+        <p className="mm-example-credit" data-shipsite-example-credit>
+          {t.exampleCredit}{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Miss_You_-_PIKASONIC-440600472.mp3" target="_blank" rel="noreferrer">
+            {t.exampleCreditSource}
+          </a>
+        </p>
+      </div>
+
+      {overLimit && keysBound ? (
+        <LimitCard
+          offer={creatorOffer}
+          title={t.limitTitle}
+          limit={{ free: 3, paid: 10, unit: "minute" }}
+          freeLabel={t.limitFreeLabel}
+          paidLabel={t.limitPaidLabel}
+          unlimitedLabel={t.limitUnlimited}
+          workaround={t.limitWorkaround}
+        />
+      ) : overLimit && !keysBound ? (
+        <p className="mm-freenote">{t.limitWorkaround}</p>
+      ) : null}
+
       <div className="mm-action">
         <button
           type="button"
           data-tool-primary
-          className="primary-btn mm-primary"
+          data-jtbd-action="blend"
+          className="primary-btn mm-primary primary"
           aria-disabled={!ready || working ? "true" : undefined}
           aria-busy={working ? "true" : undefined}
           onClick={primaryClick}
@@ -351,6 +454,15 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             </a>
             <span className="mm-download-note">{formatMessage(t.downloadNote, { duration: fmt(result.duration) })}</span>
           </div>
+          {plan === "free" && keysBound ? (
+            <OfferCard
+              moment="export"
+              offer={creatorOffer}
+              title={t.exportOfferTitle}
+              bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+              workaround={t.exportOfferWorkaround}
+            />
+          ) : null}
         </div>
       )}
     </section>

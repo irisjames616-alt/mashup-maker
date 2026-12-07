@@ -124,7 +124,14 @@ export default function PricingPage() {
                   <p className="mm-tier-body">{richText(tier.body)}</p>
                   {tier.cta &&
                     (tier.cta.checkout ? (
-                      <p className="mm-tier-soon">Payments are not set up yet</p>
+                      <a
+                        className="mm-primary mm-tier-cta"
+                        href={`/api/pay/checkout?plan=${tier.cta.checkout}`}
+                        data-shipsite-checkout
+                        data-product={tier.cta.checkout}
+                      >
+                        {tier.cta.label}
+                      </a>
                     ) : (
                       <Link className="mm-secondary mm-tier-cta" href={tier.cta.href}>
                         {tier.cta.label}

@@ -111,12 +111,14 @@ async function handleAuthMe(env, request) {
 }
 
 async function handleCheckout(env, request) {
+  if (request.method === "GET") {
+    // A visitor clicked a checkout link. While the Stripe keys are not bound
+    // the honest landing is the pricing page itself, never raw JSON.
+    return Response.redirect(new URL("/pricing/", request.url).toString(), 303);
+  }
   const user = await sessionUser(env, request);
   if (!user) return json({ error: "no_session" }, 401);
   if (!stripeReady(env)) return notConnected();
-  // Live checkout is implemented in worker.mjs once price ids are bound; this
-  // site launches free first, so the reachable state before keys are bound is
-  // the honest one above.
   return notConnected();
 }
 
@@ -163,6 +165,25 @@ async function handleReturn(env, request) {
     if (subs.results?.some((r) => r.status === "active")) target.searchParams.set("upgraded", "1");
   }
   return Response.redirect(target.toString(), 303);
+}
+
+// Payment keys bound? Which mode does the checkout charge with — read from the key prefix.
+// Also answers the signed-in visitor's plan, so the tool never calls /api/auth/me
+// (which must 401 without a session) just to learn it.
+async function handlePayStatus(env, request) {
+  const key = [env.STRIPE_SECRET_KEY, env.PAYMENT_SECRET_KEY, env.PAYMENT_API_KEY].find((k) => typeof k === "string" && k) ?? "";
+  const bound = Boolean(key);
+  let plan = "free";
+  try {
+    const user = await sessionUser(env, request);
+    if (user) {
+      const subs = await env.DB.prepare(`SELECT tier_id FROM subscriptions WHERE user_id = ? AND status = 'active'`).bind(user.id).all();
+      if (subs.results?.length) plan = "paid";
+    }
+  } catch {
+    plan = "free";
+  }
+  return json({ keysBound: bound, mode: !bound ? "test" : /^(sk|rk)_live_/.test(key) ? "live" : "test", plan });
 }
 
 async function handlePlan() {
@@ -265,6 +286,7 @@ export async function handleApi(request, env) {
     if (pathname === "/api/pay/webhook" && method === "POST") return await handleWebhook(env, request);
     if (pathname === "/api/pay/return" && method === "GET") return await handleReturn(env, request);
     if (pathname === "/api/pay/plan" && method === "GET") return await handlePlan();
+    if (pathname === "/api/pay/status" && method === "GET") return handlePayStatus(env, request);
     if (pathname === "/api/pay/portal" && (method === "GET" || method === "POST")) return await handlePortal(env, request);
     if (pathname === "/api/contact" && method === "POST") return await handleContact(env, request);
     return json({ error: "not_found" }, 404);

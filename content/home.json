@@ -17,70 +17,70 @@
   ],
   "sections": [
     {
+      "body": "Mashup Maker runs entirely on this page. Drop in two songs from your device — MP3, WAV or anything your browser can decode, up to 80 MB each — and it returns a finished, beat-matched blend you can play on its own waveform, scrub through, and download as an MP3. No account, nothing uploaded to a server.",
       "id": "tool",
-      "title": "The tool is on this screen",
-      "body": "Mashup Maker runs entirely on this page. Give it two songs from your device and it returns a finished, beat-matched blend you can preview on an audio waveform and download as an MP3. The free tier gives you 10 mashups a month, tracks up to 3 minutes each, and MP3 export at 192kbps — no account needed.",
       "items": [
         {
-          "title": "No queue",
-          "body": "Everything happens on your device, so there is nothing to wait for and nothing uploaded to a server. Your songs stay private."
+          "body": "Everything happens on your device, so there is nothing to wait for and nothing uploaded to a server. Your songs stay on your machine, and the mashup is ready as fast as your own computer can decode them.",
+          "title": "No queue"
         },
         {
-          "title": "No sign-up",
-          "body": "You can finish a full mashup and download it before creating any account. An account exists only if you later take a paid plan."
+          "body": "You can finish a full mashup and download it at 192 kbps MP3 before creating any account. An account exists only if you later take a paid plan.",
+          "title": "No sign-up"
         }
-      ]
+      ],
+      "title": "The tool is on this screen"
     },
     {
+      "body": "You don't set anything up by hand. Pick the song that carries the mix and the song to blend over it, and the tool does the technical work that usually stops beginners.",
       "id": "how-it-works",
-      "title": "How it makes the mashup",
-      "body": "You don't set anything up by hand. The tool does the technical work that usually stops beginners, and you choose which two songs go in.",
       "steps": [
         {
-          "title": "BPM detection and tempo sync",
-          "body": "Mashup Maker measures each song's tempo, counted in BPM (beats per minute), then adjusts one track to run at the other's speed. That tempo sync is what makes a mashup sound like one song instead of two fighting each other."
+          "body": "Mashup Maker measures each song's tempo, counted in BPM (beats per minute), then adjusts one track to run at the other's speed. That tempo sync is what makes a mashup sound like one song instead of two fighting each other.",
+          "title": "BPM detection and tempo sync"
         },
         {
-          "title": "Key detection",
-          "body": "It also reads each track's musical key. Songs in clashing keys sound wrong even when the tempo matches, so the tool uses key detection to pick an alignment where the two harmonies sit together."
+          "body": "It also reads each track's musical key. Songs in clashing keys sound wrong even when the tempo matches, so the tool uses key detection to line the two harmonies up on a beat grid they can share.",
+          "title": "Key detection"
         },
         {
-          "title": "Crossfade and loop",
-          "body": "The two songs are lined up bar by bar and joined with a smooth crossfade, and you can loop the strongest stretch of the result so it plays on repeat. Then it's a normal audio file: play it anywhere, post it, or drop it into your own DJ transition set."
+          "body": "The two songs are joined with a crossfade measured in bars, and the master is peak-normalised so nothing clips. The result is a normal audio file: play it anywhere, post it, or drop it into your own DJ transition set.",
+          "title": "Crossfade and loop"
         }
-      ]
+      ],
+      "title": "How it makes the mashup"
     },
     {
+      "body": "Casual music fans, students and content creators who want to hear two favourite songs together and share the result — without installing a DAW or learning a DJ app. Desktop software such as Mixed In Key Mashup 2 sells a $39 one-time license ([mashup.mixedinkey.com](https://mashup.mixedinkey.com), read 2026-12-07); this tool does the core job free, in the browser.",
       "id": "who-this-is-for",
-      "title": "Who it's for",
-      "body": "Casual music fans, students and content creators who want to hear two favourite songs together and share the result — without installing a DAW or learning a DJ app. Desktop software such as Mixed In Key Mashup 2 sells a $39 one-time license ([mashup.mixedinkey.com](https://mashup.mixedinkey.com), read 2026-12-07); this tool does the core job free, in the browser."
+      "title": "Who it's for"
     },
     {
+      "body": "Pick two songs and try it now — it's free, and the result downloads straight to your device.",
       "id": "get-started",
-      "title": "Make your first mashup",
-      "body": "Pick two songs and try it now — it's free, and the result downloads straight to your device."
+      "title": "Make your first mashup"
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to download my mashup?",
-      "answer": "No. The tool runs in your browser and the free tier lets you download finished mashups without signing in or giving an email. An account only comes into play if you choose a paid plan."
+      "answer": "No. The tool runs in your browser and lets you download a finished mashup as an MP3 without signing in or giving an email. An account only comes into play if you choose a paid plan.",
+      "question": "Do I need an account to download my mashup?"
     },
     {
-      "question": "What does a paid plan add?",
-      "answer": "Longer tracks, more mashups each month, higher-quality export formats and saved projects you can come back to. The [pricing page](/pricing/) lists every plan and its limits."
+      "answer": "Longer songs (10 minutes on Creator, 20 on Pro), more mashups each month, higher-quality exports (MP3 320 kbps, and WAV lossless on Pro), and saved projects you can come back to. The [pricing page](/pricing/) lists every plan and its limits.",
+      "question": "What does a paid plan add?"
     },
     {
-      "question": "Does Mashup Maker remove vocals or isolate them?",
-      "answer": "No. Vocal isolation is a separate job that needs stem separation, and this tool keeps both of your songs whole. Pick two tracks whose vocals already sit well together, and the blend will sound clean."
+      "answer": "No. Vocal isolation is a separate job that needs stem separation, and this tool keeps both of your songs whole. Pick two tracks whose vocals already sit well together, and the blend will sound clean.",
+      "question": "Does Mashup Maker remove vocals or isolate them?"
     },
     {
-      "question": "Is making a mashup legal?",
-      "answer": "It depends on how you use it. Publishing a mashup built from copyrighted songs can raise fair use questions, and courts weigh each case on its own facts — the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) is a good plain-English starting point."
+      "answer": "It depends on how you use it. Publishing a mashup built from copyrighted songs can raise fair use questions, and courts weigh each case on its own facts — the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) is a good plain-English starting point.",
+      "question": "Is making a mashup legal?"
     },
     {
-      "question": "Where can I get songs to practise with?",
-      "answer": "Use tracks you own, or pull royalty-free music from free libraries so you're not borrowing someone's copyrighted recording while you learn. Once the technique clicks, try it on your own two favourite songs."
+      "answer": "Use tracks you own, or pull royalty-free music from free libraries so you're not borrowing someone's copyrighted recording while you learn. Once the technique clicks, try it on your own two favourite songs.",
+      "question": "Where can I get songs to practise with?"
     }
   ],
   "schema": {

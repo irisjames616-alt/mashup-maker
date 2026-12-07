@@ -36,6 +36,12 @@ const primary = {
   errorDecode: "That file would not open as audio. Try an MP3, WAV, M4A, OGG or FLAC.",
   errorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 
+  // Example songs (real CC BY tracks shipped with the site)
+  exampleA: "Load an example song for Track A",
+  exampleB: "Load an example song for Track B",
+  exampleCredit: "Example songs: “Miss You” and “New Start!” by PIKASONIC (soundcloud.com/pika5onic), CC BY 3.0, via",
+  exampleCreditSource: "Wikimedia Commons",
+
   // Primary action
   primaryNotReady: "Add both songs",
   primaryReady: "Blend these two songs",
@@ -61,6 +67,22 @@ const primary = {
 
   // Errors
   errorGeneric: "Something went wrong while blending. Try two different files.",
+
+  // Free-plan limit (moment: limit) — the contract's max_track_minutes
+  limitTitle: "That song runs past the free 3-minute limit",
+  limitFreeLabel: "Free",
+  limitPaidLabel: "Creator",
+  limitUnlimited: "unlimited",
+  limitWorkaround: "Free still blends the first 3 minutes of each song — press Blend below and hear that now.",
+  offerButton: "Get Creator — $1 first month",
+  offerTerms: "then $6/month",
+
+  // Export moment (the contract's export paywall, beside the download)
+  exportOfferTitle: "Your mashup is done — hear it in 320 kbps",
+  offerBullet1: "Cleaner exports: 320kbps MP3",
+  offerBullet2: "Tracks up to 10 minutes each",
+  offerBullet3: "Save 20 projects and re-open them any time",
+  exportOfferWorkaround: "Downloading at 192 kbps still works, free.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
