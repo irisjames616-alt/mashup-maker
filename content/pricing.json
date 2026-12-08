@@ -52,40 +52,39 @@
   ],
   "sections": [
     {
+      "body": "Three paid plans sit on top of the free tool: for hobbyists who want cleaner exports and longer tracks, for creators who publish their mashups, and for occasional users who would rather buy once. Every plan's numbers below are what the checkout charges.",
       "id": "plans",
-      "title": "Plans",
-      "body": "Three paid plans sit on top of the free tool: for hobbyists who want cleaner exports and saved projects, for creators who publish their mashups, and for occasional users who would rather buy once.",
       "items": [
         {
-          "title": "Free, for hearing two songs together",
-          "body": "$0, no sign-in. The full browser tool, ten mashups a month."
+          "body": "$0, no sign-in. The full browser tool — BPM and key detection, beat matching, crossfade — ten mashups a month, tracks up to 3 minutes, MP3 192kbps export.",
+          "title": "Free, for hearing two songs together"
         },
         {
-          "title": "Creator, for hobbyists (Recommended)",
-          "body": "$1 for your first month, ~~$6~~ then $6/month. Cancel anytime."
+          "body": "$1 for your first month, ~~$6~~ then $6/month. Sixty mashups a month, tracks up to 10 minutes, MP3 320kbps exports, and 20 saved projects. Cancel anytime.",
+          "title": "Creator, for hobbyists (Recommended)"
         },
         {
-          "title": "Creator yearly",
-          "body": "$5 a month, save 17%, billed $60 yearly."
+          "body": "$5 a month, save 17%, billed $60 yearly. The same allowances as monthly Creator at a lower rate.",
+          "title": "Creator yearly"
         },
         {
-          "title": "Pro, for creators who publish",
-          "body": "$14 a month. Cancel anytime."
+          "body": "$14 a month. Two hundred mashups a month, tracks up to 20 minutes, WAV lossless plus MP3 320kbps, 100 saved projects and a commercial license. Cancel anytime.",
+          "title": "Pro, for creators who publish"
         },
         {
-          "title": "Pro yearly",
-          "body": "$11.67 a month, save 17%, billed $140 yearly."
+          "body": "$11.67 a month, save 17%, billed $140 yearly. The same allowances as monthly Pro at a lower rate.",
+          "title": "Pro yearly"
         },
         {
-          "title": "Creator Lifetime, buy once",
-          "body": "$49 once. Never renews."
+          "body": "$49 once. Never renews. The same allowances as Creator — sixty mashups a month, 10-minute tracks, MP3 320kbps — for as long as the site runs.",
+          "title": "Creator Lifetime, buy once"
         }
-      ]
+      ],
+      "title": "Plans"
     },
     {
-      "id": "compare",
-      "title": "What separates the plans",
       "body": "Every plan's quota and export quality, side by side.",
+      "id": "compare",
       "table": {
         "caption": "Mashup Maker plans compared",
         "columns": [
@@ -158,12 +157,13 @@
           }
         ],
         "lastCheckedAt": "2026-12-08"
-      }
+      },
+      "title": "What separates the plans"
     },
     {
+      "body": "Secure checkout with Stripe · cancel anytime · refunds and cancellation: [Refund & cancellation policy](/refund-policy/).",
       "id": "trust",
-      "title": "Trust",
-      "body": "Secure checkout with Stripe · cancel anytime · refunds and cancellation: [Refund & cancellation policy](/refund-policy/)."
+      "title": "Trust"
     }
   ],
   "faq": [

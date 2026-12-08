@@ -44,6 +44,28 @@ export default function MashupMakerTool({ strings: t }: { strings: UiStrings }) 
   const mp3UrlRef = useRef<string>("");
   const [mp3Url, setMp3Url] = useState("");
   const [mp3Busy, setMp3Busy] = useState(false);
+  const [remaining, setRemaining] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetch("/api/entitlements")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { exports_remaining?: number } | null) => {
+        if (d && typeof d.exports_remaining === "number") setRemaining(d.exports_remaining);
+      })
+      .catch(() => {});
+  }, []);
+
+  const limitHit = remaining !== null && remaining <= 0;
+
+  const meterExport = () => {
+    void fetch("/api/exports", { method: "POST" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { exports_remaining?: number; allowed?: boolean } | null) => {
+        if (d && typeof d.exports_remaining === "number") setRemaining(d.exports_remaining);
+        else if (d && d.allowed === false) setRemaining(0);
+      })
+      .catch(() => {});
+  };
 
   useEffect(() => () => { if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current); }, []);
 
@@ -73,6 +95,22 @@ export default function MashupMakerTool({ strings: t }: { strings: UiStrings }) 
   }, [t]);
 
   const pickFile = (id: SlotId) => inputsRef.current[id]?.click();
+
+  const loadExample = async () => {
+    setPhase("idle");
+    const names: [SlotId, string][] = [
+      ["fa", "/examples/pikasonic-miss-you.mp3"],
+      ["fb", "/examples/pikasonic-new-start.mp3"],
+    ];
+    for (const [id, url] of names) {
+      try {
+        const r = await fetch(url);
+        const buf = await r.arrayBuffer();
+        await readSlot(id, new File([buf], url.split("/").pop() ?? "example.mp3", { type: "audio/mpeg" }));
+      } catch { /* leave the slot empty */ }
+    }
+  };
+
 
   const onFileChange = (id: SlotId, files: FileList | null) => {
     if (files && files[0]) readSlot(id, files[0]);
@@ -129,6 +167,9 @@ export default function MashupMakerTool({ strings: t }: { strings: UiStrings }) 
       setResultUrl(url);
       setResultSeconds(Math.round(buffer.duration));
       setPhase("success");
+      // Encode the MP3 in the background now, so the download is ready the
+      // moment the visitor clicks it instead of a long encode on the click.
+      void getMp3();
       if (toolRef.current) toolRef.current.dataset.state = "success";
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
     } catch (err) {
@@ -220,6 +261,16 @@ export default function MashupMakerTool({ strings: t }: { strings: UiStrings }) 
         })}
       </div>
 
+      <div className="mm-example">
+        <button type="button" className="mm-example-btn" data-shipsite-example onClick={() => void loadExample()}>
+          {t.tryExample}
+        </button>
+        <span className="mm-example-credit" data-shipsite-example-credit>
+          {t.exampleCredit}
+          <a href={t.exampleCreditHref} target="_blank" rel="noreferrer">{t.exampleCreditSource}</a>
+        </span>
+      </div>
+
       <div className="mm-mix-row">
         <button
           type="button"
@@ -275,7 +326,15 @@ export default function MashupMakerTool({ strings: t }: { strings: UiStrings }) 
             <audio ref={audioRef} controls src={resultUrl} aria-label={t.playPause} data-mashup-audio onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
           </div>
           <div className="mm-result-downloads">
-            <a className="mm-result-download" href={resultUrl} download="mashup.wav">
+            <a className="mm-result-download" href={resultUrl} download="mashup.wav"
+              onClick={(e) => {
+                if (limitHit) {
+                  e.preventDefault();
+                  return;
+                }
+                meterExport();
+              }}
+            >
               {t.downloadMix}
             </a>
             <a
@@ -284,9 +343,15 @@ export default function MashupMakerTool({ strings: t }: { strings: UiStrings }) 
               download="mashup.mp3"
               aria-busy={mp3Busy ? "true" : undefined}
               onClick={(e) => {
+                if (limitHit) {
+                  e.preventDefault();
+                  return;
+                }
                 if (!mp3Url) {
                   e.preventDefault();
                   void getMp3();
+                } else {
+                  meterExport();
                 }
               }}
             >
@@ -296,6 +361,12 @@ export default function MashupMakerTool({ strings: t }: { strings: UiStrings }) 
               {formatMessage(t.durationFormat, { seconds: resultSeconds })}
             </span>
           </div>
+          {limitHit ? (
+            <div className="mm-limit-note">
+              <p role="alert">{t.exportLimitNote}</p>
+              <a className="mm-limit-link" href="/pricing/">{t.pricingLink}</a>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </div>

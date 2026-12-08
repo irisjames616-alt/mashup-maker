@@ -39,7 +39,9 @@ const primary = {
   crossfadeLabel: "Crossfade length",
   beatsUnit: "beats",
   privacyLine: "Both songs are mixed on your device — nothing is uploaded.",
-  freeLine: "Free and unlimited: no sign-up, no queue, no watermark.",
+  freeLine: "Free plan: ten mixes a month, no sign-up, no watermark.",
+  exportLimitNote: "You've used your ten free mixes this month. Creator gives sixty a month and 10-minute tracks.",
+  pricingLink: "See plans",
   resultEmptyHint: "Your mashup will appear here — no placeholder, no demo.",
   longTrackNote: "One of the tracks runs past {seconds} seconds — the mix includes all of it, it just renders for longer.",
   detected: "Detected",
@@ -58,6 +60,10 @@ const primary = {
   contactFailed: "The message could not be sent. Try again in a moment.",
   contactLink: "Contact",
   retry: "Try again",
+  tryExample: "Try an example mix (two free songs)",
+  exampleCredit: "\"Miss You\" and \"New Start!\" by PIKASONIC (CC BY 3.0), via ",
+  exampleCreditSource: "Wikimedia Commons",
+  exampleCreditHref: "https://commons.wikimedia.org/wiki/File:Miss_You_-_PIKASONIC-440600472.mp3",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

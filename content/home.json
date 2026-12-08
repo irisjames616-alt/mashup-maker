@@ -23,19 +23,19 @@
       "items": [
         {
           "title": "Two uploads, nothing sent away",
-          "body": "Add two audio files from your computer or phone. The files stay on your device the whole time, so unreleased and private tracks stay private."
+          "body": "Add two audio files from your computer or phone — MP3, WAV, M4A or FLAC. The files stay on your device the whole time, so unreleased and private tracks stay private."
         },
         {
           "title": "BPM and key detection",
-          "body": "The tool reads each song's BPM (its tempo) and musical key and shows both numbers, so you can see why the pair works before you listen."
+          "body": "As each song loads, the tool reads its BPM and musical key and prints both under the file slot, so you can see why the pair works before you listen."
         },
         {
-          "title": "Beat matching and crossfade",
-          "body": "Tempo sync lines the beats up, and a crossfade hands the lead from one song to the other. Loop points build DJ-style transitions between sections."
+          "title": "Beat matching, crossfade and loop points",
+          "body": "Press Mix and the tool syncs the second song to the first one's tempo, hands the lead over with a crossfade you set in beats, and builds loop points for the DJ-style transitions. A progress bar shows each stage while it renders."
         },
         {
-          "title": "What free includes",
-          "body": "Ten mashups a month, tracks up to 3 minutes each, MP3 export at 192kbps. [Paid plans](/pricing/) lift the limits and add cleaner exports."
+          "title": "Play it back, then download",
+          "body": "The finished mashup appears below with a play/pause control and its length. Download the WAV instantly, or export an MP3 at 192kbps. Free covers ten mashups a month and tracks up to 3 minutes each; [paid plans](/pricing/) lift the limits and add cleaner exports."
         }
       ]
     },
@@ -50,19 +50,19 @@
         },
         {
           "title": "Upload the files",
-          "body": "Common audio formats work. Want to practice first? Two royalty-free music tracks from a free library make good rehearsal material."
+          "body": "Click Choose file on either slot, or drag a file onto it. Common audio formats work. Want to practice first? Two royalty-free music tracks from a free library make good rehearsal material."
         },
         {
           "title": "Read the detection",
-          "body": "BPM detection and key detection run as the audio waveform loads, so you see both songs' tempo and key on screen."
+          "body": "BPM and key detection run as each waveform decodes, so both songs' tempo and key show on screen before you press anything."
         },
         {
-          "title": "Listen, tweak, export",
-          "body": "Play the mashup, move the crossfade to where the DJ transition should land, then download your MP3 export."
+          "title": "Mix and tweak",
+          "body": "Press Mix the mashup and watch the stages: reading tempo and key, rendering the beat-matched mix, then the result. Move the crossfade slider to move the DJ transition, and mix again — nothing is uploaded between tries."
         },
         {
-          "title": "Share or publish",
-          "body": "The download is a finished audio file, ready for a video, a set or a feed."
+          "title": "Listen, export, share",
+          "body": "Play the mashup, then download the WAV or export the MP3. The file is a finished audio file, ready for a video, a set or a feed."
         }
       ]
     },

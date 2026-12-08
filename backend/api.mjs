@@ -532,6 +532,7 @@ export async function handleApi(request, env) {
     if (pathname === "/api/auth/me" && method === "GET") return await handleAuthMe(env, request);
     if ((pathname === "/api/auth/signout" || pathname === "/api/auth/logout") && method === "POST") return await handleSignout(env, request);
     if (pathname === "/api/entitlements" && method === "GET") return await handleEntitlements(env, request);
+    if (pathname === "/api/exports" && method === "POST") return await handleExportsMeter(env, request);
     if (pathname === "/api/auth/google/start" && method === "GET") return await handleGoogleStart(env, request);
     if (pathname === "/api/auth/google/callback" && method === "GET") return await handleGoogleCallback(env, request);
     if (pathname === "/api/pay/checkout" && (method === "POST" || method === "GET")) return await handleCheckout(env, request);

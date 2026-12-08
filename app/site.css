@@ -304,6 +304,14 @@ a.mm-btn:hover { color: #3a2700; }
 .mm-slot input[type="file"]::file-selector-button:hover { background: var(--mm-accent-strong); }
 .mm-slot input[type="file"]::file-selector-button:active { transform: translateY(2px); }
 
+.mm-example { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.mm-example-btn {
+  background: none; border: none; padding: 6px 0; min-height: 24px;
+  font: inherit; color: var(--mm-soft); text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; text-align: left;
+}
+.mm-example-btn:hover { color: var(--mm-ink); }
+.mm-example-credit { font-size: 0.8rem; color: var(--mm-soft); }
 .mm-mix-row { margin-top: 20px; display: grid; gap: 10px; }
 .mm-mix-row .mm-btn-primary { width: 100%; font-size: 1.05rem; }
 .mm-privacy-line {
@@ -372,6 +380,25 @@ a.mm-btn:hover { color: #3a2700; }
 .mm-result-download-mp3:hover {
   background: var(--mm-ink);
   color: var(--mm-bg);
+}
+
+.mm-limit-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 2px solid var(--mm-accent);
+  background: #fdf3dd;
+  color: var(--mm-ink);
+  font-size: 0.95rem;
+  border-radius: var(--mm-radius-card, 10px);
+}
+.mm-limit-link {
+  color: var(--mm-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .mm-result-duration {

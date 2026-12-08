@@ -274,11 +274,14 @@ export async function bufToMp3(buf: AudioBuffer, kbps = 192): Promise<Blob> {
   const left = toInt16(buf.getChannelData(0));
   const right = numCh > 1 ? toInt16(buf.getChannelData(1)) : null;
   const block = 1152;
-  for (let i = 0; i < left.length; i += block) {
+  for (let i = 0, n = 0; i < left.length; i += block, n++) {
     const l = left.subarray(i, i + block);
     const r = right ? right.subarray(i, i + block) : undefined;
     const data = r ? enc.encodeBuffer(l, r) : enc.encodeBuffer(l);
     if (data.length) chunks.push(new Uint8Array(data));
+    // Yield to the event loop regularly so the UI (play, seek) stays
+    // responsive while the MP3 encodes in the background.
+    if (n % 128 === 127) await new Promise((res) => setTimeout(res, 0));
   }
   const end = enc.flush();
   if (end.length) chunks.push(new Uint8Array(end));
