@@ -6,8 +6,8 @@ import type { NativeRouteProps } from "./registry";
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  // Sales are paused for this build (publicSalesAllowed false): only
-  // informational CTAs render — never a checkout link.
+  // Sales are paused for this build (publicSalesAllowed false, free first):
+  // only informational CTAs render — never a checkout link.
   const ctas = (content.ctas ?? []).filter((cta) => !cta.href.startsWith("/api/pay/"));
   return (
     <>

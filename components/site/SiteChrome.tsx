@@ -17,9 +17,10 @@ function BrandMark() {
   );
 }
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
-  const pathname = usePathname();
+  const routedPath = usePathname();
+  const pathname = currentPath ?? routedPath;
   const [open, setOpen] = useState(false);
   const nav = config.nav ?? [];
   return (
@@ -28,7 +29,11 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
       <header className="mm-header">
         <div className="mm-shell mm-header-inner">
           <Link href="/" className="mm-brand" aria-label={t.homeLink}>
-            <BrandMark />
+            {config.brandLogo ? (
+              <img className="brand-logo" src={config.brandLogo} alt="" width={26} height={26} />
+            ) : (
+              <BrandMark />
+            )}
             {config.brandName}
           </Link>
         <nav className="mm-nav" aria-label="Main">

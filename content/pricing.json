@@ -5,49 +5,14 @@
   "heroText": "",
   "ctas": [
     {
-      "label": "Get Creator, $1 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "creator",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Creator yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy Creator Lifetime",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "lifetime",
-      "provider": "stripe"
+      "label": "Paid plans — coming soon",
+      "href": "#plans",
+      "primary": false
     },
     {
       "label": "Start free",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
