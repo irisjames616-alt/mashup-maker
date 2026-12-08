@@ -1,39 +1,45 @@
 {
-  "title": "Privacy Policy – Mashup Maker",
-  "description": "What Mashup Maker handles: your audio never leaves your browser, anonymous page counts only, and payment details held by Stripe for paid plans.",
+  "title": "Privacy Policy — Mashup Maker",
+  "description": "Privacy Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "",
+  "heroText": "This page states the privacy policy for Mashup Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "data",
-      "title": "What the site handles",
-      "body": "The short version: your songs stay yours.",
-      "items": [
-        {
-          "title": "Your audio files",
-          "body": "The mashup runs entirely in your browser. Your files are never uploaded to a server, copied to us, or stored anywhere."
-        },
-        {
-          "title": "Page counts",
-          "body": "We keep aggregated, anonymous counts of page views. No cookies, no device storage, no identifiers."
-        },
-        {
-          "title": "Paid accounts",
-          "body": "If you buy a plan, we keep your email address and a payment reference from Stripe. Card numbers are never stored by this site."
-        }
-      ]
+      "id": "data-categories-aggregate-usage-only-email-payme",
+      "title": "Data Categories: Aggregate Usage Only; Email/Payment-Reference If Paid Tier Exists",
+      "body": "This site processes the following categories of data: none (source: browser (local only); purpose: audio upload, BPM/key detection, mixing and export happen entirely in the visitor's browser; files never leave the device; retention: session only; gone when tab closes unless visitor saves locally; processor: first party (in-browser code); legal basis: not_applicable); usage (source: server; purpose: cookieless, identifier-free aggregate page/interaction counts; retention: aggregate, rolling 12 months; processor: first party (static host logs); legal basis: legitimate interest); account/email (source: form + Stripe hosted checkout; purpose: identify paid-tier subscriber, deliver entitlements; retention: life of subscription plus 90 days; processor: first party; billing handled by Stripe; legal basis: contract); payment-reference (source: processor; purpose: subscription status check; retention: per Stripe terms; processor: Stripe (hosted checkout; site never touches card numbers); legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "choices",
-      "title": "Your choices",
-      "body": "Questions, a correction, or a deletion request? Write through the [contact page](/contact/) and we will act on it. Paid-plan billing references are covered further in the [terms](/terms/)."
+      "id": "processors-first-party-stripe-for-billing",
+      "title": "Processors: First Party; Stripe For Billing",
+      "body": "Who processes this data: first party (in-browser code) handles none; first party (static host logs) handles usage; first party; billing handled by Stripe handles account/email; Stripe (hosted checkout; site never touches card numbers) handles payment-reference. No other party receives it."
+    },
+    {
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: none: session only; gone when tab closes unless visitor saves locally; usage: aggregate, rolling 12 months; account/email: life of subscription plus 90 days; payment-reference: per Stripe terms. When that period ends, the data is deleted."
+    },
+    {
+      "id": "visitor-rights-and-contact-route",
+      "title": "Visitor Rights And Contact Route",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://site.example/privacy/"
+    "dateModified": "2026-12-08"
   }
 }

@@ -1,25 +1,30 @@
 {
-  "title": "Refund & Cancellation Policy – Mashup Maker",
-  "description": "How to cancel a Mashup Maker plan and when a refund is made: cancel anytime, active to the end of the paid period, refunds within 14 days of a charge.",
-  "h1": "Refund & Cancellation Policy",
-  "heroText": "",
+  "title": "Refund Policy — Mashup Maker",
+  "description": "Refund Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Mashup Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancel",
-      "title": "Cancelling a plan",
-      "body": "Cancel anytime from your account, or by writing through the [contact page](/contact/). Your plan stays active to the end of the period you paid for, and nothing bills after that. A yearly plan cancelled mid-year is not charged again."
+      "id": "refund-window-and-eligibility-for-subscription-c",
+      "title": "Refund Window And Eligibility For Subscription Charges",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "Ask for a refund within 14 days of a charge and we return it, through the contact form, with the date and amount of the charge. The $1 first month is refunded the same way if you ask within 14 days. Refunds go back to the original payment method."
+      "id": "stripe-billing-contact-route",
+      "title": "Stripe Billing Contact Route",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund & Cancellation Policy",
-    "url": "https://site.example/refund-policy/"
+    "name": "Refund Policy",
+    "dateModified": "2026-12-08"
   }
 }

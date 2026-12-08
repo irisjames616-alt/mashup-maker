@@ -488,7 +488,7 @@
   {
     "id": "mashup-maker",
     "title": "Mashup Maker",
-    "jtbd": "Mixes the two audio files the visitor uploads into one beat-matched mashup entirely in the visitor's browser, detecting each track's BPM and musical key.",
+    "jtbd": "Mixes the two songs you upload into one beat-matched mashup in your browser, with BPM and key detection.",
     "inputs": [
       {
         "id": "fa",
@@ -592,7 +592,7 @@
     "privacyNote": "Both files are decoded and mixed locally with the Web Audio API; nothing is uploaded to any server."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Mixes the two audio files the visitor uploads into one beat-matched mashup entirely in the visitor's browser, detecting each track's BPM and musical key."],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Mixes the two songs you upload into one beat-matched mashup in your browser, with BPM and key detection."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},

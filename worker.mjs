@@ -113,7 +113,11 @@ export function cacheControlFor(pathname, status) {
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const lh = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
+      if (env.SHIPSITE_ENVIRONMENT !== "production") lh["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: lh });
+    }
     if (new URL(request.url).pathname.startsWith("/api/")) {
       const { handleApi } = await import("./backend/api.mjs");
       const apiResponse = await handleApi(request, env);

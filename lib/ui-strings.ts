@@ -4,32 +4,67 @@
 // from here: a tool's labels, buttons, placeholders, progress and result
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "Skip to content",
+  homeLink: "Mashup Maker home",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  slotFaLabel: "Song A — the beat",
+  slotFbLabel: "Song B — the vocal or melody",
+  slotHint: "MP3, WAV, M4A or FLAC",
+  chooseFile: "Choose file",
+  replaceFile: "Replace",
+  dropHere: "Drop the file here",
+  readingFile: "Reading tempo and key…",
+  removeFile: "Remove",
+  fileTooLarge: "That file is over {limit}. Trim it or pick a smaller one.",
+  fileNotAudio: "That is not an audio file. Pick an MP3, WAV, M4A or FLAC file.",
+  decodeFailed: "This file could not be decoded. Try a different export of the song.",
+  mixNotReady: "Add both songs",
+  mixReady: "Mix the mashup",
+  mixWorking: "Mixing…",
+  mixFailed: "The mix failed. Try again, or write to us through the contact page.",
+  progressDetect: "Reading each song's tempo and key",
+  progressRender: "Rendering the beat-matched mix",
+  resultTitle: "Your mashup",
+  resultHint: "Play it here, then download the finished file.",
+  downloadMix: "Download mix (WAV)",
+  exportMp3: "Download mix (MP3, 192 kbps)",
+  exportMp3Busy: "Preparing MP3…",
+  playPause: "Play or pause the mashup",
+  playLabel: "Play",
+  pauseLabel: "Pause",
+  crossfadeLabel: "Crossfade length",
+  beatsUnit: "beats",
+  privacyLine: "Both songs are mixed on your device — nothing is uploaded.",
+  freeLine: "Free and unlimited: no sign-up, no queue, no watermark.",
+  resultEmptyHint: "Your mashup will appear here — no placeholder, no demo.",
+  longTrackNote: "One of the tracks runs past {seconds} seconds — the mix includes all of it, it just renders for longer.",
+  detected: "Detected",
+  bpmFormat: "{bpm} BPM",
+  durationFormat: "{seconds} s",
+  footerNote: "Mashup Maker is an independent site. Your audio never leaves your browser.",
+  footerHeading: "Mashup Maker",
+  primaryCta: "Mix two songs now",
+  contactFormHeading: "Write to us",
+  faqHeading: "Frequently asked questions",
+  contactEmailLabel: "Your email (for the reply)",
+  contactMessageLabel: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Thanks — your message is stored. We reply by email.",
+  contactFailed: "The message could not be sent. Try again in a moment.",
+  contactLink: "Contact",
+  retry: "Try again",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+/** Each secondary language, keyed by its locale code. */
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

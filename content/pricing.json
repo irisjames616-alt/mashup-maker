@@ -5,7 +5,7 @@
   "heroText": "",
   "ctas": [
     {
-      "label": "Get Creator — $1 first month",
+      "label": "Get Creator, $1 first month",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
@@ -57,11 +57,11 @@
       "body": "Three paid plans sit on top of the free tool: for hobbyists who want cleaner exports and saved projects, for creators who publish their mashups, and for occasional users who would rather buy once.",
       "items": [
         {
-          "title": "Free — for hearing two songs together",
+          "title": "Free, for hearing two songs together",
           "body": "$0, no sign-in. The full browser tool, ten mashups a month."
         },
         {
-          "title": "Creator — for hobbyists (Recommended)",
+          "title": "Creator, for hobbyists (Recommended)",
           "body": "$1 for your first month, ~~$6~~ then $6/month. Cancel anytime."
         },
         {
@@ -69,7 +69,7 @@
           "body": "$5 a month, save 17%, billed $60 yearly."
         },
         {
-          "title": "Pro — for creators who publish",
+          "title": "Pro, for creators who publish",
           "body": "$14 a month. Cancel anytime."
         },
         {
@@ -77,7 +77,7 @@
           "body": "$11.67 a month, save 17%, billed $140 yearly."
         },
         {
-          "title": "Creator Lifetime — buy once",
+          "title": "Creator Lifetime, buy once",
           "body": "$49 once. Never renews."
         }
       ]
