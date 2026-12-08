@@ -701,6 +701,28 @@ body {
 .mm-freenote { margin-top: 8px; }
 .mm-freenote a { color: var(--text-quiet); }
 
+/* In-tool upgrade prompt: one card per free-limit moment, quiet by design —
+   the main path stays the tool. Links to /pricing/, never to a checkout. */
+.mm-upgrade {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mm-upgrade-title {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  font-size: 16px;
+}
+.mm-upgrade-body { margin: 0; color: var(--text-quiet); font-size: 15px; line-height: 1.5; }
+.mm-upgrade-cta { min-height: 44px; align-self: flex-start; }
+
 @media (max-width: 900px) {
   .mm-section { grid-template-columns: 1fr; gap: 16px; }
 }
