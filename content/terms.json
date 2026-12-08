@@ -1,48 +1,35 @@
 {
   "title": "Terms of Service – Mashup Maker",
-  "description": "The terms for using Mashup Maker: you must own the rights to the songs you mix, plans renew until cancelled, and the service is provided as is.",
-  "h1": "Terms of service",
-  "heroText": "These terms cover what you may do with Mashup Maker and what we promise. The short version: mix songs you have the rights to, pay for the plan you chose, and treat the output as your own work.",
+  "description": "The rules for using Mashup Maker: what the tool may be used for, your responsibility for the songs you mix, and our independence from every platform named.",
+  "h1": "Terms of Service",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "your-audio",
-      "title": "Songs you upload",
-      "body": "You keep the rights to every song you load and every mashup you export. Mashup Maker takes no rights over your files.",
+      "id": "using",
+      "title": "Using the service",
+      "body": "The free tool is offered as it runs today, in your browser, with the limits the pricing page states. Paid plans add the quota and formats shown on the pricing page.",
       "items": [
         {
-          "title": "You need the rights",
-          "body": "Only upload songs you own, have licensed, or are using in a way copyright law permits. Mixing two songs into a new track can fall under fair use in some cases, but that is a legal judgment, not a feature we provide. The [US Copyright Office fair use index](https://www.copyright.gov/fair-use/) collects how courts have drawn the line."
+          "title": "Your songs and the law",
+          "body": "You are responsible for the rights to the material you upload. Making a mashup for private listening is one thing; publishing one built on copyrighted songs may need permission from the rights holders. Fair use covers some cases, not all. We cannot clear rights for you."
         },
         {
-          "title": "You own the output",
-          "body": "What you export is yours to use, within the rights you already had in the source songs. A dj transition or a full blend does not transfer anyone's rights to you."
-        },
-        {
-          "title": "We may refuse",
-          "body": "Accounts used to process material they have no rights to can be suspended, and we respond to valid takedown notices."
+          "title": "Acceptable use",
+          "body": "Do not upload material you have no right to use, and do not use the tool to build anything unlawful."
         }
       ]
     },
     {
-      "id": "accounts-and-plans",
-      "title": "Accounts and plans",
-      "body": "A paid plan starts when you check out and renews on its schedule until you cancel. Cancelling keeps the plan active to the end of the period you paid for; the refund policy explains money back. Plan limits — mashups per month, song length, export format, saved projects — are the ones stated on the [pricing page](/pricing/) for your plan."
-    },
-    {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the service to break the law, to distribute other people's recordings, or to attack the site. Automated abuse that degrades the service for others may be rate-limited or blocked."
-    },
-    {
-      "id": "as-is",
-      "title": "No warranties",
-      "body": "Mashup Maker is provided as is. We aim for accurate beat matching and clean exports, but we do not guarantee a specific result for every pair of songs, and we are not liable for indirect losses. Nothing here is legal advice."
+      "id": "independence",
+      "title": "Independence",
+      "body": "Mashup Maker is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any music platform, label or competing tool named on this site; those names appear only to describe the market. Nothing here is legal advice. Questions about these terms go through the [contact page](/contact/); see also the [privacy policy](/privacy/) and [refund policy](/refund-policy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of service"
+    "name": "Terms of Service",
+    "url": "https://site.example/terms/"
   }
 }

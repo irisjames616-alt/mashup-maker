@@ -10,80 +10,15 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
+//
+// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // Chrome
-  skipToContent: "Skip to content",
-  toolName: "Mashup Maker",
-  menuOpen: "Open menu",
-  menuClose: "Close menu",
-  brandTagline: "Mix two songs in your browser",
-  footerMadeWith: "Free, no account, no upload step.",
-
-  // Drop decks
-  deckA: "Track A",
-  deckB: "Track B",
-  deckAHint: "The song that carries the mix",
-  deckBHint: "The song that joins in",
-  dropPrompt: "Drop an audio file here, or choose one",
-  changeTrack: "Change song",
-  removeTrack: "Remove",
-  reading: "Reading the audio…",
-  bpmLabel: "BPM",
-  keyLabel: "Key",
-  detectNote: "Detection looks uncertain for this file — the mix will still land on the beat.",
-  errorDecode: "That file would not open as audio. Try an MP3, WAV, M4A, OGG or FLAC.",
-  errorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-
-  // Example songs (real CC BY tracks shipped with the site)
-  exampleA: "Load an example song for Track A",
-  exampleB: "Load an example song for Track B",
-  exampleCredit: "Example songs: “Miss You” and “New Start!” by PIKASONIC (soundcloud.com/pika5onic), CC BY 3.0, via",
-  exampleCreditSource: "Wikimedia Commons",
-
-  // Primary action
-  primaryNotReady: "Add both songs",
-  primaryReady: "Blend these two songs",
-  primaryWorking: "Blending…",
-  freeNote: "Runs in your browser — your songs stay on your device.",
-
-  // Progress stages
-  stageBlend: "Matching the tempos and blending…",
-  stageEncode: "Encoding the MP3…",
-  progressLabel: "Blending progress",
-
-  // Result
-  resultHeading: "Your mashup",
-  resultEmptyHint: "Pick two songs above, then blend.",
-  play: "Play",
-  pause: "Pause",
-  playAria: "Play the mashup",
-  pauseAria: "Pause the mashup",
-  seekLabel: "Seek in the mashup",
-  download: "Download MP3",
-  comingSoon: "Paid plans are coming soon",
-  downloadNote: "192 kbps MP3 · {duration}",
-  startOver: "Start over",
-
-  // Errors
-  errorGeneric: "Something went wrong while blending. Try two different files.",
-
-  // Free-plan limit (moment: limit) — the contract's max_track_minutes
-  limitTitle: "That song runs past the free 3-minute limit",
-  limitFreeLabel: "Free",
-  limitPaidLabel: "Creator",
-  limitNotCapped: "not capped",
-  limitWorkaround: "Free still blends the first 3 minutes of each song — press Blend below and hear that now.",
-  offerButton: "Get Creator — $1 first month",
-  offerTerms: "then $6/month",
-
-  // Export moment (the contract's export paywall, beside the download)
-  exportOfferTitle: "Your mashup is done — hear it in 320 kbps",
-  offerBullet1: "Cleaner exports: 320kbps MP3",
-  offerBullet2: "Tracks up to 10 minutes each",
-  offerBullet3: "Save 20 projects and re-open them any time",
-  exportOfferWorkaround: "Downloading at 192 kbps still works, free.",
+  // toolStart: "Start",
+  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -93,7 +28,8 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {};
+const translations: Record<string, Partial<UiStrings>> = {
+};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

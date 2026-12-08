@@ -1,280 +1,385 @@
 {
-  "title": "Mashup Maker – Free Online Song Mashup Maker",
-  "description": "Make a beat-matched mashup from two songs right in your browser. Free, no sign-up, no queue — your files stay on your device.",
+  "title": "Mashup Maker – Mix Two Songs Online Free",
+  "description": "Make a mashup of two songs in your browser. Free, no sign-up, no upload: BPM and key detection, beat-matched mixing and instant MP3 export.",
   "brandName": "Mashup Maker",
   "domain": "mashup-maker.shipsite-preview.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Free Mashup Maker – Mix Two Songs Online",
-      "description": "Mashup Maker blends two songs into one beat-matched track in your browser. Free, no sign-up, and your files stay on your device. Download an MP3 in minutes.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Mashup Maker",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:1da4854d34e85f987e8da9d3a3183138b5293e2f0505a076549d72fbd0287031",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing – Mashup Maker Plans",
-      "description": "Mashup Maker plans: a free browser mixer, Creator from $6/month with a $1 first month, and Pro for longer tracks and lossless export. Cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "cac0a25cd6e2c021330b6098f2cfbabaf76777ffed2c2f6af8c2d4ad65523cc8",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:6f9bfa8926c36eeb668d562dca74448df17c858c489782de971d2a552e8c94b5",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – Mashup Maker",
-      "description": "How Mashup Maker handles the data you give it: account details, uploaded songs, payment processing through Stripe, and how to have your data deleted.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:58fc61408858d4278ad37445f14d95f1a7468c72ea1597f38c4d03b883821a32",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service – Mashup Maker",
-      "description": "The terms for using Mashup Maker: you must own the rights to the songs you mix, plans renew until cancelled, and the service is provided as is.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:16356e2ee432154b8284a8dbeaea9fa72518f3198cd758828d86e79da9dcdd63",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund and Cancellation Policy – Mashup Maker",
-      "description": "How to cancel a Mashup Maker plan and when a charge can be refunded: monthly and yearly plans, the lifetime pack, and how to reach us about a charge.",
-      "index": false,
-      "canonical": "/refund-policy/",
-      "navLabel": "Refunds",
-      "role": "legal",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:10d9323f4d82c177c2260517f3663a1823906ebd393e3acd2e943f72087e1d6e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact – Mashup Maker",
-      "description": "Reach Mashup Maker through the message form: a mashup result that sounds wrong, a billing question, a privacy or deletion request, or a missing feature.",
-      "index": false,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "b8658733577fbfe956d5ab8dfd0f65d6214fef0fa8ac968503bb3bf129930d61",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:bf888f5a18390e22f4e571204b22447778d88fc68915df3abc2ebadf7e3e764c",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-07"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Mashup Maker – Mix Two Songs Online Free",
+    "description": "Mix two songs into one beat-matched mashup free, right in your browser. No sign-up, no upload, MP3 download. BPM and key detection included.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Mashup Maker",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:d61cb557c8946d36d26efdaedf48aa57c01066f23972ce72654de3922d7365d2",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Mashup Maker Plans",
+    "description": "Free mashups in your browser, or a paid plan for cleaner exports, longer tracks and a commercial license. Creator $6/mo, Pro $14/mo, Lifetime $49 once.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "f8273c280cb77f94f1dd7d9359805e12352458ad6e661b6116675dba1707a627",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:1e3379b43dd2483144417b2163cd051bea827749e1c4addc5d36cfcb80d8dba8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Mashup Maker",
+    "description": "What Mashup Maker handles: your audio never leaves your browser, anonymous page counts only, and payment details held by Stripe for paid plans.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:046da56208261a0904a6980c98e1cc6eedbb35c72fa46bc0d6617bd1b1afe459",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Mashup Maker",
+    "description": "The rules for using Mashup Maker: what the tool may be used for, your responsibility for the songs you mix, and our independence from every platform named.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:089cbe02fd5ed0d3d85b465c7bbaa1a381e5d516037418cb85445bc687892726",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund & Cancellation Policy – Mashup Maker",
+    "description": "How to cancel a Mashup Maker plan and when a refund is made: cancel anytime, active to the end of the paid period, refunds within 14 days of a charge.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:418ed02b638460ec02e7359ff85a299fd7d2fa6508ab5fbabd8d45e30ced5285",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Us – Mashup Maker",
+    "description": "Write to Mashup Maker about a wrong result, a billing question, a privacy request or a missing feature. The message form on this page reaches the owner.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:09b515abd995105bd59e37f76edddf444c6a742f33b984de9ddde8dcd30f294f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  }
+],
   "nav": [
-    {
-      "label": "Mashup Maker",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Mashup Maker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#10241c",
-    "surface": "#1b3a2e",
-    "text": "#f2efe3",
-    "accent": "#d6f252",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#f8f4ec",
+  "surface": "#fffdf7",
+  "text": "#133a35",
+  "accent": "#f2a51d",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One container, one left edge: a brand-colour band opens each",
-    "navigationModel": "Header: wordmark left, four grouped links and one quiet acce",
-    "heroComposition": "Headline and one lede on the committed pine-green field, lef",
-    "radiusFamily": "One rounded family: 14px on cards and decks, 10px on control",
-    "buttonGeometry": "Filled rounded rectangles, 48px+ tall for the primary, one l",
-    "surfaceTreatment": "Panels are one tone step from the ground, no outlines, no sh",
-    "backgroundTexture": "None on the ground. The only texture is drawn code: the two",
-    "dataDisplay": "Big labelled figures (BPM, key, minutes) in the display face",
-    "iconLanguage": "No icon tiles; the only glyphs are play/pause, upload arrow",
-    "sectionSequence": [
-      "brand-band-with-headline-lede",
-      "tool-card-the-whole-loop",
-      "how-it-works-in-three-stages",
-      "who-it-is-for-prose-photograph",
-      "closing-band-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "per-track BPM/key readouts count in when a file is read",
-      "the result waveform draws itself left-to-right on arrival (t",
-      "progress bar fills with a stage headline; all motion rests i"
-    ],
-    "typeScale": 1.28,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#10241c",
-      "surface": "#1b3a2e",
-      "text": "#f2efe3",
-      "accent": "#d6f252",
-      "secondary": "#7fc8a9",
-      "gradient": {
-        "angle": 180,
-        "from": "#283d22",
-        "to": "#4b622c"
-      },
-      "font": "'Hanken Grotesk', system-ui, sans-serif",
-      "headingFont": "'Bricolage Grotesque', 'Hanken Grotesk', sans-serif"
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "start"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.33,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1180,
+  "colors": {
+    "background": "#f8f4ec",
+    "surface": "#fffdf7",
+    "text": "#133a35",
+    "accent": "#f2a51d",
+    "secondary": "#8fd6c6",
+    "gradient": {
+      "angle": 180,
+      "from": "#f7ebd3",
+      "to": "#f6dcae"
     },
-    "variantDefaults": {
-      "hero": "brand-colour band, headline at display size on the left edge"
-    },
-    "aestheticDirection": "crossfade desk",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.15,
-        "section": 1.3
-      },
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.9,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Every mashup starts as two songs that disagree.",
-      "lede": "Drop in two songs and hear a beat-matched mashup in your browser — free, no sign-up, and the files stay on your device."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Atkinson Hyperlegible',system-ui,sans-serif",
+    "headingFont": "'Bricolage Grotesque',system-ui,sans-serif"
   },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1,
+      "section": 1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "What do your two favourite songs sound like together?",
+    "lede": "Drop in two songs — Mashup Maker beat-matches them right in your browser and hands you a mashup to keep."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "无按钮标题组：h1 与一句导语，唯一的行动引导交给右侧工具卡",
+                "source": "tool",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "台式混音卡：面板底色比地面亮一档，两个唱片封套式上传槽并排，琥珀主按钮横贯卡宽，结果区在按钮正下方",
+                "source": "tool",
+                "capability": "mashup-maker",
+                "motion": "文件读入后槽内标签淡入，结果波形从左到右显现，prefers-reduced-motion 下直接呈现"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "三步短句，编号为正文同尺寸的真实序号",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "照片带圆角与面板同底色衬边，配一句话图注",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "两张示例卡：CC 授权示例曲目与说明，点按即把示例载入工具",
+                "source": "start"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "gallery",
+                "variant": "一张访客世界照片，说明成品被带走的场景",
+                "source": "start"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "结尾单一动作：Mix another two songs，链接回 #tool",
+        "source": "start",
+        "motion": "平滑滚动到工具"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -282,633 +387,519 @@
           "type": "nav"
         },
         {
-          "type": "hero",
-          "variant": "brand-colour band: headline and one lede on the deep pine fi",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "one bounded surface-tone card: two half-moon track decks (mi",
-          "source": "tool",
-          "capability": "browser-mashup"
-        },
-        {
-          "type": "steps",
-          "variant": "three stages drawn with the crossfade motif: two waveforms a",
-          "source": "how-it-works"
-        },
-        {
-          "type": "group",
-          "source": "who-this-is-for",
+          "type": "row",
           "children": [
             {
-              "type": "prose",
-              "source": "who-this-is-for",
-              "span": 5
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "无按钮标题组：h1 与一句导语，唯一的行动引导交给右侧工具卡",
+                  "source": "tool",
+                  "emphasis": "lead"
+                }
+              ]
             },
             {
-              "type": "media",
-              "variant": "dimmed bedroom-listener photograph cut on a slight diagonal,",
-              "source": "who-this-is-for",
-              "span": 7
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "台式混音卡：面板底色比地面亮一档，两个唱片封套式上传槽并排，琥珀主按钮横贯卡宽，结果区在按钮正下方",
+                  "source": "tool",
+                  "capability": "mashup-maker",
+                  "motion": "文件读入后槽内标签淡入，结果波形从左到右显现，prefers-reduced-motion 下直接呈现"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "三步短句，编号为正文同尺寸的真实序号",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "照片带圆角与面板同底色衬边，配一句话图注",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "两张示例卡：CC 授权示例曲目与说明，点按即把示例载入工具",
+                  "source": "start"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "gallery",
+                  "variant": "一张访客世界照片，说明成品被带走的场景",
+                  "source": "start"
+                }
+              ]
             }
           ]
         },
         {
           "type": "actions",
-          "variant": "closing band on the brand field, one accent button whose wor",
-          "source": "get-started"
+          "variant": "结尾单一动作：Mix another two songs，链接回 #tool",
+          "source": "start",
+          "motion": "平滑滚动到工具"
         },
         {
           "type": "footer"
         }
       ]
     }
-  },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline on the brand field with a monthly/annual bill",
-            "source": "plans",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "plan cards side by side on one desktop screen: Free, Creator",
-            "source": "plans",
-            "span": 12
-          },
-          {
-            "type": "table",
-            "variant": "one comparison table, the only table on the page",
-            "source": "plans",
-            "span": 12,
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "prose",
-            "source": "compare-note",
-            "span": 8
-          },
-          {
-            "type": "faq",
-            "variant": "billing, cancelling and refunds questions only, no repeated",
-            "source": "faq",
-            "span": 8
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/account/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline and one line, then the sign-in surface",
-            "source": "what-you-see",
-            "emphasis": "lead"
-          },
-          {
-            "type": "group",
-            "source": "what-you-see",
-            "children": [
-              {
-                "type": "dataGrid",
-                "variant": "the plan's key facts as data at a glance: plan, monthly allo",
-                "source": "what-you-see",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "one quiet photograph of a listener on headphones",
-                "source": "no-account-yet",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "the no-account-yet explanation with a quiet link back to the",
-            "source": "no-account-yet",
-            "span": 7
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "headline and one line; the way to reach them is the first th",
-            "source": "what-to-write",
-            "emphasis": "lead"
-          },
-          {
-            "type": "form",
-            "variant": "working message form with a visible status line",
-            "source": "what-to-write",
-            "span": 7,
-            "capability": "contact-message",
-            "children": [
-              {
-                "type": "input",
-                "label": "Your email",
-                "name": "email",
-                "required": true,
-                "inputType": "email"
-              },
-              {
-                "type": "textarea",
-                "label": "Your message",
-                "name": "message",
-                "required": true
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "what to include, set as four short labelled items beside the",
-            "source": "what-to-write",
-            "span": 5
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot-help-with",
-            "span": 7
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Contact form",
-      "summary": "Validates and trims the visitor's message fields in the browser and hands the message to the site's contact route (data-shipsite-contact) for delivery to the owner's inbox.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message and reply address go to the site owner's monitored inbox only; nothing is published.",
-      "inputs": [
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Status line"
-        }
-      ],
-      "states": {
-        "idle": "Empty fields, form ready",
-        "working": "Sending…",
-        "success": "Message sent — we usually reply within two working days",
-        "error": "What is missing or what went wrong, in plain words",
-        "empty": "No message yet"
-      },
-      "validation": [
-        {
-          "id": "email-shape",
-          "rule": "email matches a normal address shape",
-          "message": "Add the email we should reply to"
-        },
-        {
-          "id": "message-length",
-          "rule": "message at least 20 characters",
-          "message": "Tell us a little more so we can reproduce it"
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 20000,
-        "notes": "No file attachments on the contact form"
-      },
-      "telemetry": [
-        "contact-message-run"
-      ]
-    }
-  ],
+  }
+},
+  "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "browser-mashup",
-      "title": "Mashup Maker",
-      "jtbd": "Given two audio files from the visitor's device, detect each track's tempo (BPM) and musical key in the browser, time-stretch one track to the other's tempo, align the two by key and bar, crossfade them into one track, and hand back a playa",
-      "inputs": [
-        {
-          "id": "tracka",
-          "kind": "file",
-          "label": "Track A",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 2-4 min MP3 or WAV with vocals, 4-10 MB"
+  {
+    "id": "mashup-maker",
+    "title": "Mashup Maker",
+    "jtbd": "Mixes the two audio files the visitor uploads into one beat-matched mashup entirely in the visitor's browser, detecting each track's BPM and musical key.",
+    "inputs": [
+      {
+        "id": "fa",
+        "kind": "file",
+        "label": "First song",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
+        }
+      },
+      {
+        "id": "fb",
+        "kind": "file",
+        "label": "Second song",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 3-5 min MP3 or WAV with vocals, 4-10 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Mashup player and download",
+      "description": "A playable beat-matched mashup of the two uploads with each track's detected BPM and key shown on its slot, and a Download mix (WAV) control once the mix is ready."
+    },
+    "acceptance": [
+      {
+        "id": "mix-two-songs",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "fa",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "upload",
+            "target": "fb",
+            "fixture": "music-wav"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-song-slot=fa]",
+            "contains": "120 BPM"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-song-slot=fb]",
+            "contains": "major"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool]",
+            "attr": "data-state",
+            "value": "success",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "download",
+            "target": "Download mix (WAV)",
+            "type": "wav",
+            "minSeconds": 1
+          }
+        ]
+      },
+      {
+        "id": "fa-test-music",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "fa": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          },
+          "fb": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
           }
         },
-        {
-          "id": "trackb",
-          "kind": "file",
-          "label": "Track B",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a complete 2-4 min MP3 or WAV with vocals, 4-10 MB"
-          }
-        }
-      ],
-      "output": {
-        "label": "Your mashup",
-        "description": "Per-track cards showing detected BPM and key as soon as each file is read; then the mashup: a code-drawn waveform of the crossfaded result, a play/pause player, and a Download MP3 button (192 kbps on"
-      },
-      "acceptance": [
-        {
-          "id": "two-tracks-blend",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "120 BPM"
-            },
-            {
-              "kind": "contains",
-              "value": "8B"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 1500
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "120 BPM"
-            },
-            {
-              "do": "expect-audio"
-            },
-            {
-              "do": "download",
-              "target": "Download MP3",
-              "minBytes": 10000,
-              "type": "mp3",
-              "minSeconds": 1
-            }
-          ],
-          "files": {
-            "tracka": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            },
-            "trackb": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          },
-          "steps": [
-            "s1",
-            "s2",
-            "s3"
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Both songs are decoded, analysed and mixed with the Web Audio API inside the visitor's browser tab; no audio bytes are uploaded to any server. Decode/encode libraries are bundled with the page."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "file-transform"
+        "expectedState": "success",
+        "platformNote": "Added by Shipsite: no successful case uploaded a file to fa, fb, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Both files are decoded and mixed locally with the Web Audio API; nothing is uploaded to any server."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Mixes the two audio files the visitor uploads into one beat-matched mashup entirely in the visitor's browser, detecting each track's BPM and musical key."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "629e1a38e834e92c97b177c802553356f5230004c090be797c6c33fde214a128",
   "assetPlan": [
-    {
-      "path": "/images/hero-studio.png",
-      "subject": "A dim bedroom studio at night: laptop open, small monitors, headphone resting on the desk, warm desk-lamp light",
-      "purpose": "",
-      "alt": "A dimly lit bedroom desk at night with a laptop, studio monitors and headphones",
-      "source": "https://images.pexels.com/photos/7097823/pexels-photo-7097823.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-man-sitting-at-the-table-7097823/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set behind the pine-green hero band at low visibility under a heavy green duotone scrim, so the field reads as one committed colour and the tool card stays the",
-      "shape": "full-bleed behind the hero band"
-    },
-    {
-      "path": "/images/dj-controller-hands.png",
-      "subject": "Close-up of two hands on a small DJ controller, fingers on the faders",
-      "purpose": "",
-      "alt": "Close-up of hands adjusting the faders on a small DJ controller",
-      "source": "https://images.pexels.com/photos/8132710/pexels-photo-8132710.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-using-a-music-mixer-8132710/",
-      "license": "pexels-license",
-      "attribution": "Anna Pou via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set as a wide figure beside the three stages, green duotone, rounded corners"
-    },
-    {
-      "path": "/images/bedroom-listener.png",
-      "subject": "A young person in a bedroom listening on headphones at a laptop",
-      "purpose": "",
-      "alt": "A young person wearing headphones at a laptop in a bedroom",
-      "source": "https://images.pexels.com/photos/4011252/pexels-photo-4011252.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-in-blue-hoodie-sitting-on-bed-using-black-laptop-computer-4011252/",
-      "license": "pexels-license",
-      "attribution": "Sarah Dietz via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "who-this-is-for",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Cut on a slight diagonal beside the prose, warm light, no overlay heavier than the duotone"
-    },
-    {
-      "path": "/images/desk-speakers.png",
-      "subject": "A pair of small desk speakers beside a laptop in warm evening light",
-      "purpose": "",
-      "alt": "Small desk speakers next to a laptop in warm evening light",
-      "source": "https://images.pexels.com/photos/205508/pexels-photo-205508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/silver-and-black-laptop-205508/",
-      "license": "pexels-license",
-      "attribution": "Burak The Weekender via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "get-started",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A quiet horizontal figure inside the closing band, letting the lime button stay the loudest element"
-    },
-    {
-      "path": "/images/studio-monitors-pricing.png",
-      "subject": "A small home studio corner with monitors and a laptop",
-      "purpose": "",
-      "alt": "A home studio corner with monitor speakers and a laptop",
-      "source": "https://images.pexels.com/photos/11044764/pexels-photo-11044764.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/computer-screens-and-speakers-on-a-wooden-desk-11044764/",
-      "license": "pexels-license",
-      "attribution": "John Taran via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plans",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A single narrow band figure between the plan cards and the comparison table, heavily dimmed"
-    },
-    {
-      "path": "/images/listener-phone.png",
-      "subject": "A person listening to music on a phone with one earbud",
-      "purpose": "",
-      "alt": "A person listening to music through a phone earbud",
-      "source": "https://images.pexels.com/photos/8327466/pexels-photo-8327466.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/man-in-jacket-listening-to-music-8327466/",
-      "license": "pexels-license",
-      "attribution": "MART PRODUCTION via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/account/",
-      "sectionId": "no-account-yet",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A small rounded figure beside the prose, duotone"
-    },
-    {
-      "path": "/images/desk-notebook.png",
-      "subject": "An open notebook and a cup of coffee on a desk",
-      "purpose": "",
-      "alt": "An open notebook and a coffee cup on a desk",
-      "source": "https://images.pexels.com/photos/204511/pexels-photo-204511.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/closeup-photo-of-blue-pen-tinted-spiral-notepad-placed-beside-pen-die-cast-car-and-coffee-cup-204511/",
-      "license": "pexels-license",
-      "attribution": "David Bares via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A small square figure beside the form, duotone, rounded"
-    },
-    {
-      "path": "/images/entities/plan-free.svg",
-      "subject": "Free",
-      "purpose": "",
-      "alt": "Free",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-free",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-creator.svg",
-      "subject": "Creator",
-      "purpose": "",
-      "alt": "Creator",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-creator",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-creator-lifetime.svg",
-      "subject": "Creator Lifetime",
-      "purpose": "",
-      "alt": "Creator Lifetime",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-creator-lifetime",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/plan-pro.svg",
-      "subject": "Pro",
-      "purpose": "",
-      "alt": "Pro",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-pro",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#10241C;--surface:#1B3A2E;--surface-2:#24473A;--text:#F2EFE3;--text-quiet:#A8C4B4;--accent:#D6F252;--accent-ink:#14301F;--mint:#7FC8A9;--radius:14px;--radius-small:10px;--edge:rgba(242,239,227,.16);--max-width:1120px;--font-display:'Bricolage Grotesque',sans-serif;--font-body:'Hanken Grotesk',sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.015em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}.container{max-width:var(--max-width);margin-inline:auto;padding-inline:24px}.primary-btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--radius-small);min-height:48px;padding:12px 28px;font-weight:600;cursor:pointer}.primary-btn:hover{background:#C4E63E}.primary-btn:active{background:#B3D733}.primary-btn[aria-disabled='true']{background:#3A5A4A;color:var(--text-quiet);cursor:not-allowed}.secondary-btn{background:transparent;color:var(--text);border:2px solid var(--edge);border-radius:var(--radius-small);min-height:44px;padding:10px 22px}.primary-btn:focus-visible,.secondary-btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.drop-deck{border:2px dashed var(--edge);border-radius:var(--radius);min-height:120px;background:var(--surface)}.drop-deck.is-dragover{border-color:var(--accent);background:var(--surface-2)}input[type=text],input[type=email],textarea{background:var(--surface);border:1.5px solid var(--edge);border-radius:var(--radius-small);color:var(--text);min-height:44px;padding:10px 14px}table{border-collapse:collapse;width:100%}th,td{padding:12px 14px;border-bottom:1px solid var(--edge);text-align:left}@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}",
+  {
+    "path": "/images/hero-studio.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A man working on music at a desk in a dim attic bedroom at night",
+    "source": "https://images.pexels.com/photos/7097823/pexels-photo-7097823.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-man-sitting-at-the-table-7097823/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/dj-controller-hands.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "Close-up of a hand moving a fader on a small mixing controller",
+    "source": "https://images.pexels.com/photos/8132710/pexels-photo-8132710.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-using-a-music-mixer-8132710/",
+    "license": "pexels-license",
+    "attribution": "Anna Pou via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": "",
+    "caption": "The crossfade that joins your two songs is the same fader move DJs make by hand."
+  },
+  {
+    "path": "/images/listener-phone.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A man listening to music on his phone outdoors",
+    "source": "https://images.pexels.com/photos/8327466/pexels-photo-8327466.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/man-in-jacket-listening-to-music-8327466/",
+    "license": "pexels-license",
+    "attribution": "MART PRODUCTION via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "start",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": "",
+    "caption": "The finished mashup exports as a file you can take anywhere."
+  },
+  {
+    "path": "/images/bedroom-listener.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A young person in a hoodie sitting on a bed with headphones and a laptop",
+    "source": "https://images.pexels.com/photos/4011252/pexels-photo-4011252.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-in-blue-hoodie-sitting-on-bed-using-black-laptop-computer-4011252/",
+    "license": "pexels-license",
+    "attribution": "Sarah Dietz via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": ""
+  },
+  {
+    "path": "/images/desk-speakers.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A small white desktop speaker beside an open laptop and a tablet on a white desk",
+    "source": "https://images.pexels.com/photos/205508/pexels-photo-205508.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/silver-and-black-laptop-205508/",
+    "license": "pexels-license",
+    "attribution": "Burak The Weekender via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "trust",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": ""
+  },
+  {
+    "path": "/images/studio-monitors-pricing.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A home studio desk with monitor speakers and a screen showing a DAW arrangement",
+    "source": "https://images.pexels.com/photos/11044764/pexels-photo-11044764.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/computer-screens-and-speakers-on-a-wooden-desk-11044764/",
+    "license": "pexels-license",
+    "attribution": "John Taran via Pexels",
+    "kind": "decorative",
+    "role": "atmospheric-background",
+    "route": "/pricing/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/desk-notebook.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "An open spiral notebook with a pen and a coffee cup on a desk",
+    "source": "https://images.pexels.com/photos/204511/pexels-photo-204511.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/closeup-photo-of-blue-pen-tinted-spiral-notepad-placed-beside-pen-die-cast-car-and-coffee-cup-204511/",
+    "license": "pexels-license",
+    "attribution": "David Bares via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "write",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": ""
+  },
+  {
+    "path": "/images/entities/mashups-per-month.svg",
+    "subject": "Mashups per month",
+    "purpose": "",
+    "alt": "Mashups per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Mashups per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/track-length.svg",
+    "subject": "Track length",
+    "purpose": "",
+    "alt": "Track length",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Track length",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/export.svg",
+    "subject": "Export",
+    "purpose": "",
+    "alt": "Export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-projects.svg",
+    "subject": "Saved projects",
+    "purpose": "",
+    "alt": "Saved projects",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved projects",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/commercial-license.svg",
+    "subject": "Commercial license",
+    "purpose": "",
+    "alt": "Commercial license",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Commercial license",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/billing.svg",
+    "subject": "Billing",
+    "purpose": "",
+    "alt": "Billing",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Billing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#f8f4ec;--surface:#fffdf7;--surface-deep:#efe7d6;--text:#133a35;--text-soft:#41615a;--accent:#f2a51d;--accent-ink:#133a35;--accent-edge:#8a5c00;--result:#8fd6c6;--line:#8a7c63;--radius-panel:16px;--radius-btn:10px;--font-display:'Bricolage Grotesque',system-ui,sans-serif;--font-body:'Atkinson Hyperlegible',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:18px;line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:600;color:var(--text);text-wrap:balance}p,li,figcaption{text-wrap:pretty}a{color:var(--text);text-decoration-thickness:1.5px;text-underline-offset:3px}.btn-primary{background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent-edge);border-radius:var(--radius-btn);min-height:48px;padding:12px 28px;font-family:var(--font-display);font-weight:600}.btn-primary:hover{background:#f7b64a}.btn-primary:active{background:#d98e08;transform:translateY(2px)}.btn-primary[aria-disabled=true]{opacity:.55;cursor:not-allowed}.btn-primary:focus-visible,.upload-zone:focus-visible,.play-toggle:focus-visible,a:focus-visible{outline:3px solid var(--accent-edge);outline-offset:2px}.upload-zone{border:2px dashed var(--line);border-radius:var(--radius-panel);background:var(--surface)}.upload-zone:hover,.upload-zone.dragover{border-color:var(--accent-edge);background:var(--surface-deep)}.play-toggle[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}input,select,output{font-family:var(--font-body);font-size:16px;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "browser-mashup"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "mashup-maker"
   ],
-  "ogImage": "/images/hero-studio.png",
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
+  "ogImage": "/images/dj-controller-hands.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Mashup Maker",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund policy",
-          "href": "/refund-policy/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with any streaming service, record label or DJ software maker. Mixing songs you do not hold the rights to can raise fair use questions — our terms and the U.S. Copyright Office Fair Use Index explain where to start.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Mashup Maker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund-policy/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
     ]
   }
+],
+  "footerNote": "Mashup Maker is an independent site run by its owner, not affiliated with RaveDJ, Spotify, YouTube or any platform named here. Your audio never leaves your browser."
 }

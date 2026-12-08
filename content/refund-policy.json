@@ -1,34 +1,25 @@
 {
-  "title": "Refund and Cancellation Policy – Mashup Maker",
-  "description": "How to cancel a Mashup Maker plan and when a charge can be refunded: monthly and yearly plans, the lifetime pack, and how to reach us about a charge.",
-  "h1": "Refunds and cancellations",
-  "heroText": "You can cancel any paid plan at any time, and the plan stays active until the end of the period you have already paid for. This page explains when money comes back and how to ask.",
+  "title": "Refund & Cancellation Policy – Mashup Maker",
+  "description": "How to cancel a Mashup Maker plan and when a refund is made: cancel anytime, active to the end of the paid period, refunds within 14 days of a charge.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
+      "id": "cancel",
       "title": "Cancelling a plan",
-      "body": "Cancel from your account page, or ask us to do it through the contact form. Cancelling stops the next renewal charge immediately.",
-      "items": [
-        {
-          "title": "Monthly and yearly plans",
-          "body": "Your plan runs to the end of the current billing period, then stops. Partial-period refunds are not issued for time you did not use."
-        },
-        {
-          "title": "Lifetime pack",
-          "body": "The $49 Creator Lifetime pack is a one-time purchase with no renewals to cancel. It stays yours unless you ask for a refund under the terms below."
-        }
-      ]
+      "body": "Cancel anytime from your account, or by writing through the [contact page](/contact/). Your plan stays active to the end of the period you paid for, and nothing bills after that. A yearly plan cancelled mid-year is not charged again."
     },
     {
       "id": "refunds",
-      "title": "When we refund",
-      "body": "We refund a charge that went wrong: a double charge, a renewal you meant to stop, a first month billed at the wrong amount, or a plan that did not deliver what this site states. Write to us through the contact form within 30 days of the charge, and tell us which charge, when it landed, and what went wrong. Refunds go back to the original payment method. Cancel-anytime means no future charges; it does not by itself mean past charges return, which is why we look at each case rather than promise blanket refunds we cannot honor."
+      "title": "Refunds",
+      "body": "Ask for a refund within 14 days of a charge and we return it, through the contact form, with the date and amount of the charge. The $1 first month is refunded the same way if you ask within 14 days. Refunds go back to the original payment method."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refunds and cancellations"
+    "name": "Refund & Cancellation Policy",
+    "url": "https://site.example/refund-policy/"
   }
 }

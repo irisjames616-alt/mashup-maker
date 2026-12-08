@@ -8,10 +8,12 @@
     "/images/listener-phone.png",
     "/images/studio-monitors-pricing.png",
     "/images/vision-manifest.json",
-    "/images/entities/plan-free.svg",
-    "/images/entities/plan-creator.svg",
-    "/images/entities/plan-creator-lifetime.svg",
-    "/images/entities/plan-pro.svg"
+    "/images/entities/mashups-per-month.svg",
+    "/images/entities/track-length.svg",
+    "/images/entities/export.svg",
+    "/images/entities/saved-projects.svg",
+    "/images/entities/commercial-license.svg",
+    "/images/entities/billing.svg"
   ],
   "missing": []
 }

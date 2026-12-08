@@ -1,145 +1,238 @@
 {
   "title": "Pricing – Mashup Maker Plans",
-  "description": "Mashup Maker plans: a free browser mixer, Creator from $6/month with a $1 first month, and Pro for longer tracks and lossless export. Cancel anytime.",
+  "description": "Free mashups in your browser, or a paid plan for cleaner exports, longer tracks and a commercial license. Creator $6/mo, Pro $14/mo, Lifetime $49 once.",
   "h1": "Mashup Maker pricing",
-  "heroText": "Mashup Maker plans are for people who keep mixing two songs into finished tracks: a few mashups a month or a batch for a set, a podcast intro or a wedding first dance. Pick the plan by how long your songs run and how you want the result.",
-  "ctas": [],
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Get Creator — $1 first month",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "creator",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Creator yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "creator-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy Creator Lifetime",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "lifetime",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "body": "Every plan uses the same mixer. The plans differ in how many mashups you can make, how long each song can run, and what you get back as a file.",
       "id": "plans",
+      "title": "Plans",
+      "body": "Three paid plans sit on top of the free tool: for hobbyists who want cleaner exports and saved projects, for creators who publish their mashups, and for occasional users who would rather buy once.",
       "items": [
         {
-          "body": "For a first try. Load two songs, hear the crossfade, and keep what the browser tool gives you at no cost. Its limits are shown right in the tool.",
-          "title": "Free — $0"
+          "title": "Free — for hearing two songs together",
+          "body": "$0, no sign-in. The full browser tool, ten mashups a month."
         },
         {
-          "body": "Regular price $6.00. New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects.",
-          "title": "Creator — $1 for your first month, then $6/month"
+          "title": "Creator — for hobbyists (Recommended)",
+          "body": "$1 for your first month, ~~$6~~ then $6/month. Cancel anytime."
         },
         {
-          "body": "The same Creator plan billed once: $60 a year instead of $72. Save 17%. Same 60 mashups per month, 10-minute songs, MP3 export and 20 saved projects.",
-          "title": "Creator yearly — $5/month"
+          "title": "Creator yearly",
+          "body": "$5 a month, save 17%, billed $60 yearly."
         },
         {
-          "body": "Pay once, keep the Creator limits for good: 60 mashups per month, 10-minute songs, MP3 320 kbps export, 20 saved projects. No renewals.",
-          "title": "Creator Lifetime — $49 once"
+          "title": "Pro — for creators who publish",
+          "body": "$14 a month. Cancel anytime."
         },
         {
-          "body": "For longer sources and cleaner results: 200 mashups per month, songs up to 20 minutes, WAV lossless plus MP3 320 kbps export, 100 saved projects.",
-          "title": "Pro — $14/month"
+          "title": "Pro yearly",
+          "body": "$11.67 a month, save 17%, billed $140 yearly."
         },
         {
-          "body": "Pro billed once a year: $140 instead of $168. Save 17%. Same 200 mashups, 20-minute songs, WAV and MP3 export, 100 saved projects.",
-          "title": "Pro yearly — $11.67/month"
+          "title": "Creator Lifetime — buy once",
+          "body": "$49 once. Never renews."
         }
-      ],
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "Every plan's quota and export quality, side by side.",
       "table": {
+        "caption": "Mashup Maker plans compared",
         "columns": [
-          "Plan",
-          "Price",
-          "Mashups / month",
-          "Song length",
-          "Export",
-          "Saved projects"
+          "Feature",
+          "Free",
+          "Creator",
+          "Pro",
+          "Creator Lifetime"
         ],
         "rows": [
           {
             "cells": [
-              "Free",
-              "$0",
-              "Tool's free limits",
-              "Browser tool limit",
-              "Browser tool format",
+              "Mashups per month",
+              "10",
+              "60",
+              "200",
+              "60"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Track length",
+              "3 min",
+              "10 min",
+              "20 min",
+              "10 min"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Export",
+              "MP3 192kbps",
+              "MP3 320kbps",
+              "WAV lossless + MP3 320kbps",
+              "MP3 320kbps"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Saved projects",
+              "0",
+              "20",
+              "100",
+              "20"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Commercial license",
+              "—",
+              "—",
+              "Included",
               "—"
             ],
-            "status": "working",
-            "recordKey": "plan-free",
-            "observedAt": "2026-12-08"
+            "status": "working"
           },
           {
             "cells": [
-              "Creator",
-              "$6/month or $60/year",
-              "60",
-              "10 min",
-              "MP3 320 kbps",
-              "20"
+              "Billing",
+              "Free",
+              "$6/mo or $60/yr",
+              "$14/mo or $140/yr",
+              "$49 once"
             ],
-            "status": "working",
-            "recordKey": "plan-creator",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "Creator Lifetime",
-              "$49 once",
-              "60",
-              "10 min",
-              "MP3 320 kbps",
-              "20"
-            ],
-            "status": "working",
-            "recordKey": "plan-creator-lifetime",
-            "observedAt": "2026-12-08"
-          },
-          {
-            "cells": [
-              "Pro",
-              "$14/month or $140/year",
-              "200",
-              "20 min",
-              "WAV lossless + MP3 320 kbps",
-              "100"
-            ],
-            "status": "working",
-            "recordKey": "plan-pro",
-            "observedAt": "2026-12-08"
+            "status": "working"
           }
         ],
         "lastCheckedAt": "2026-12-08"
-      },
-      "title": "Plans"
+      }
     },
     {
-      "body": "Only the four columns in the table above differ between plans. The mixing itself — beat matching, key detection, the crossfade — is identical on every plan, and every paid plan can export MP3 320 kbps; Pro adds lossless WAV. The free browser tool always exports the browser's own format at no cost.",
-      "id": "compare-note",
-      "title": "What separates the plans"
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout with Stripe · cancel anytime · refunds and cancellation: [Refund & cancellation policy](/refund-policy/)."
     }
   ],
   "faq": [
     {
-      "answer": "The $1 first month is the full Creator plan: 60 mashups, songs up to 10 minutes, MP3 320 kbps export and 20 saved projects. After the first month it continues at the regular $6 per month, and you can cancel before then and pay nothing more. It is open to first-time customers only.",
-      "question": "What does the $1 first month include?"
+      "question": "Do paid plans need an account?",
+      "answer": "Yes. The free tool works with no sign-in. A paid plan adds an account so your saved projects and monthly allowance follow you, and the server can verify your plan before a paid export downloads."
     },
     {
-      "answer": "The mixing is identical on every plan — the same beat matching, key detection and crossfade. Plans change the allowances: how many mashups per month, how long each song can run, and what you export (MP3 320 kbps on paid plans, WAV lossless on Pro).",
-      "question": "Do the plans change how the mashup sounds, or only the limits?"
+      "question": "What happens when I hit the monthly limit?",
+      "answer": "Further mashups wait until the month resets, or a bigger plan lifts the cap right away. Your saved projects stay put either way."
     },
     {
-      "answer": "Yearly is cheaper per month — Creator is $5/month billed as $60 a year, Pro is $11.67/month billed as $140 a year. Pick monthly if you want to stop any time without a year committed; pick yearly if you expect to keep making mashups and want the 17% saving.",
-      "question": "Monthly or yearly — which should I pick?"
+      "question": "Can I cancel a subscription?",
+      "answer": "Anytime. Your plan stays active to the end of the period you paid for, and nothing bills after that."
     },
     {
-      "answer": "Yes. Monthly and yearly subscriptions can be cancelled any time from your account; you keep your plan until the end of the period you have paid for. Creator Lifetime is a one-time purchase and needs no cancelling.",
-      "question": "Can I cancel?"
+      "question": "How do refunds work?",
+      "answer": "Refunds follow the [refund and cancellation policy](/refund-policy/). If a charge looks wrong, write through the [contact page](/contact/) with the date and amount."
     },
     {
-      "answer": "Refunds follow the refund policy linked in the footer: subscriptions can be refunded within 14 days of a charge if you have used only a small part of the plan's allowance, and the one-time Creator Lifetime purchase within 14 days of buying.",
-      "question": "How do refunds work?"
-    },
-    {
-      "answer": "Yes — the browser tool on the home page stays free with no account. Paid plans are for longer songs, cleaner exports and saved projects, not for access to the mixer itself.",
-      "question": "Is there still a free option?"
+      "question": "Which payment methods can I use?",
+      "answer": "Card, Apple Pay, Google Pay and Link, through Stripe's checkout."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Mashup Maker pricing",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Mashup Maker"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing – Mashup Maker Plans",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do paid plans need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free tool works with no sign-in. A paid plan adds an account so your saved projects and monthly allowance follow you, and the server can verify your plan before a paid export downloads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I hit the monthly limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Further mashups wait until the month resets, or a bigger plan lifts the cap right away. Your saved projects stay put either way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anytime. Your plan stays active to the end of the period you paid for, and nothing bills after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do refunds work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the refund and cancellation policy. If a charge looks wrong, write through the contact page with the date and amount."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

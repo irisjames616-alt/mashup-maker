@@ -1,42 +1,39 @@
 {
   "title": "Privacy Policy – Mashup Maker",
-  "description": "How Mashup Maker handles the data you give it: account details, uploaded songs, payment processing through Stripe, and how to have your data deleted.",
-  "h1": "Privacy policy",
-  "heroText": "This page explains what Mashup Maker collects, what it does with your songs, and how to have it deleted. It is written to be read, not to be escaped from.",
+  "description": "What Mashup Maker handles: your audio never leaves your browser, anonymous page counts only, and payment details held by Stripe for paid plans.",
+  "h1": "Privacy Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "We keep the smallest set of data the service needs to work.",
+      "id": "data",
+      "title": "What the site handles",
+      "body": "The short version: your songs stay yours.",
       "items": [
         {
-          "title": "Account data",
-          "body": "If you sign in, we store your email address so you can return to your plan and your saved projects. Without an account, we have no account data to store."
+          "title": "Your audio files",
+          "body": "The mashup runs entirely in your browser. Your files are never uploaded to a server, copied to us, or stored anywhere."
         },
         {
-          "title": "Your audio",
-          "body": "Songs you upload are processed to make your mashup; we do not publish them, share them or train on them. Saved projects keep only what you choose to save."
+          "title": "Page counts",
+          "body": "We keep aggregated, anonymous counts of page views. No cookies, no device storage, no identifiers."
         },
         {
-          "title": "Payment data",
-          "body": "Card details go to Stripe, not to us. Payments run through Stripe, which handles them under its own privacy policy; we receive the payment status and the plan it belongs to."
-        },
-        {
-          "title": "Basic usage data",
-          "body": "We keep ordinary server logs for security and to fix problems. We do not sell them or build advertising profiles from them."
+          "title": "Paid accounts",
+          "body": "If you buy a plan, we keep your email address and a payment reference from Stripe. Card numbers are never stored by this site."
         }
       ]
     },
     {
-      "id": "your-rights",
+      "id": "choices",
       "title": "Your choices",
-      "body": "You can delete your account from the account page, which removes your saved projects. For anything else, including a copy of your data or a full deletion request, write to us through the contact form and we will handle it directly."
+      "body": "Questions, a correction, or a deletion request? Write through the [contact page](/contact/) and we will act on it. Paid-plan billing references are covered further in the [terms](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy policy"
+    "name": "Privacy Policy",
+    "url": "https://site.example/privacy/"
   }
 }

@@ -1,52 +1,43 @@
 {
-  "title": "Contact – Mashup Maker",
-  "description": "Reach Mashup Maker through the message form: a mashup result that sounds wrong, a billing question, a privacy or deletion request, or a missing feature.",
-  "h1": "Contact us",
-  "heroText": "Write to us with the message form on this page. A person reads every message. Tell us what you were doing and what you expected, and we can usually sort it in one reply.",
+  "title": "Contact Us – Mashup Maker",
+  "description": "Write to Mashup Maker about a wrong result, a billing question, a privacy request or a missing feature. The message form on this page reaches the owner.",
+  "h1": "Contact Us",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "body": "The more precise your message, the faster the fix.",
-      "id": "what-to-write",
+      "id": "write",
+      "title": "What to write about",
+      "body": "The message form on this page reaches the site's owner directly.",
       "items": [
         {
-          "body": "Name the two songs, the section where it goes wrong — the crossfade, the beat matching, a key clash — and what you expected to hear. That is usually enough for us to reproduce it.",
-          "title": "A result that sounds off"
+          "title": "A result that looks wrong",
+          "body": "Include the two songs (titles are enough), the tempo and key the tool showed, and what you expected instead."
         },
         {
-          "body": "The email on the account, the date and amount of the charge, and what happened. For money back, see the [refund policy](/refund-policy/) first so your message has what we need.",
-          "title": "Billing and plans"
+          "title": "A paid plan or billing question",
+          "body": "Include the date and amount of the charge and the email you paid with."
         },
         {
-          "body": "Say what you want removed: your account, saved projects, or everything. We confirm in writing once it is done.",
-          "title": "Privacy and deletion"
+          "title": "A privacy or deletion request",
+          "body": "Say what you want removed and the email it is tied to."
         },
         {
-          "body": "Tell us the job you were trying to finish, not just the control you looked for. Real use cases decide what gets built next.",
-          "title": "A missing feature"
+          "title": "A missing feature or an idea",
+          "body": "Tell us the job you were trying to finish. Real requests shape what gets built next."
         }
-      ],
-      "title": "What to include"
+      ]
     },
     {
-      "body": "We cannot clear rights to a song, tell you whether your mashup is legally protected, or give legal advice on fair use. We also cannot debug third-party software or recover projects that were never saved.",
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with"
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot grant rights to songs, clear permissions with labels, or advise on copyright for a mashup you plan to publish — that is between you and the rights holders. We also cannot recover songs you did not save. Plans and refunds are covered on the [pricing page](/pricing/) and its [refund policy](/refund-policy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact"
-  },
-  "faq": [
-    {
-      "answer": "We read every message sent through this form and reply by email, usually within a couple of business days. Billing and privacy requests are handled first.",
-      "question": "How fast do you reply?"
-    },
-    {
-      "answer": "Not through the form yet. Describe the two songs and the section where it goes wrong instead — that is enough for us to reproduce most problems.",
-      "question": "Can I attach my mashup to the message?"
-    }
-  ]
+    "name": "Contact Us",
+    "url": "https://site.example/contact/"
+  }
 }
