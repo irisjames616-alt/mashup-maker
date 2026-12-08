@@ -71,19 +71,20 @@ const primary = {
 
   // Free-plan limit (moment: limit) — the contract's max_track_minutes
   limitTitle: "That song runs past the free 3-minute limit",
-  limitFreeLabel: "Free",
-  limitPaidLabel: "Creator",
-  limitNotCapped: "not capped",
-  limitWorkaround: "Free still blends the first 3 minutes of each song — press Blend below and hear that now.",
-  offerButton: "Get Creator — $1 first month",
-  offerTerms: "then $6/month",
+
+  // Upgrade prompts (the site's own design system) at each free-limit moment.
+  // Each states the free limit against the Creator allowance and links to
+  // /pricing/ — nothing is sold in the tool; payments are not connected yet.
+  upgradeCta: "See Creator pricing",
+  trackPromptBody: "Free blends the first 3 minutes of each song. Creator takes songs up to 10 minutes each.",
+  monthlyPromptTitle: "That was your 10th free mashup this month",
+  monthlyPromptBody: "The free plan makes 10 mashups a month. Creator makes 60, with songs up to 10 minutes and MP3 320 kbps export.",
+  exportPromptBody: "Free exports MP3 192 kbps. Creator exports MP3 320 kbps, takes songs up to 10 minutes and saves 20 projects.",
+  savedPromptTitle: "Free keeps 0 saved projects",
+  savedPromptBody: "Creator saves 20 projects, so you can re-open a finished mashup and keep working on it.",
 
   // Export moment (the contract's export paywall, beside the download)
   exportOfferTitle: "Your mashup is done — hear it in 320 kbps",
-  offerBullet1: "Cleaner exports: 320kbps MP3",
-  offerBullet2: "Tracks up to 10 minutes each",
-  offerBullet3: "Save 20 projects and re-open them any time",
-  exportOfferWorkaround: "Downloading at 192 kbps still works, free.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -6,8 +6,9 @@
 // pricing contract; each paid card's CTA goes straight to that tier's
 // checkout.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { track } from "@/lib/track";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
@@ -77,6 +78,23 @@ export default function PricingPage() {
   const t = uiStringsFor(siteConfig.language);
   const c = sanitizePageContent(rawContent as unknown as PageContent);
   const [period, setPeriod] = useState<"month" | "year">("month");
+
+  // checkout_completed (owner-accounts.md): every upgrade CTA in the tool
+  // leads here, so the completion check lives on the page the checkout
+  // returns to. When payments go live, the provider's return URL
+  // (?checkout=complete&tier=…&session_id=…) lands on /pricing/ and this
+  // fires once. It cannot fire today: payments are not connected — paid
+  // plans show as coming soon, there is no checkout control and no link
+  // into /api/pay — so nothing ever sets that marker yet.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("checkout") === "complete") {
+      track("checkout_completed", {
+        tier: params.get("tier") ?? undefined,
+        session: params.get("session_id") ?? undefined,
+      });
+    }
+  }, []);
 
   const tiers = period === "month" ? MONTHLY_TIERS : YEARLY_TIERS;
   const plans = c.sections.find((s) => s.id === "plans");

@@ -7,8 +7,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { analyzeTrack } from "../../lib/audio/analyze";
 import { blendTracks } from "../../lib/audio/mix";
 import { encodeMp3 } from "../../lib/audio/mp3";
+import Link from "next/link";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { LimitCard, OfferCard, type PaywallOffer } from "../Paywall";
 import { track } from "../../lib/track";
 
 type Track = {
@@ -32,6 +32,19 @@ type Phase =
 const MAX_FILE_BYTES = 80 * 1024 * 1024;
 const MAX_LIMIT_LABEL = "80 MB";
 const FREE_TRACK_SECONDS = 180;
+const FREE_MASHUPS_PER_MONTH = 10;
+
+function monthKey(): string {
+  const d = new Date();
+  return `mm-count-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+/** Mashups already made this calendar month, counted in this browser only. */
+function readMonthCount(): number {
+  if (typeof window === "undefined") return 0;
+  const n = Number(window.localStorage.getItem(monthKey()) ?? "0");
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
 
 function trackOverLimit(track: Track | null): boolean {
   return track ? track.buffer.duration > FREE_TRACK_SECONDS : false;
@@ -66,6 +79,13 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [result, setResult] = useState<{ url: string; duration: number; peaks: number[] } | null>(null);
   const [plan, setPlan] = useState<"free" | "paid">("free");
   const [keysBound, setKeysBound] = useState(false);
+  const [mashupsThisMonth, setMashupsThisMonth] = useState(0);
+
+  // The monthly count lives in this browser (free use needs no account), so
+  // it is read after mount to keep the server and client render identical.
+  useEffect(() => {
+    setMashupsThisMonth(readMonthCount());
+  }, []);
 
   const context = useCallback(() => {
     if (!contextRef.current) {
@@ -175,13 +195,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const ready = Boolean(tracks.a && tracks.b);
   const working = phase.kind === "working";
   const overLimit = plan === "free" && (trackOverLimit(tracks.a) || trackOverLimit(tracks.b));
-  const creatorOffer: PaywallOffer = {
-    id: "creator-intro",
-    tierId: "creator",
-    button: t.offerButton,
-    terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=creator",
-  };
+  const monthlyLimitReached = plan === "free" && mashupsThisMonth >= FREE_MASHUPS_PER_MONTH;
 
   async function start() {
     const a = tracks.a;
@@ -206,6 +220,13 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
       });
       setPhase({ kind: "done" });
       track("task_complete", { operation: "browser-mashup", durationSec: Math.round(mixed.durationSec) });
+      if (plan === "free") {
+        const next = readMonthCount() + 1;
+        try {
+          window.localStorage.setItem(monthKey(), String(next));
+        } catch {}
+        setMashupsThisMonth(next);
+      }
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest" }));
     } catch {
       setPhase({ kind: "error", message: t.errorGeneric });
@@ -349,19 +370,22 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         </p>
       </div>
 
-      {overLimit && keysBound ? (
-        <LimitCard
-          offer={creatorOffer}
+      {overLimit && (
+        <UpgradePrompt
+          reason="track-minutes"
           title={t.limitTitle}
-          limit={{ free: 3, paid: 10, unit: "minute" }}
-          freeLabel={t.limitFreeLabel}
-          paidLabel={t.limitPaidLabel}
-          unlimitedLabel={t.limitNotCapped}
-          workaround={t.limitWorkaround}
+          body={t.trackPromptBody}
+          cta={t.upgradeCta}
         />
-      ) : overLimit && !keysBound ? (
-        <p className="mm-freenote">{t.limitWorkaround}</p>
-      ) : null}
+      )}
+      {monthlyLimitReached && (
+        <UpgradePrompt
+          reason="monthly-limit"
+          title={t.monthlyPromptTitle}
+          body={t.monthlyPromptBody}
+          cta={t.upgradeCta}
+        />
+      )}
 
       <div className="mm-action">
         <button
@@ -463,18 +487,48 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             </a>
             <span className="mm-download-note">{formatMessage(t.downloadNote, { duration: fmt(result.duration) })}</span>
           </div>
-          {plan === "free" && keysBound ? (
-            <OfferCard
-              moment="export"
-              offer={creatorOffer}
-              title={t.exportOfferTitle}
-              bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
-              workaround={t.exportOfferWorkaround}
-            />
-          ) : null}
+          {plan === "free" && (
+            <>
+              <UpgradePrompt
+                reason="export-format"
+                title={t.exportOfferTitle}
+                body={t.exportPromptBody}
+                cta={t.upgradeCta}
+              />
+              <UpgradePrompt
+                reason="saved-projects"
+                title={t.savedPromptTitle}
+                body={t.savedPromptBody}
+                cta={t.upgradeCta}
+              />
+            </>
+          )}
         </div>
       )}
     </section>
+  );
+}
+
+/** One upgrade prompt in the site's own design system: what the free plan
+ * stopped at, what Creator allows instead, and the way out — the pricing
+ * page. Payments are not connected (paid plans are coming soon), so the CTA
+ * never leaves for a checkout; the paywall_shown event still records that
+ * the moment was shown. */
+function UpgradePrompt({ title, body, cta, reason }: { title: string; body: string; cta: string; reason: string }) {
+  const firedRef = useRef(false);
+  useEffect(() => {
+    if (firedRef.current) return;
+    firedRef.current = true;
+    track("paywall_shown", { reason, plan: "free" });
+  }, [reason]);
+  return (
+    <aside className="mm-upgrade" data-shipsite-paywall={`free:${reason}`}>
+      <p className="mm-upgrade-title">{title}</p>
+      <p className="mm-upgrade-body">{body}</p>
+      <Link className="mm-secondary mm-upgrade-cta" href="/pricing/">
+        {cta}
+      </Link>
+    </aside>
   );
 }
 
