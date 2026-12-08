@@ -184,6 +184,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/how-to-mashup-two-songs/",
+      "contentKey": "how-to-mashup-two-songs",
+      "role": "guide",
+      "title": "How to Mashup Two Songs (Step-by-Step Guide)",
+      "description": "Make a mashup from two songs in your browser: upload two tracks, get automatic BPM and key matching, crossfade, and export your MP3. No sign-up, no queue.",
+      "index": true,
+      "navLabel": "How to Mashup",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-to-mashup-two-songs/"
     }
   ],
   "nav": [
@@ -194,6 +205,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "How to Mashup",
+      "href": "/how-to-mashup-two-songs/"
     }
   ],
   "navGroups": [],
@@ -872,6 +887,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "How to Mashup",
+          "href": "/how-to-mashup-two-songs/"
         }
       ]
     },

@@ -830,6 +830,22 @@ body {
 
 /* Doc (legal) pages */
 .mm-doc { padding: 56px 24px 96px; }
+.mm-doc h1 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: var(--text);
+  text-wrap: balance;
+}
+.mm-doc-section h2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  color: var(--text);
+  text-wrap: balance;
+}
 .mm-doc-lede {
   margin: 0 0 48px;
   color: var(--text-quiet);
@@ -841,6 +857,15 @@ body {
 .mm-doc-item { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; }
 .mm-doc-item dt { color: var(--text); font-weight: 600; margin: 0; }
 .mm-doc-item dd { color: var(--text-quiet); margin: 0; font-size: 16px; line-height: 1.6; }
+
+/* Guide page CTA row (open the mixer / see pricing) */
+.mm-guide-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
 
 /* Contact page */
 .mm-contact-grid {

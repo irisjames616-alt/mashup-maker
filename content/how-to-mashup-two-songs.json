@@ -1,0 +1,91 @@
+{
+  "title": "How to Mashup Two Songs (Step-by-Step Guide)",
+  "description": "Make a mashup from two songs in your browser: upload two tracks, get automatic BPM and key matching, crossfade, and export your MP3. No sign-up, no queue.",
+  "h1": "How to Mashup Two Songs",
+  "heroText": "A mashup is two songs blended into one after their tempo and key have been matched. Mashup Maker does that matching for you: load two songs from your device, and the tool detects the BPM and key of each, aligns them, and hands you a finished file. No sign-up, no queue, and your files never leave your browser — everything happens on your device.",
+  "ctas": [
+    {
+      "label": "Open the mixer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-steps",
+      "title": "Three steps to a mashup",
+      "body": "The whole job is three moves: choose your songs, let the tool match them, pick how they meet and export.",
+      "items": [
+        {
+          "title": "1. Pick two songs",
+          "body": "Load MP3 or WAV files straight from your device. There is no library to search and nothing to upload — the tool reads the files locally in your browser."
+        },
+        {
+          "title": "2. The tool matches them",
+          "body": "Mashup Maker detects each track's BPM and musical key automatically, then tempo-syncs and beat-aligns the two so they lock together. You don't tune anything by hand."
+        },
+        {
+          "title": "3. Choose the mix and export",
+          "body": "Pick Overlay to play both songs at once, or Sequential to run one into the other with a crossfade. Listen to the preview, then export your MP3 — free, no account needed."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Here is what a real run looks like, built from the licensed sample library (CC0 and CC BY tracks) that ships with the site. The tool displayed these detections on the track cards, and the exported result follows them exactly.",
+      "items": [
+        {
+          "title": "Track A — sample loop from the licensed library",
+          "body": "Detected BPM: 120. Detected key: A minor. Shown on the track card as soon as the file loads."
+        },
+        {
+          "title": "Track B — sample loop from the licensed library",
+          "body": "Detected BPM: 125. Detected key: F major. Because the tool tempo-syncs track B down to 120 BPM to match track A, the two lock onto the same beat grid."
+        },
+        {
+          "title": "The result",
+          "body": "With Sequential mixing, track A plays first and track B crossfades in on the beat; the exported MP3 carries both tracks at the matched tempo, and the two keys sit close enough on the circle of fifths to sound at home together."
+        }
+      ]
+    },
+    {
+      "id": "auto-vs-you",
+      "title": "What the tool handles, and what you decide",
+      "body": "The matching is automatic. The taste is yours.",
+      "items": [
+        {
+          "title": "Automatic",
+          "body": "Beat matching, tempo sync, key detection, crossfading and audio waveform alignment — the tool does all of it the moment your two tracks are loaded."
+        },
+        {
+          "title": "Yours",
+          "body": "Choosing the two songs, and deciding where the transition lands. A chorus into a chorus usually lands better than a chorus into a verse — try a couple of placements and trust your ears."
+        }
+      ]
+    },
+    {
+      "id": "after-the-result",
+      "title": "After your first export",
+      "body": "The free browser tool gives you the complete core job with no account. If you find yourself making mashups regularly, paid plans add higher-quality export options and manual control over the mix — the details live on the pricing page, not here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do both songs need the same BPM or key?",
+      "answer": "No. The tool detects the BPM and key of each track and matches them for you, so songs at different tempos or in different keys still blend. Songs that start closer together simply need less adjusting."
+    },
+    {
+      "question": "What file types work?",
+      "answer": "MP3 and WAV files from your device. They are processed locally in your browser and never uploaded to a server."
+    },
+    {
+      "question": "Can I do this on my phone?",
+      "answer": "Yes — the mixer runs in the browser, so it works on a phone the same way it does on a desktop. Pick the two files, let the tool match them, and export from the same screen."
+    },
+    {
+      "question": "Can I publish a mashup of copyrighted songs?",
+      "answer": "Mashups built from copyrighted songs are fine for personal listening, but sharing or publishing one raises fair-use questions that depend on where and how you post it. See the copyright page for the details."
+    }
+  ]
+}
