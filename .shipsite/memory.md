@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-08 · In-tool upgrade prompts (Mashup Maker): each free-limit moment (10 mashups/month, 3-min track, MP3 192kbps export, 0 saved projects) shows a .mm-upgrade card with the free vs Creator allowance and links to /pricing/ — ne — why: Growth strategist task strat-2026-12-08: record paywall_shown at each limit moment and keep selling off while payments are not connected (pricing shows coming soon); checkout_completed is wired on /pricing/ off a ?checkout=complete return marker and cannot fir (from run_f8a51e43-7b7)
 
 ## Open issues
 - 2026-12-08 · toolPromises[0] 与 tool_specs jtbd 必须是同一句 ≤240 字符的话（设计契约 jtbd 逐字检查为 301 字符的 PRD 原句，超过 jtbd 上限，设计侧无解）。Build 阶段需把 lib/site-config.json 的 toolPromises 与 jtbd 同步改写为同一句 ≤240 字符，多余细节移入页面文案；不要改 tool 的 inputs/acceptance。 — why: check_design 2026-12-07：jtbd 逐字检查与 240 上限形成死循环（改短判 reworded，恢复原文判 overlong）；修复主体是 site-config，不是设计契约。 (from run_3ea45c67-e8a-design)
