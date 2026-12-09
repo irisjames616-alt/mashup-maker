@@ -51,7 +51,7 @@ const MONTHLY_TIERS: Tier[] = [
   {
     title: "Creator Lifetime",
     price: "$49 once",
-    body: "Pay once, keep the Creator limits for good: 60 mashups per month, 10-minute songs, MP3 320 kbps export, 20 saved projects. No renewals.",
+    body: "Pay once, keep the full Creator plan's limits for good — the same allowances as the monthly plan above. No renewals.",
     cta: { label: "Buy Lifetime", href: "/api/pay/checkout?plan=lifetime", checkout: "lifetime" },
   },
 ];
@@ -61,7 +61,7 @@ const YEARLY_TIERS: Tier[] = [
     title: "Creator yearly",
     price: "$5/month",
     note: "billed once: $60 a year instead of $72 — save 17%",
-    body: "The same Creator plan billed once: $60 a year instead of $72. Save 17%. Same 60 mashups per month, 10-minute songs, MP3 export and 20 saved projects.",
+    body: "The same Creator plan billed once: $60 a year instead of $72. Save 17% — identical allowances, no monthly billing.",
     cta: { label: "Start Creator yearly", href: "/api/pay/checkout?plan=creator-annual", checkout: "creator-annual" },
     recommended: true,
   },
@@ -109,7 +109,7 @@ export default function PricingPage() {
           <p className="mm-page-lede">{c.heroText}</p>
 
           <section aria-labelledby="plans" id="plans" className="mm-pricing-plans">
-            <h2 id="plans">{plans?.title ?? "Plans"}</h2>
+            <h2 id="plans" className="mm-section-title">{plans?.title ?? "Plans"}</h2>
             <p className="mm-page-body">{plans?.body}</p>
             <div className="mm-toggle" role="group" aria-label="Billing period">
               <button
@@ -143,8 +143,10 @@ export default function PricingPage() {
                   {tier.cta &&
                     (tier.cta.checkout ? (
                       // The site launches free first: payments are not connected,
-                      // so paid plans show as coming soon with nothing to buy today.
-                      <p className="mm-tier-soon">{t.comingSoon}</p>
+                      // so paid plans show a quiet "Coming soon" tag instead of a
+                      // checkout control. The full sentence is said once, in the
+                      // plans intro above — not repeated on every card.
+                      <p className="mm-tier-soon">Coming soon</p>
                     ) : (
                       <Link className="mm-secondary mm-tier-cta" href={tier.cta.href}>
                         {tier.cta.label}
@@ -183,12 +185,12 @@ export default function PricingPage() {
           </section>
 
           <section aria-labelledby="compare-note" id="compare-note" className="mm-pricing-note">
-            <h2 id="compare-note">{note?.title}</h2>
+            <h2 id="compare-note" className="mm-section-title">{note?.title}</h2>
             <p className="mm-page-body">{richText(note?.body ?? "")}</p>
           </section>
 
           <section aria-labelledby="faq-title" className="mm-faq">
-            <h2 id="faq-title">Questions</h2>
+            <h2 id="faq-title" className="mm-section-title">Questions</h2>
             {(c.faq ?? []).map((item) => (
               <details key={item.question} className="mm-faq-item">
                 <summary>{item.question}</summary>

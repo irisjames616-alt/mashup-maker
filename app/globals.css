@@ -773,6 +773,16 @@ body {
 }
 .mm-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
+/* Section heads on inner pages: title size, clearly above body copy. */
+.mm-section-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--type-title);
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--text);
+  text-wrap: balance;
+}
+
 /* Monthly / annual toggle */
 .mm-toggle {
   display: inline-flex;
@@ -802,9 +812,23 @@ body {
 .mm-pricing-plans { margin-bottom: 56px; }
 .mm-tiers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* Two wider columns, not four narrow ones: a card column of ~500px keeps
+     tier body text at a readable 45-75 characters a line. */
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
   gap: 20px;
   align-items: stretch;
+}
+.mm-tier-soon {
+  margin: 0;
+  align-self: flex-start;
+  color: var(--text-quiet);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
 }
 .mm-tier {
   background: var(--surface);
@@ -930,9 +954,26 @@ body {
 .mm-form-status { margin: 0; color: var(--text-quiet); font-size: 15px; min-height: 1.2em; }
 .mm-contact-side { display: flex; flex-direction: column; gap: 16px; }
 
-/* FAQ items inside page grids (details with the .mm-faq-item class) */
-.mm-faq .mm-faq-item { background: var(--surface); border-radius: 10px; }
-.mm-faq .mm-faq-item summary { padding: 16px 18px; min-height: 44px; }
+/* FAQ items (details with the .mm-faq-item class) — one card look on every page,
+   home included: surface card, +/– marker, quiet answer. */
+.mm-faq-item { background: var(--surface); border-radius: 10px; }
+.mm-faq-item summary {
+  cursor: pointer;
+  padding: 16px 18px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.mm-faq-item summary::-webkit-details-marker { display: none; }
+.mm-faq-item summary::after { content: "+"; color: var(--accent); font-size: 18px; }
+.mm-faq-item[open] summary::after { content: "–"; }
+.mm-faq-item p { margin: 0; padding: 0 18px 16px; color: var(--text-quiet); max-width: var(--mm-measure); }
 
 @media (max-width: 900px) {
   .mm-contact-grid { grid-template-columns: 1fr; }
