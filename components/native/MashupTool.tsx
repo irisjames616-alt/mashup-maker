@@ -514,12 +514,19 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
  * page. Payments are not connected (paid plans are coming soon), so the CTA
  * never leaves for a checkout; the paywall_shown event still records that
  * the moment was shown. */
+/** How many times each free-limit moment has been shown in this tab, so the
+ * paywall_shown event records not only that a prompt appeared but how often
+ * that touchpoint was triggered (strat-2026-12-09-954b8c19). */
+const paywallShownCounts = new Map<string, number>();
+
 function UpgradePrompt({ title, body, cta, reason }: { title: string; body: string; cta: string; reason: string }) {
   const firedRef = useRef(false);
   useEffect(() => {
     if (firedRef.current) return;
     firedRef.current = true;
-    track("paywall_shown", { reason, plan: "free" });
+    const count = (paywallShownCounts.get(reason) ?? 0) + 1;
+    paywallShownCounts.set(reason, count);
+    track("paywall_shown", { reason, plan: "free", count });
   }, [reason]);
   return (
     <aside className="mm-upgrade" data-shipsite-paywall={`free:${reason}`}>
