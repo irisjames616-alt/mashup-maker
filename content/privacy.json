@@ -1,42 +1,34 @@
 {
   "title": "Privacy Policy – Mashup Maker",
-  "description": "How Mashup Maker handles the data you give it: account details, uploaded songs, payment processing through Stripe, and how to have your data deleted.",
-  "h1": "Privacy policy",
-  "heroText": "This page explains what Mashup Maker collects, what it does with your songs, and how to have it deleted. It is written to be read, not to be escaped from.",
+  "description": "What Mashup Maker stores: nothing from the free browser tool, cloud render inputs, Stripe payments, and contact messages.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy says what the site collects and what it never touches.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "We keep the smallest set of data the service needs to work.",
-      "items": [
-        {
-          "title": "Account data",
-          "body": "If you sign in, we store your email address so you can return to your plan and your saved projects. Without an account, we have no account data to store."
-        },
-        {
-          "title": "Your audio",
-          "body": "Songs you upload are processed to make your mashup; we do not publish them, share them or train on them. Saved projects keep only what you choose to save."
-        },
-        {
-          "title": "Payment data",
-          "body": "Card details go to Stripe, not to us. Payments run through Stripe, which handles them under its own privacy policy; we receive the payment status and the plan it belongs to."
-        },
-        {
-          "title": "Basic usage data",
-          "body": "We keep ordinary server logs for security and to fix problems. We do not sell them or build advertising profiles from them."
-        }
-      ]
+      "id": "free-tool",
+      "title": "The free tool",
+      "body": "When you mix two songs in the browser, your audio files are processed on your own device and never uploaded. The site's server does not see, store or learn anything from a free mix."
     },
     {
-      "id": "your-rights",
-      "title": "Your choices",
-      "body": "You can delete your account from the account page, which removes your saved projects. For anything else, including a copy of your data or a full deletion request, write to us through the contact form and we will handle it directly."
+      "id": "renders",
+      "title": "Cloud renders",
+      "body": "A paid render sends your two audio files to the site's server so the mix can be produced there. Those files are used to make and return your result and are kept no longer than that takes. Render counts are stored with your purchase so your allowance can be tracked."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by Stripe. The site never receives or stores your card number; it receives only the payment status, the plan or pack bought, and the email address on the receipt, which is used for receipts and billing questions."
+    },
+    {
+      "id": "messages",
+      "title": "Contact messages and choices",
+      "body": "Messages sent through the contact form are kept so they can be answered. The site does not sell data and runs no advertising trackers. To have your data deleted, write through the [contact form](/contact/) and say what to remove. See the [cookie notice](/cookies/) for the storage the site itself uses."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy policy"
+    "name": "Privacy Policy – Mashup Maker"
   }
 }

@@ -1,103 +1,71 @@
 {
-  "title": "Free Mashup Maker – Mix Two Songs Online",
-  "description": "Mashup Maker blends two songs into one beat-matched track in your browser. Free, no sign-up, and your files stay on your device. Download an MP3 in minutes.",
+  "title": "Mashup Maker – Mix Two Songs in Your Browser",
+  "description": "Mashup Maker mixes two songs into one beat-matched mashup in your browser. Automatic BPM and key detection, tempo sync, free on your device, no sign-up.",
   "h1": "Mashup Maker",
-  "heroText": "Mashup Maker turns two songs into one finished mashup, right in your browser. It reads each track's tempo and key, lines the two up, and hands you a downloadable MP3 — free, with no sign-up, and your files stay on your device.",
+  "heroText": "Mashup Maker mixes two songs into one beat-matched track, right in your browser. Load two audio files and the tool detects each one's tempo and key, syncs them, and hands you a mashup to download — free, with no sign-up and no daily count. New to this? The [step-by-step guide](/how-to-mashup-two-songs/) walks through your first mix.",
   "ctas": [
     {
-      "label": "Make a mashup",
+      "label": "Mix my two songs",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what paid plans add",
-      "href": "/pricing/",
+      "label": "Read the guide first",
+      "href": "/how-to-mashup-two-songs/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "body": "Mashup Maker runs entirely on this page. Drop in two songs from your device — MP3, WAV or anything your browser can decode, up to 80 MB each — and it returns a finished, beat-matched blend you can play on its own waveform, scrub through, and download as an MP3. No account, no upload step.",
       "id": "tool",
+      "title": "The mixer is on this page",
+      "body": "Two audio files go in, one finished mashup comes out. Everything below happens before you download.",
       "items": [
         {
-          "body": "The mixing happens on your device, so there is no upload queue. Your songs stay on your machine, and the mashup is ready as fast as your own computer can decode them.",
-          "title": "No queue"
+          "title": "Two files in, one track out",
+          "body": "Load two audio files from your own collection. The mixing runs in your browser, and the finished track downloads straight to your device."
         },
         {
-          "body": "You can finish a full mashup and download it at 192 kbps MP3 before creating any account. An account exists only if you later take a paid plan.",
-          "title": "No sign-up"
+          "title": "Tempo and key detected automatically",
+          "body": "Each song's BPM and musical key are detected for you, so the beats land together without manual beat matching."
+        },
+        {
+          "title": "Free, no account",
+          "body": "The whole mix runs free on your own device: no sign-up, no count, and nothing sits between you and the result."
+        },
+        {
+          "title": "Cloud renders are the paid extra",
+          "body": "Prefer the site's server to do the work instead of your device? A cloud render is sold on the [paid plans](/pricing/) — it is never given free."
         }
-      ],
-      "title": "The tool is on this screen"
+      ]
     },
     {
-      "body": "You don't set anything up by hand. Pick the song that carries the mix and the song to blend over it, and the tool does the technical work that usually stops beginners.",
       "id": "how-it-works",
+      "title": "How a mashup gets made here",
+      "body": "Four steps, no software to install. Most first mixes take a couple of minutes.",
       "steps": [
         {
-          "body": "Mashup Maker measures each song's tempo, counted in BPM (beats per minute), then adjusts one track to run at the other's speed. That tempo sync is what makes a mashup sound like one song instead of two fighting each other.",
-          "title": "BPM detection and tempo sync"
+          "title": "Pick two songs that share a feel",
+          "body": "Songs sit together best when their tempo and key are close. Tempo and key are standard song metadata — [Spotify's Web API](https://developer.spotify.com/documentation/web-api) returns them for any track — and they are the two numbers a mashup is built on. Don't overthink the pick: the tool handles the speed difference."
         },
         {
-          "body": "It also reads each track's musical key. Songs in clashing keys sound wrong even when the tempo matches, so the tool uses key detection to line the two harmonies up on a beat grid they can share.",
-          "title": "Key detection"
+          "title": "Drop in both audio files",
+          "body": "The page runs on your own device, so nothing you load is uploaded anywhere. What happens to what you give the tool is spelled out in the [privacy policy](/privacy/)."
         },
         {
-          "body": "The two songs are joined with a crossfade measured in bars, and the master is peak-normalised so nothing clips. The result is a normal audio file: play it anywhere, post it, or drop it into your own DJ transition set.",
-          "title": "Crossfade and loop"
+          "title": "Let the beat align",
+          "body": "Mashup Maker detects each track's BPM and syncs the tempo, so both songs play at one speed and the beats land on the same grid."
+        },
+        {
+          "title": "Download, and know the rules",
+          "body": "Your mashup downloads as one audio track. Mixing two commercial songs raises fair-use questions; the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) lists the court cases, and royalty-free music sidesteps the question entirely. If a result sounds wrong to your ears, tell us on the [contact page](/contact/)."
         }
-      ],
-      "title": "How it makes the mashup"
-    },
-    {
-      "body": "Casual music fans, students and content creators who want to hear two favourite songs together and share the result — without installing a DAW or learning a DJ app. Desktop software such as Mixed In Key Mashup 2 sells a $39 one-time license ([mashup.mixedinkey.com](https://mashup.mixedinkey.com), read 2026-12-07); this tool does the core job free, in the browser.",
-      "id": "who-this-is-for",
-      "title": "Who it's for"
-    },
-    {
-      "body": "Pick two songs and try it now — it's free, and the result downloads straight to your device.",
-      "id": "get-started",
-      "title": "Make your first mashup"
-    }
-  ],
-  "faq": [
-    {
-      "answer": "No. The tool runs in your browser and lets you download a finished mashup as an MP3 without signing in or giving an email. An account only comes into play if you choose a paid plan.",
-      "question": "Do I need an account to download my mashup?"
-    },
-    {
-      "answer": "Longer songs (10 minutes on Creator, 20 on Pro), more mashups each month, higher-quality exports (MP3 320 kbps, and WAV lossless on Pro), and saved projects you can come back to. The [pricing page](/pricing/) lists every plan and its limits.",
-      "question": "What does a paid plan add?"
-    },
-    {
-      "answer": "No. Vocal isolation is a separate job that needs stem separation, and this tool keeps both of your songs whole. Pick two tracks whose vocals already sit well together, and the blend will sound clean.",
-      "question": "Does Mashup Maker remove vocals or isolate them?"
-    },
-    {
-      "answer": "It depends on how you use it. Publishing a mashup built from copyrighted songs can raise fair use questions, and courts weigh each case on its own facts — the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) is a good plain-English starting point.",
-      "question": "Is making a mashup legal?"
-    },
-    {
-      "answer": "Use tracks you own, or pull royalty-free music from free libraries so you're not borrowing someone's copyrighted recording while you learn. Once the technique clicks, try it on your own two favourite songs.",
-      "question": "Where can I get songs to practise with?"
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Mashup Maker",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Free online mashup maker: blend two songs into one beat-matched MP3 in your browser, with no sign-up."
-      },
       {
         "@type": "WebSite",
         "name": "Mashup Maker",
@@ -107,7 +75,20 @@
         "@type": "Organization",
         "name": "Mashup Maker",
         "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mashup Maker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://site.example/"
       }
     ]
+  },
+  "hero": {
+    "src": "/images/hero-studio.png",
+    "alt": "A producer at a desk with a laptop, making music",
+    "credit": "cottonbro studio via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/a-man-sitting-at-the-table-7097823/"
   }
 }

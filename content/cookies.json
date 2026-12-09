@@ -1,0 +1,24 @@
+{
+  "title": "Cookie Notice – Mashup Maker",
+  "description": "Mashup Maker sets no advertising or analytics cookies. What the site stores locally, and what Stripe sets during checkout.",
+  "h1": "Cookie Notice",
+  "heroText": "The site keeps this short because there is little to disclose.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-stored",
+      "title": "What the site stores",
+      "body": "Mashup Maker sets no advertising cookies and no analytics cookies. It uses a small amount of local browser storage for preferences that keep the tool working the same way on your next visit, and nothing that identifies you by name. The [privacy policy](/privacy/) lists the data behind this storage."
+    },
+    {
+      "id": "third-party",
+      "title": "Third-party storage",
+      "body": "Stripe, which processes payments, may set its own cookies on its checkout pages to keep the transaction secure; those pages are Stripe's and their cookies follow Stripe's terms. The privacy policy lists everything else the site holds."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice – Mashup Maker"
+  }
+}

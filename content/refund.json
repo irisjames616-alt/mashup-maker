@@ -1,0 +1,38 @@
+{
+  "title": "Refunds and Billing Help – Mashup Maker",
+  "description": "Something went wrong with a payment or a render? Here is how to get it fixed or refunded, in three steps.",
+  "h1": "Refunds and billing help",
+  "heroText": "Paid plans and render packs are billed in US dollars through Stripe, and most problems end in one of two ways: a fixed render or a full refund. Work through the steps below before writing.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "How to get it sorted",
+      "body": "Three steps, in order.",
+      "steps": [
+        {
+          "title": "Check what the charge was",
+          "body": "Look at the date, amount and plan on your payment receipt. Monthly and yearly plans renew on the same date each period; the 20 Renders pack is a one-time charge. If the amount matches your plan, the charge is expected. Current plan prices are on [pricing](/pricing/)."
+        },
+        {
+          "title": "Try the work again",
+          "body": "If a render failed, run it once more before reporting it. A failed render that keeps failing after a second try is exactly what the refund policy covers."
+        },
+        {
+          "title": "Write to the owner",
+          "body": "Use the [contact form](/contact/) with the charge date and amount and what went wrong. Refunds go back to your original payment method, usually within a few business days. The full terms are on the [refund policy](/refund-policy/) page, and current plan prices are on [pricing](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "Timing to know",
+      "body": "Refund requests count from the charge date: you have 14 days, except for duplicate charges, which are refunded whenever they are found. Cancelling a plan stops the next charge but does not refund the period already paid."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and Billing Help – Mashup Maker"
+  }
+}

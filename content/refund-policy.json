@@ -1,34 +1,29 @@
 {
-  "title": "Refund and Cancellation Policy – Mashup Maker",
-  "description": "How to cancel a Mashup Maker plan and when a charge can be refunded: monthly and yearly plans, the lifetime pack, and how to reach us about a charge.",
-  "h1": "Refunds and cancellations",
-  "heroText": "You can cancel any paid plan at any time, and the plan stays active until the end of the period you have already paid for. This page explains when money comes back and how to ask.",
+  "title": "Refund Policy – Mashup Maker",
+  "description": "When a Mashup Maker plan or render pack is refunded: failed renders, the site not working as described, and duplicate charges, within 14 days.",
+  "h1": "Refund Policy",
+  "heroText": "Refunds are simple: if the site fails you, the charge comes back.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "Cancel from your account page, or ask us to do it through the contact form. Cancelling stops the next renewal charge immediately.",
-      "items": [
-        {
-          "title": "Monthly and yearly plans",
-          "body": "Your plan runs to the end of the current billing period, then stops. Partial-period refunds are not issued for time you did not use."
-        },
-        {
-          "title": "Lifetime pack",
-          "body": "The $49 Creator Lifetime pack is a one-time purchase with no renewals to cancel. It stays yours unless you ask for a refund under the terms below."
-        }
-      ]
+      "id": "when-refunded",
+      "title": "When you get a refund",
+      "body": "A charge is refunded in full when you request it within 14 days of the payment and any of these is true: a cloud render failed and produced nothing usable, the site did not work as described, or you were charged twice for the same thing. One request per charge, made once."
     },
     {
-      "id": "refunds",
-      "title": "When we refund",
-      "body": "We refund a charge that went wrong: a double charge, a renewal you meant to stop, a first month billed at the wrong amount, or a plan that did not deliver what this site states. Write to us through the contact form within 30 days of the charge, and tell us which charge, when it landed, and what went wrong. Refunds go back to the original payment method. Cancel-anytime means no future charges; it does not by itself mean past charges return, which is why we look at each case rather than promise blanket refunds we cannot honor."
+      "id": "how-to-request",
+      "title": "How to request one",
+      "body": "Write through the [contact form](/contact/) with the date and amount of the charge and what went wrong. Refunds go back to the original payment method through Stripe, usually within a few business days of approval."
+    },
+    {
+      "id": "not-refundable",
+      "title": "What is not refundable",
+      "body": "Requests made more than 14 days after the charge are declined, except a duplicate charge, which is refunded whenever it is found. Renders already delivered count as used; a plan whose renders were all spent is not refunded for being used up. Cancelling a plan stops the next charge and is not itself a refund."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refunds and cancellations"
+    "name": "Refund Policy – Mashup Maker"
   }
 }

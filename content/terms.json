@@ -1,48 +1,34 @@
 {
   "title": "Terms of Service – Mashup Maker",
-  "description": "The terms for using Mashup Maker: you must own the rights to the songs you mix, plans renew until cancelled, and the service is provided as is.",
-  "h1": "Terms of service",
-  "heroText": "These terms cover what you may do with Mashup Maker and what we promise. The short version: mix songs you have the rights to, pay for the plan you chose, and treat the output as your own work.",
+  "description": "The terms of using Mashup Maker: your uploads, copyright responsibility, paid plans and payments, and the limits of the service.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Mashup Maker. By using the site you accept them. If you buy a plan or pack, the [privacy policy](/privacy/) and [refund policy](/refund-policy/) apply to your purchase as well.",
   "ctas": [],
   "sections": [
     {
-      "id": "your-audio",
-      "title": "Songs you upload",
-      "body": "You keep the rights to every song you load and every mashup you export. Mashup Maker takes no rights over your files.",
-      "items": [
-        {
-          "title": "You need the rights",
-          "body": "Only upload songs you own, have licensed, or are using in a way copyright law permits. Mixing two songs into a new track can fall under fair use in some cases, but that is a legal judgment, not a feature we provide. The [US Copyright Office fair use index](https://www.copyright.gov/fair-use/) collects how courts have drawn the line."
-        },
-        {
-          "title": "You own the output",
-          "body": "What you export is yours to use, within the rights you already had in the source songs. A dj transition or a full blend does not transfer anyone's rights to you."
-        },
-        {
-          "title": "We may refuse",
-          "body": "Accounts used to process material they have no rights to can be suspended, and we respond to valid takedown notices."
-        }
-      ]
+      "id": "using",
+      "title": "Using the site",
+      "body": "Mashup Maker mixes two audio files you upload into one beat-matched mashup. The free tool runs in your browser; cloud renders run on the site's server. You agree to use the site only with audio you have the right to use, and not to upload material you have no permission to work with."
     },
     {
-      "id": "accounts-and-plans",
-      "title": "Accounts and plans",
-      "body": "A paid plan starts when you check out and renews on its schedule until you cancel. Cancelling keeps the plan active to the end of the period you paid for; the refund policy explains money back. Plan limits — mashups per month, song length, export format, saved projects — are the ones stated on the [pricing page](/pricing/) for your plan."
+      "id": "your-content",
+      "title": "Your tracks and copyright",
+      "body": "You keep every right in the tracks you upload and in the mashup you get back. Publishing or distributing a mashup built from copyrighted songs raises copyright questions, including whether it qualifies as fair use, and those questions depend on what you do with the result. The site neither clears rights nor gives legal advice: making the mix is your responsibility under the law that applies to you."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the service to break the law, to distribute other people's recordings, or to attack the site. Automated abuse that degrades the service for others may be rate-limited or blocked."
+      "id": "payments",
+      "title": "Plans, packs and payments",
+      "body": "Paid plans and render packs are priced in US dollars and billed through Stripe. Monthly and yearly plans renew until cancelled, and cancelling stops the next charge while the paid period runs out. Refunds follow the [refund policy](/refund-policy/). Prices or allowances change only with notice on the pricing page before the change applies to you."
     },
     {
-      "id": "as-is",
-      "title": "No warranties",
-      "body": "Mashup Maker is provided as is. We aim for accurate beat matching and clean exports, but we do not guarantee a specific result for every pair of songs, and we are not liable for indirect losses. Nothing here is legal advice."
+      "id": "liability",
+      "title": "No warranty and changes",
+      "body": "The site is provided as it is, without a promise that it fits every track or never fails; if a render fails, the refund policy is your remedy. These terms may be updated; the version in force is the one on this page at the time you use the site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of service"
+    "name": "Terms of Service – Mashup Maker"
   }
 }

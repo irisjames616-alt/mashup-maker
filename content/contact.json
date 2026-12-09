@@ -1,52 +1,42 @@
 {
   "title": "Contact – Mashup Maker",
-  "description": "Reach Mashup Maker through the message form: a mashup result that sounds wrong, a billing question, a privacy or deletion request, or a missing feature.",
-  "h1": "Contact us",
-  "heroText": "Write to us with the message form on this page. A person reads every message. Tell us what you were doing and what you expected, and we can usually sort it in one reply.",
+  "description": "Reach the owner of Mashup Maker through the message form: a result that looks wrong, a billing question, a missing feature or a privacy request.",
+  "h1": "Contact Mashup Maker",
+  "heroText": "Mashup Maker is an independent site run by its owner, and the form below reaches that owner directly. Write about anything to do with mixing two songs here: a result that looks wrong, a billing question, a feature you miss, or a request about your data. Messages are answered in the order they arrive.",
   "ctas": [],
   "sections": [
     {
-      "body": "The more precise your message, the faster the fix.",
       "id": "what-to-write",
+      "title": "What to write about",
+      "body": "One kind of message per form entry, with what to include so it can be acted on.",
       "items": [
         {
-          "body": "Name the two songs, the section where it goes wrong — the crossfade, the beat matching, a key clash — and what you expected to hear. That is usually enough for us to reproduce it.",
-          "title": "A result that sounds off"
+          "title": "A result that looks wrong",
+          "body": "Say the two tracks you used (song titles are enough), the settings the page showed, and the result you expected instead. A wrong beat match is the most common report."
         },
         {
-          "body": "The email on the account, the date and amount of the charge, and what happened. For money back, see the [refund policy](/refund-policy/) first so your message has what we need.",
-          "title": "Billing and plans"
+          "title": "A billing question",
+          "body": "Include the date and amount of the charge and the plan or pack it was for. Questions about renders, renewals or the pack all come here."
         },
         {
-          "body": "Say what you want removed: your account, saved projects, or everything. We confirm in writing once it is done.",
-          "title": "Privacy and deletion"
+          "title": "A missing feature",
+          "body": "Describe what you tried to do and what you expected the tool to return. Feature requests shape what gets built next."
         },
         {
-          "body": "Tell us the job you were trying to finish, not just the control you looked for. Real use cases decide what gets built next.",
-          "title": "A missing feature"
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the email address you paid with, if you have a plan. See the [privacy policy](/privacy/) for what the site stores."
         }
-      ],
-      "title": "What to include"
+      ]
     },
     {
-      "body": "We cannot clear rights to a song, tell you whether your mashup is legally protected, or give legal advice on fair use. We also cannot debug third-party software or recover projects that were never saved.",
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with"
+      "id": "cannot-help",
+      "title": "What the site can't help with",
+      "body": "Two things come up that the owner cannot answer: whether your mashup qualifies as fair use, and permission to release a track commercially. The site does not give legal advice and does not clear rights for songs you don't own. For refunds, start on the [refunds and billing help](/refund/) page; it explains what qualifies before you write."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact"
-  },
-  "faq": [
-    {
-      "answer": "We read every message sent through this form and reply by email, usually within a couple of business days. Billing and privacy requests are handled first.",
-      "question": "How fast do you reply?"
-    },
-    {
-      "answer": "Not through the form yet. Describe the two songs and the section where it goes wrong instead — that is enough for us to reproduce most problems.",
-      "question": "Can I attach my mashup to the message?"
-    }
-  ]
+    "name": "Contact – Mashup Maker"
+  }
 }
