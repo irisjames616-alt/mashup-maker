@@ -79,7 +79,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <div className="mm-section-inner">
                   <h2>FAQ</h2>
                   {content.faq.map((qa) => (
-                    <details className="mm-faq" key={qa.question}>
+                    <details className="mm-faq-item" key={qa.question}>
                       <summary>{qa.question}</summary>
                       <p>{richText(qa.answer)}</p>
                     </details>
