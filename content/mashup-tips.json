@@ -1,0 +1,151 @@
+{
+  "title": "Mashup Tips and Techniques: Make Songs Fit Together",
+  "description": "Practical mashup tips: pick songs with matching keys and BPM, beat-match before layering vocals, fix clashing frequencies, and structure a clean mashup.",
+  "h1": "Mashup Tips and Techniques",
+  "heroText": "What makes two songs fit together in a mashup comes down to compatibility first and technique second: if the two tracks sit in compatible keys and close tempos, almost any way you blend them will sound musical — and if they don't, no amount of editing will rescue the pairing. This page walks through the checks and techniques in the order that matters: choose well, beat-match, keep the frequencies clean, then structure the blend. When you're ready to try, Mashup Maker detects the BPM and key of your two tracks and matches them for you, right in your browser.",
+  "ctas": [
+    {
+      "label": "Open the mixer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "choosing-songs",
+      "title": "Choosing songs: check key and BPM first",
+      "body": "The single best mashup tip is to do the checking before the mixing. You don't need perfect matches — you need to know what you're starting with.",
+      "items": [
+        {
+          "title": "Check the keys",
+          "body": "Two songs fit harmonically when their keys are close on the circle of fifths, or when they share the same key entirely. A track in A minor blends comfortably with F major, its relative major; two tracks a stranger distance apart will fight even when the beats are locked. If you don't know the keys, a detection tool will tell you — Mashup Maker shows the key of each track as soon as it loads."
+        },
+        {
+          "title": "Check the tempos",
+          "body": "Songs within a few BPM of each other are the easiest to work with, because the tempo shift needed to align them is small enough that neither track sounds unnatural. Bigger gaps can still work — a 120 BPM track and a 125 BPM track sync cleanly — but the wider the gap, the more the stretched song's character changes."
+        },
+        {
+          "title": "Listen for the parts, not just the numbers",
+          "body": "Before mixing, listen to each song alone and note where the vocal sits, where the energy peaks, and which sections are instrumental. An instrumental bridge in one track is the natural home for the other track's chorus vocal."
+        }
+      ]
+    },
+    {
+      "id": "beat-matching",
+      "title": "Beat-match before layering anything",
+      "body": "Layering vocals over vocals only works when both songs share one beat grid. Beat-matching is the step that creates it — always do it before you start stacking parts.",
+      "items": [
+        {
+          "title": "Sync the tempos",
+          "body": "Pick one song as the tempo anchor and stretch or shrink the other to match its BPM. Small adjustments of a few percent are usually inaudible; large ones audibly change a vocal's pitch and feel, which is another reason to pick songs that start close."
+        },
+        {
+          "title": "Align the downbeats",
+          "body": "Matching tempo isn't enough — the beats have to land together. Line up a strong downbeat (the first beat of a bar) in each track so the kick drums hit at the same moment. If the blend feels subtly wrong even when the tempos agree, it's almost always a beat offset, not a tempo problem."
+        },
+        {
+          "title": "Then, and only then, layer",
+          "body": "With both tracks locked to one grid, vocals-over-vocals and chorus-over-chorus become easy: every element you stack lands on the beat automatically. In Mashup Maker this matching — tempo sync and beat alignment — is done for you when the tracks load, so layering decisions are the first thing you actually make."
+        }
+      ]
+    },
+    {
+      "id": "clashing-frequencies",
+      "title": "Keep both songs audible: fix clashing frequencies",
+      "body": "Two full songs playing at once compete for the same space — both want the low end, both want the middle where vocals live. The fix is carving, not volume wars.",
+      "items": [
+        {
+          "title": "Cut, don't boost",
+          "body": "Where the two tracks clash, lower the clashing range in one of them rather than turning the other up. A common pattern: if both songs have prominent bass, pull the bass out of the track playing a supporting role and let the lead track own the low end. EQ cuts keep the mix clean; boosts just make everything louder and muddier."
+        },
+        {
+          "title": "Give vocals the middle",
+          "body": "Vocals occupy the midrange, so two sung melodies at once is the most common clash of all. Try alternating them — one song's verse over the other's instrumental — or use vocal isolation to lift one vocal clear of its backing track before layering it over the second song."
+        },
+        {
+          "title": "Check with the solo test",
+          "body": "After blending, listen to each track alone in the mix and then together. If one song sounds fine alone but disappears when both play, it has been masked — carve the other track back a little in the frequencies where the buried one lives."
+        }
+      ]
+    },
+    {
+      "id": "structuring",
+      "title": "Structure the mashup like a DJ set",
+      "body": "A mashup that simply starts and stops feels like an accident. Borrow the shape of a DJ transition and it feels like a track.",
+      "items": [
+        {
+          "title": "Intro",
+          "body": "Start with one song alone — ideally an instrumental or low-energy section — so the listener settles into a groove before anything is layered on top."
+        },
+        {
+          "title": "Drop",
+          "body": "Bring in the second song at a moment of energy: a chorus into a chorus, or a vocal arriving just as the first track's beat fully lands. This is the moment the mashup exists for, so place it deliberately rather than wherever the files happen to overlap."
+        },
+        {
+          "title": "Transitions and crossfades",
+          "body": "DJ-style transitions move between sections on the beat, using a crossfade so one element hands over to the next instead of switching abruptly. A crossfade timed to a bar or phrase boundary sounds intentional; one timed to nothing sounds like a skip."
+        },
+        {
+          "title": "Outro",
+          "body": "End by thinning out rather than stopping: fade layers away one at a time, or crossfade to the second song alone, so the finish is a resolution — not an abrupt ending."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common beginner mistakes and how to fix them",
+      "body": "Most first mashups fail in one of three predictable ways. Each has a quick fix.",
+      "items": [
+        {
+          "title": "Muddy vocals",
+          "body": "Two vocal lines overlapping in the same frequency range blur into mush. Fix it by alternating sections instead of layering the whole time, or by isolating one vocal so it sits on top of the other song's instrumental rather than on top of its other vocal."
+        },
+        {
+          "title": "Off-key clashes",
+          "body": "If the blend sounds sour no matter how well the beats line up, the songs are in incompatible keys. Go back to the choosing step: swap one track for something closer on the circle of fifths. No technique fixes a harmonic clash; only song choice does."
+        },
+        {
+          "title": "Abrupt endings",
+          "body": "Cutting the file off where the overlap ends makes the mashup feel unfinished. Close with a crossfade or a fade-out over the last few bars so the end resolves, as in the structuring section above."
+        }
+      ]
+    },
+    {
+      "id": "practice-checklist",
+      "title": "A short practice checklist",
+      "body": "Run this before and during every mashup until it becomes habit:",
+      "items": [
+        {
+          "title": "Before mixing",
+          "body": "Note each track's BPM and key, and confirm the keys are compatible."
+        },
+        {
+          "title": "Before layering",
+          "body": "Sync the tempos and align the downbeats so both songs share one beat grid."
+        },
+        {
+          "title": "While blending",
+          "body": "Carve clashing frequencies with cuts, alternate vocal sections, and place the drop at a deliberate moment."
+        },
+        {
+          "title": "Before exporting",
+          "body": "Listen through once end to end: check the transition points land on the beat and the ending resolves."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need studio software to use these techniques?",
+      "answer": "No. The free browser tool at Mashup Maker handles the technical groundwork — key and BPM detection, tempo sync and beat alignment — so you can concentrate on song choice, layering and structure. The step-by-step workflow is on the [how-to page](/how-to-mashup-two-songs/)."
+    },
+    {
+      "question": "Can I share or publish the mashup I make?",
+      "answer": "Personal listening is straightforward, but posting a mashup of copyrighted songs raises fair-use questions that depend on how and where you share it. The [copyright and fair-use page](/mashup-copyright-fair-use/) covers what to consider before you publish."
+    },
+    {
+      "question": "What should I do if the two songs have very different BPMs?",
+      "answer": "The tool syncs them automatically, but be aware that a large stretch audibly changes a track's feel. If the faster or slower song sounds wrong after matching, look for a pair that starts closer together — that's usually the better fix than any editing."
+    }
+  ]
+}
