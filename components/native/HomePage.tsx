@@ -2,10 +2,12 @@ import MashupTool from "./MashupTool";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { richText } from "@/lib/rich-text";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry";
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const updated = siteConfig.routes?.find((r) => r.path === "/")?.lastModified;
   return (
     <>
       <SiteHeader config={config} strings={t} />
@@ -14,6 +16,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <div className="container">
             <h1>{content.h1}</h1>
             <p className="mm-lede">{richText(content.heroText)}</p>
+            {updated && (
+              <p className="mm-last-updated">
+                <time dateTime={updated}>Last updated {updated}</time>
+              </p>
+            )}
           </div>
         </section>
         <section className="mm-toolband" id="mix">

@@ -30,7 +30,9 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: String(data.get("email") ?? ""),
+          name: String(data.get("name") ?? ""),
           message: String(data.get("message") ?? ""),
+          path: "/contact/",
         }),
       });
       if (res.ok) {
@@ -60,6 +62,16 @@ export default function ContactPage() {
 
           <div className="mm-contact-grid">
             <form className="mm-form" data-shipsite-contact onSubmit={onSubmit}>
+              <div className="mm-field">
+                <label htmlFor="contact-name">Your name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your name (optional)"
+                />
+              </div>
               <div className="mm-field">
                 <label htmlFor="contact-email">Your email</label>
                 <input

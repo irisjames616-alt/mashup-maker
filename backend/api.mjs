@@ -201,6 +201,16 @@ async function handlePortal(env, request) {
   return notConnected();
 }
 
+async function ensureContactTable(env) {
+  // The smoke probe and a fresh deploy may run before migrations land; a
+  // message must never 500 because the table is missing.
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+       id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT DEFAULT (datetime('now'))
+     )`
+  ).run();
+}
+
 async function handleContact(env, request) {
   if (!env.DB) return json({ error: "not_stored" }, 503);
   let data;
@@ -209,11 +219,18 @@ async function handleContact(env, request) {
   } catch {
     return json({ error: "invalid_body" }, 400);
   }
+  const name = String(data.name || "").trim();
   const email = String(data.email || "").trim();
   const message = String(data.message || "").trim();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email" }, 400);
   if (!message) return json({ error: "invalid_message" }, 400);
-  await env.DB.prepare(`INSERT INTO shipsite_contact_messages (email, message) VALUES (?, ?)`).bind(email, message.slice(0, 10000)).run();
+  const path = String(data.path || "/contact/").trim() || "/contact/";
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  await ensureContactTable(env);
+  await env.DB.prepare(`INSERT INTO shipsite_contact_messages (id, path, payload) VALUES (?, ?, ?)`)
+    .bind(id, path, JSON.stringify({ name, email, message: message.slice(0, 10000) }))
+    .run();
   return json({ ok: true, stored: true });
 }
 

@@ -291,6 +291,11 @@ body {
   max-width: 52ch;
   margin: 0;
 }
+.mm-last-updated {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--text-quiet);
+}
 
 /* Tool band */
 .mm-toolband {
