@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, type Route } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { richText } from "@/lib/rich-text";
 import Link from "next/link";
@@ -8,9 +8,15 @@ import Link from "next/link";
 // Guide page: same family as DocPage (reading column, sections, FAQ as
 // details), with the content's own CTAs — Open the mixer after the lede and
 // again at the end, so the article closes on the tool's own verb.
-export default async function MashupGuidePage() {
+export default async function MashupGuidePage({
+  route,
+  contentKey,
+}: {
+  route: Route;
+  contentKey?: string;
+}) {
   const t = uiStringsFor(siteConfig.language);
-  const c = await loadPageContent("how-to-mashup-two-songs");
+  const c = await loadPageContent(contentKey ?? route.contentKey);
   const primary = c.ctas.find((cta) => cta.primary) ?? c.ctas[0];
   return (
     <>
@@ -30,6 +36,17 @@ export default async function MashupGuidePage() {
             <section key={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
               {section.body && <p>{richText(section.body)}</p>}
+              {section.image && (
+                    <figure className="mm-section-figure">
+                      <img
+                        src={typeof section.image === "string" ? section.image : section.image.src}
+                        alt={(typeof section.image === "string" ? section.imageAlt : section.image.alt) ?? ""}
+                        loading="lazy"
+                        width={1200}
+                        height={800}
+                      />
+                    </figure>
+                  )}
               {section.items && (
                 <dl className="mm-doc-items">
                   {section.items.map((item) => (

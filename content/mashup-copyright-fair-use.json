@@ -1,0 +1,95 @@
+{
+  "title": "Mashup Copyright & Fair Use Explained",
+  "description": "Learn when a mashup may qualify as fair use, what the four factors mean, and how to check your mix before sharing — then test your two songs in the free tool.",
+  "h1": "Is a Mashup Fair Use? Copyright Rules Explained",
+  "heroText": "A mashup usually touches two copyrights at once — one for each song's recording and composition — and there is no automatic exemption for making one. Whether a mashup counts as fair use depends on a four-factor analysis, and courts weigh each case on its own facts. Nothing on this page is legal advice; it is a plain-English map of the factors, so you understand what you are making before you share it.",
+  "ctas": [
+    {
+      "label": "Try the tool now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-factors",
+      "title": "The four fair use factors, applied to mashups",
+      "body": "US fair use law weighs four factors. The statute is [17 U.S.C. § 107](https://www.law.cornell.edu/uscode/text/17/107), and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/) collects the court decisions that apply it. None of the four decides alone, but together they sketch the line between a transformative new work and a copy wearing a new name. Here is what each one means when your raw material is two songs and your question is mashup copyright: fair use is weighed case by case on these facts.",
+      "image": "/images/hero-studio.png",
+      "imageAlt": "A small home studio setup where a mashup is being mixed",
+      "items": [
+        {
+          "title": "1. How transformative is your use?",
+          "body": "Fair use favours work that adds new meaning or purpose rather than substituting for the original. A mashup that restructures both songs — new arrangement, beat-matched sections that comment on each other, a transition that only exists because you built it — has a stronger claim than one that simply plays two tracks side by side untouched."
+        },
+        {
+          "title": "2. The nature of the use, and whether it's commercial",
+          "body": "Non-commercial and educational uses weigh more heavily in your favour. A mashup you make for fun and share with friends sits differently from one attached to a paid promotion or sold as a track. Running your mix through Mashup Maker on the free tier is itself non-commercial — but what you do with the export afterwards is what this factor looks at."
+        },
+        {
+          "title": "3. How much of the original you took, and which part",
+          "body": "Using less weighs in your favour; using the heart of the song weighs against you. A sixteen-bar verse looped under a new beat is a smaller taking than a full unedited chorus. If your mashup is essentially the original chorus with a second song faintly behind it, you have taken the most recognizable part with the least added."
+        },
+        {
+          "title": "4. Does your mashup substitute for the original?",
+          "body": "This is often the decisive factor for mashups. The question is whether someone who wants to hear the original song would listen to your mix instead. A personal edit on your own playlist does not compete with the original's market. A published upload titled with both songs' names, that delivers the same listening experience, plausibly does — that is the difference between a private experiment and a public replacement."
+        }
+      ]
+    },
+    {
+      "id": "proof-in-the-tool",
+      "title": "See the analysis on a real mashup",
+      "body": "You can watch the same reasoning apply to a track you control. The example below was made in Mashup Maker itself, from two tracks in the site's licensed sample library (CC0 and CC BY), so the result is fully reproducible — load your own files and the same cards appear.",
+      "image": "/images/bedroom-listener.png",
+      "imageAlt": "A listener at a desk with headphones checking a finished mashup",
+      "items": [
+        {
+          "title": "The detections",
+          "body": "Track A: 120 BPM, A minor. Track B: 125 BPM, F major. The tool displayed both on the track cards the moment the files loaded, then tempo-synced track B down to 120 so the two lock onto one beat grid."
+        },
+        {
+          "title": "The transformation",
+          "body": "With Sequential mixing, track A plays first and track B crossfades in on the beat — a structure neither source track has on its own. That added structure, not the raw samples, is what a transformative-use argument would rest on. The exported file follows the detections exactly, which is why the tool's BPM and key readout doubles as a record of what your mix actually did."
+        }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Check your own mix in three steps",
+      "body": "Before you share anything, use the tool to see what your mashup really is. (If you want the mechanics of mixing first, the [step-by-step guide](/how-to-mashup-two-songs/) walks through them.)",
+      "items": [
+        {
+          "title": "1. Upload both tracks",
+          "body": "Load your two files from your device. They are read locally in your browser and never uploaded to a server."
+        },
+        {
+          "title": "2. Read the detection cards",
+          "body": "The tool shows each track's detected BPM and key and how it aligned them. That readout tells you how much adjustment your mix added — a big tempo shift and a deliberate transition are more transformation than a near-identical tempo left untouched."
+        },
+        {
+          "title": "3. Listen before you export",
+          "body": "Preview the mix and ask the fair-use question with your ears: did you build something new — beat-matching, a changed structure, a transition of your own — or did you reproduce the originals? Export when the mix is a work of yours, not a copy."
+        }
+      ]
+    },
+    {
+      "id": "free-tier",
+      "title": "Free, on your device",
+      "body": "The free tier runs the whole job in your browser on your device — there is no monthly mashup limit and no account to create. If heavier export options ever matter to you, the plan details live on the pricing page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is making a mashup copyright infringement?",
+      "answer": "It can be. Both source songs carry their own copyright, and fair use is decided case by case on the four factors above — it is never automatic. Keeping a mashup for personal listening is very different from publishing one, which brings the market-substitution factor into play. When in doubt about a specific use, ask a lawyer; this page cannot promise any outcome."
+    },
+    {
+      "question": "How much of my own material makes a mashup transformative?",
+      "answer": "There is no fixed percentage the law recognizes. What counts is what you added: a new arrangement, changed structure, beat-matched sections and your own transitions push toward transformative; leaving a song's core essentially intact pushes away from it. The tool's BPM/key readout and your own listen are the honest check on how much of the result is yours."
+    },
+    {
+      "question": "Can I upload a mashup to YouTube or TikTok?",
+      "answer": "Publishing on a platform puts your mix in front of the market-substitution question, and platforms run their own rights systems — a mashup there may be claimed, monetized by the rights holder, or taken down at their discretion. What happens to a given upload is between you, the platform and the rights holders; nothing here is guidance for avoiding those systems."
+    }
+  ]
+}

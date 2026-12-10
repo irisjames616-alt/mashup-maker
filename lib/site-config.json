@@ -195,6 +195,17 @@
       "navLabel": "How to Mashup",
       "lastModified": "2026-12-08",
       "canonical": "/how-to-mashup-two-songs/"
+    },
+    {
+      "path": "/mashup-copyright-fair-use/",
+      "contentKey": "mashup-copyright-fair-use",
+      "role": "guide",
+      "title": "Mashup Copyright & Fair Use Explained",
+      "description": "Learn when a mashup may qualify as fair use, what the four factors mean, and how to check your mix before sharing — then test your two songs in the free tool.",
+      "index": true,
+      "navLabel": "Fair Use Guide",
+      "lastModified": "2026-12-10",
+      "canonical": "/mashup-copyright-fair-use/"
     }
   ],
   "nav": [
@@ -209,6 +220,10 @@
     {
       "label": "How to Mashup",
       "href": "/how-to-mashup-two-songs/"
+    },
+    {
+      "label": "Fair Use Guide",
+      "href": "/mashup-copyright-fair-use/"
     }
   ],
   "navGroups": [],

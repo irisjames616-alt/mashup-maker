@@ -2,10 +2,10 @@
   "title": "Free Mashup Maker – Mix Two Songs Online",
   "description": "Mashup Maker blends two songs into one beat-matched track in your browser. Free, no sign-up, and your files stay on your device. Download an MP3 in minutes.",
   "h1": "Mashup Maker",
-  "heroText": "Mashup Maker turns two songs into one finished mashup, right in your browser. It reads each track's tempo and key, lines the two up, and hands you a downloadable MP3 — free, with no sign-up, and your files stay on your device.",
+  "heroText": "Blend two songs into one beat-matched track in your browser — free, no sign-up.",
   "ctas": [
     {
-      "label": "Make a mashup",
+      "label": "Add both songs",
       "href": "/",
       "primary": true
     },
@@ -19,6 +19,8 @@
     {
       "body": "Mashup Maker runs entirely on this page. Drop in two songs from your device — MP3, WAV or anything your browser can decode, up to 80 MB each — and it returns a finished, beat-matched blend you can play on its own waveform, scrub through, and download as an MP3. No account, no upload step.",
       "id": "tool",
+      "image": "/images/dj-controller-hands.png",
+      "imageAlt": "Hands on a DJ controller arranging two tracks into one mix",
       "items": [
         {
           "body": "The mixing happens on your device, so there is no upload queue. Your songs stay on your machine, and the mashup is ready as fast as your own computer can decode them.",
@@ -53,11 +55,15 @@
     {
       "body": "Casual music fans, students and content creators who want to hear two favourite songs together and share the result — without installing a DAW or learning a DJ app. Desktop software such as Mixed In Key Mashup 2 sells a $39 one-time license ([mashup.mixedinkey.com](https://mashup.mixedinkey.com), read 2026-12-07); this tool does the core job free, in the browser.",
       "id": "who-this-is-for",
+      "image": "/images/bedroom-listener.png",
+      "imageAlt": "A listener at a desk with headphones enjoying a mix on a laptop",
       "title": "Who it's for"
     },
     {
       "body": "Pick two songs and try it now — it's free, and the result downloads straight to your device.",
       "id": "get-started",
+      "image": "/images/hero-studio.png",
+      "imageAlt": "A small home studio setup with speakers and a laptop running the mixer",
       "title": "Make your first mashup"
     }
   ],

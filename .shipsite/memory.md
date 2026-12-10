@@ -14,9 +14,11 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-09 · Mashup Maker 免费档没有次数限额：免费混音完全在访客浏览器本机完成、无计数无登录；付费卖的是云端渲染（Pro $9/月 40 次、Studio $19/月 120 次、20 Renders $6 一次性包）。旧决策「免费 10 次/月、3 分钟、Creator 档升级卡」已作废。 — why: 新定价契约与站点事实表（2026-12 运行）取代了 strat-2026-12-08 的旧限额方案；再写 10 次/月限额或 Creator 档会与合同价格冲突，QA 按事实表判失败。 (from run_00d64b01-ee7-design)
 - 2026-12-08 · In-tool upgrade prompts (Mashup Maker): each free-limit moment (10 mashups/month, 3-min track, MP3 192kbps export, 0 saved projects) shows a .mm-upgrade card with the free vs Creator allowance and links to /pricing/ — ne — why: Growth strategist task strat-2026-12-08: record paywall_shown at each limit moment and keep selling off while payments are not connected (pricing shows coming soon); checkout_completed is wired on /pricing/ off a ?checkout=complete return marker and cannot fir (from run_f8a51e43-7b7)
 
 ## Open issues
+- 2026-12-10 · QA keeps finding: route-1:no unlimited claims — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_52aac322-3d6-infra-qa)
 - 2026-12-08 · toolPromises[0] 与 tool_specs jtbd 必须是同一句 ≤240 字符的话（设计契约 jtbd 逐字检查为 301 字符的 PRD 原句，超过 jtbd 上限，设计侧无解）。Build 阶段需把 lib/site-config.json 的 toolPromises 与 jtbd 同步改写为同一句 ≤240 字符，多余细节移入页面文案；不要改 tool 的 inputs/acceptance。 — why: check_design 2026-12-07：jtbd 逐字检查与 240 上限形成死循环（改短判 reworded，恢复原文判 overlong）；修复主体是 site-config，不是设计契约。 (from run_3ea45c67-e8a-design)
 - 2026-12-07 · Mashup Maker 首屏渲染被 site_browser_busy（平台浏览器整轮被占）连续多轮阻塞；home draft 已定稿、self_check 干净，只需重发 render_draft（空 SEARCH/REPLACE 编辑触发，SEARCH 文本须与 read_draft 逐字一致）。 why: 渲染是设计 stage 唯一未完成验收项；draft 不需要改，任何"重写 draft"的动作都是浪费。 (from run_28cb64e4-0df-design)
 

@@ -38,7 +38,7 @@ const MONTHLY_TIERS: Tier[] = [
     price: "$1",
     note: "for your first month, then $6/month",
     strike: "$6.00",
-    body: "Regular price $6.00. New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects.",
+    body: "New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects.",
     cta: { label: "Start Creator for $1", href: "/api/pay/checkout?plan=creator", checkout: "creator" },
     recommended: true,
   },
