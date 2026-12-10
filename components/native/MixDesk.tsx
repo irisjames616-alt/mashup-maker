@@ -151,10 +151,10 @@ export default function MixDesk({ strings, lang }: Props) {
   };
 
   const stageLabel = [
-    strings.workingDetail("Syncing the tempos"),
-    strings.workingDetail("Lining up the beats"),
-    strings.workingDetail("Mixing the crossfade"),
-    strings.workingDetail("Encoding the MP3"),
+    strings.workingDetail.replace("{step}", "Syncing the tempos"),
+    strings.workingDetail.replace("{step}", "Lining up the beats"),
+    strings.workingDetail.replace("{step}", "Mixing the crossfade"),
+    strings.workingDetail.replace("{step}", "Encoding the MP3"),
   ][stage];
 
   const lane = (laneId: "a" | "b") => {
@@ -183,8 +183,8 @@ export default function MixDesk({ strings, lang }: Props) {
             <>
               <span className="mm-chosen">{strings.chosen.replace("{name}", s.file!.name).replace("{seconds}", String(s.analysis.duration))}</span>
               <span className="mm-readout">
-                <strong>{strings.detectedBpm(String(Math.round(s.analysis.bpm)))}</strong>
-                <span>{strings.detectedKey(s.analysis.key, s.analysis.camelot)}</span>
+                <strong>{strings.detectedBpm.replace("{bpm}", String(Math.round(s.analysis.bpm)))}</strong>
+                <span>{strings.detectedKey.replace("{key}", s.analysis.key).replace("{camelot}", s.analysis.camelot)}</span>
               </span>
             </>
           ) : s.file ? (
@@ -228,7 +228,7 @@ export default function MixDesk({ strings, lang }: Props) {
           aria-label={strings.crossfadeLabel}
           onChange={(e) => {
             setCrossfade(e.target.value);
-            if (state === "success") setNote(strings.crossfadeChanged(e.target.value || "8"));
+            if (state === "success") setNote(strings.crossfadeChanged.replace("{seconds}", e.target.value || "8"));
           }}
         />
         <span className="mm-xunit">{strings.crossfadeUnit}</span>
@@ -283,7 +283,7 @@ export default function MixDesk({ strings, lang }: Props) {
           <p className="mm-result-title">{strings.resultTitle}</p>
           {peaks ? <Waveform peaks={peaks} alt={strings.waveAlt} /> : null}
           <p className="mm-result-meta">
-            {strings.detectedBpm(String(Math.round(a.analysis!.bpm)))} · {strings.resultDuration(String(resultSeconds))} · MP3
+            {strings.detectedBpm.replace("{bpm}", String(Math.round(a.analysis!.bpm)))} · {strings.resultDuration.replace("{seconds}", String(resultSeconds))} · MP3
           </p>
           <audio ref={audioRef} controls src={resultUrl} className="mm-audio" preload="metadata" />
           <a

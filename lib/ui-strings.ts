@@ -15,7 +15,7 @@ export type UiStrings = {
   startReady: string;
   startNotReady: string;
   workingTitle: string;
-  workingDetail: (step: string) => string;
+  workingDetail: string;
   errorTitle: string;
   notAudioFile: string;
   badFileDetail: string;
@@ -24,10 +24,10 @@ export type UiStrings = {
   downloadLabel: string;
   playLabel: string;
   pauseLabel: string;
-  detectedBpm: (bpm: string) => string;
-  detectedKey: (key: string, camelot: string) => string;
-  resultDuration: (seconds: string) => string;
-  crossfadeChanged: (seconds: string) => string;
+  detectedBpm: string;
+  detectedKey: string;
+  resultDuration: string;
+  crossfadeChanged: string;
   waveAlt: string;
   paywallWait: string;
   paywallWaitCta: string;
@@ -52,7 +52,7 @@ export const en: UiStrings = {
   startReady: "Blend these two songs",
   startNotReady: "Add both songs",
   workingTitle: "Mixing your mashup",
-  workingDetail: (step) => step,
+  workingDetail: "{step}",
   errorTitle: "That file won't mix",
   notAudioFile: "not an audio file",
   badFileDetail: "One of the files you chose is not an audio file. Pick an MP3, WAV, M4A or FLAC and try again.",
@@ -61,10 +61,10 @@ export const en: UiStrings = {
   downloadLabel: "Download mashup",
   playLabel: "Play mashup",
   pauseLabel: "Pause mashup",
-  detectedBpm: (bpm) => `${bpm} BPM`,
-  detectedKey: (key, camelot) => `${key} · ${camelot}`,
-  resultDuration: (seconds) => `${seconds} long`,
-  crossfadeChanged: (seconds) => `Crossfade set to ${seconds} s — adjust and the mix updates when you run it again.`,
+  detectedBpm: "{bpm} BPM",
+  detectedKey: "{key} · {camelot}",
+  resultDuration: "{seconds} long",
+  crossfadeChanged: "Crossfade set to {seconds} s — adjust and the mix updates when you run it again.",
   waveAlt: "Waveform of the finished mashup",
   paywallWait: "In a hurry? A cloud render on Pro does this mix on the server instead of your device.",
   paywallWaitCta: "See cloud renders",
