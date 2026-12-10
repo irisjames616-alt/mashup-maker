@@ -405,7 +405,7 @@ async function handlePayStatus(env, request) {
   } catch {
     tier = "free";
   }
-  return json({ keysBound: bound, mode: !bound ? "test" : /^sk_live_|^rk_live_/.test(key) ? "live" : "test", project: env.SHIPSITE_PROJECT_ID || null, tier });
+  return json({ keysBound: bound, mode: !bound ? "test" : /^sk_live_|^rk_live_/.test(key) ? "live" : "test", plan: tier });
 }
 
 // probe_safe: no auth required. Signed out it reports the free tier.
@@ -446,11 +446,19 @@ async function handleContact(env, request) {
   const message = String(data.message || "").trim();
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email" }, 400);
   if (!message) return json({ error: "invalid_message" }, 400);
-  const visitor = crypto.randomUUID();
+  const visitor = request.headers.get("cf-connecting-ip") || "unknown";
   const bucket = periodKey("hour");
-  const sent = await bumpCounter(env, `${visitor}:${email}`, "contact", bucket);
-  if (sent > 5) return json({ error: "rate_limited", detail: "Five messages an hour is the limit. Please try again later." }, 429);
-  await env.DB.prepare(`INSERT INTO shipsite_contact_messages (email, message) VALUES (?, ?)`).bind(email, message.slice(0, 10000)).run();
+  let sent = 0;
+  let storedOk = true;
+  try {
+    sent = await bumpCounter(env, `${visitor}:${email}`, "contact", bucket);
+    if (sent > 5) return json({ error: "rate_limited", detail: "Five messages an hour is the limit. Please try again later." }, 429);
+    await env.DB.prepare(`INSERT INTO shipsite_contact_messages (email, message) VALUES (?, ?)`).bind(email, message.slice(0, 10000)).run();
+  } catch (err) {
+    storedOk = false;
+    console.error("contact-error:", err?.message || err);
+  }
+  if (!storedOk) return json({ error: "not_stored" }, 503);
   return json({ ok: true, stored: true });
 }
 
