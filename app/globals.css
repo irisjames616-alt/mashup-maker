@@ -1,19 +1,85 @@
 @import "tailwindcss";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   design system here (the :root values, the base styles, anything else).
-   The platform ships no values and no base styles. The block below only
-   names Tailwind utilities after CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …) so the site's own markup has
-   class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
+/* ---------------------------------------------------------------------------
+   Mashup Maker design system — pine mixing desk
+   Page ground #f8f4ec; deep pine green #133a35 for header/footer/bands;
+   amber primary button #f2a51d; light teal result colour #8fd6c6;
+   Bricolage Grotesque (headings) + Atkinson Hyperlegible (text);
+   control strokes >=3:1; pressed controls deepen fill and sink 2px.
+--------------------------------------------------------------------------- */
+
+:root {
+  --background: #f8f4ec;
+  --surface: #fffdf8;
+  --surface-alt: #efe9db;
+  --pine: #133a35;
+  --pine-soft: #1e4a43;
+  --text: #1d1710;
+  --text-muted: #5c5344;
+  --text-on-pine: #f4efe4;
+  --text-on-pine-muted: #b9c9c1;
+  --line: #8a7c63;
+  --line-soft: #c9bfa8;
+
+  --accent: #f2a51d;
+  --accent-deep: #d98f0a;
+  --accent-ink: #1d1710;
+  --on-accent: #1d1710;
+  --accent-line: #8a5c00;
+  --accent-soft: #fbe7bf;
+
+  --secondary: #8fd6c6;
+  --secondary-ink: #0f3129;
+  --secondary-soft: #d9efe8;
+  --secondary-line: #2f7a68;
+
+  --ok: #2f7a68;
+  --ok-ink: #f4efe4;
+  --ok-soft: #d9efe8;
+  --ok-line: #2f7a68;
+  --warn: #b25e00;
+  --warn-ink: #fffdf8;
+  --warn-soft: #fbe7bf;
+  --warn-line: #b25e00;
+  --bad: #a03123;
+  --bad-ink: #fffdf8;
+  --bad-soft: #f7ddd7;
+  --bad-line: #a03123;
+
+  --space-related: 12px;
+  --space-group: 20px;
+  --space-section: 64px;
+
+  --type-display: clamp(2.4rem, 5.5vw, 3.6rem);
+  --type-title: clamp(1.6rem, 3vw, 2.1rem);
+  --type-heading: 1.25rem;
+  --type-lead: 1.15rem;
+  --type-small: 0.875rem;
+
+  --radius: 18px;
+  --radius-control: 10px;
+
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --shadow-float: 0 10px 30px rgba(19, 58, 53, 0.18);
+  --motion-ease: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-alt: var(--surface-alt);
+  --color-pine: var(--pine);
+  --color-pine-soft: var(--pine-soft);
   --color-foreground: var(--text);
   --color-muted: var(--text-muted);
+  --color-on-pine: var(--text-on-pine);
+  --color-on-pine-muted: var(--text-on-pine-muted);
   --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
   --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
@@ -46,4 +112,249 @@
 
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
+
+  --font-body: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--secondary-line);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--secondary);
+  color: var(--secondary-ink);
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  background: var(--pine);
+  color: var(--text-on-pine);
+  padding: 10px 18px;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 150ms var(--motion-ease);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-control);
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 140ms var(--motion-ease),
+    border-color 140ms var(--motion-ease), transform 100ms var(--motion-ease);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent-line);
+}
+
+.btn-primary:hover:not([aria-disabled="true"]):not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.btn-primary:active:not([aria-disabled="true"]):not(:disabled) {
+  background: #c07f00;
+  border-color: #7a4e00;
+  transform: translateY(2px);
+}
+
+.btn-primary[aria-disabled="true"],
+.btn-primary:disabled {
+  background: #ecc06a;
+  border-color: var(--accent-line);
+  color: #6d5518;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--pine);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.btn-secondary:active:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  transform: translateY(2px);
+}
+
+.quiet-link {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  min-height: 24px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.field {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.field:hover {
+  border-color: var(--accent-line);
+}
+
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231d1710' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--pine);
+  width: 20px;
+  height: 20px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 2px dashed var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 140ms var(--motion-ease), background-color 140ms var(--motion-ease);
+}
+
+.dropzone:hover,
+.dropzone:focus-within {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.dropzone.dragover {
+  border-color: var(--accent-line);
+  border-style: solid;
+  background: var(--accent-soft);
+}
+
+.dropzone.filled {
+  border-style: solid;
+}
+
+.site-header {
+  background: var(--pine);
+  color: var(--text-on-pine);
+}
+
+.site-header a {
+  color: var(--text-on-pine);
+}
+
+.site-footer {
+  background: var(--pine);
+  color: var(--text-on-pine);
+}
+
+.site-footer a {
+  color: var(--text-on-pine);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.prose {
+  max-width: 68ch;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

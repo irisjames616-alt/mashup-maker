@@ -1,24 +1,25 @@
 {
-  "title": "Cookie Notice – Mashup Maker",
-  "description": "Mashup Maker sets no advertising or analytics cookies. What the site stores locally, and what Stripe sets during checkout.",
-  "h1": "Cookie Notice",
-  "heroText": "The site keeps this short because there is little to disclose.",
+  "title": "Cookie Policy — Mashup Maker",
+  "description": "Cookie Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Mashup Maker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-stored",
-      "title": "What the site stores",
-      "body": "Mashup Maker sets no advertising cookies and no analytics cookies. It uses a small amount of local browser storage for preferences that keep the tool working the same way on your next visit, and nothing that identifies you by name. The [privacy policy](/privacy/) lists the data behind this storage."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-party",
-      "title": "Third-party storage",
-      "body": "Stripe, which processes payments, may set its own cookies on its checkout pages to keep the transaction secure; those pages are Stripe's and their cookies follow Stripe's terms. The privacy policy lists everything else the site holds."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice – Mashup Maker"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-09"
   }
 }
