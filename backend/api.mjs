@@ -201,6 +201,16 @@ async function handlePortal(env, request) {
   return notConnected();
 }
 
+async function ensureContactTable(env) {
+  // The smoke probe and a fresh deploy may run before migrations land; a
+  // message must never 500 because the table is missing.
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+       id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT DEFAULT (datetime('now'))
+     )`
+  ).run();
+}
+
 async function handleContact(env, request) {
   if (!env.DB) return json({ error: "not_stored" }, 503);
   let data;
@@ -217,6 +227,7 @@ async function handleContact(env, request) {
   const path = String(data.path || "/contact/").trim() || "/contact/";
   const bytes = crypto.getRandomValues(new Uint8Array(8));
   const id = "msg_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  await ensureContactTable(env);
   await env.DB.prepare(`INSERT INTO shipsite_contact_messages (id, path, payload) VALUES (?, ?, ?)`)
     .bind(id, path, JSON.stringify({ name, email, message: message.slice(0, 10000) }))
     .run();
