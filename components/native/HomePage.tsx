@@ -10,14 +10,6 @@ import type { PageContent } from "@/lib/content";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
-const ENTRY_OFFER = {
-  id: "cloud-entry",
-  tierId: "pack-20",
-  button: "20 cloud renders — $6",
-  terms: "One-off pack. Pro is $9/month with 40 renders, Studio $19/month with 120.",
-  href: "/api/pay/checkout?plan=pack-20",
-};
-
 export default function HomePage({ route, content, config }: Props) {
   const strings = uiStringsFor(config.language ?? "en");
   const first = content.sections?.[0];
@@ -37,7 +29,7 @@ export default function HomePage({ route, content, config }: Props) {
               </p>
             </div>
             <div className="home-desk" id={toolId}>
-              <MixDesk strings={strings} offer={ENTRY_OFFER} lang={config.language} />
+              <MixDesk strings={strings} lang={config.language} />
             </div>
           </div>
         </Section>

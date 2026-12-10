@@ -31,6 +31,11 @@ export type UiStrings = {
   waveAlt: string;
   paywallWait: string;
   paywallWaitCta: string;
+  faqHeading: string;
+  contactSend: string;
+  contactSending: string;
+  contactSentOk: string;
+  contactSentError: string;
 };
 
 export const en: UiStrings = {
@@ -63,6 +68,11 @@ export const en: UiStrings = {
   waveAlt: "Waveform of the finished mashup",
   paywallWait: "In a hurry? A cloud render on Pro does this mix on the server instead of your device.",
   paywallWaitCta: "See cloud renders",
+  faqHeading: "Questions",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSentOk: "Message stored — we reply by email.",
+  contactSentError: "The message could not be stored. Try again in a moment.",
 };
 
 export const LANGS: Record<string, UiStrings> = { en };

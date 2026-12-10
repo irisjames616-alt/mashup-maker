@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-studio.png": {
+    "src": "/images/derived/share/hero-studio.118100f1.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "118100f1511ed95ec989913b82609c3b370b0f2fdbaf14bf9fb8fe71f2785b2d"
+  }
+}

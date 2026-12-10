@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { SiteConfig, Route } from "@/lib/site-config";
 
@@ -18,7 +21,8 @@ export function SiteHeader({
   route: Route;
 }) {
   const [open, setOpen] = useState(false);
-  const currentPath = route.canonical || route.path;
+  const pathname = usePathname();
+  const currentPath = pathname ?? route.canonical ?? route.path;
 
   return (
     <header className="site-header">

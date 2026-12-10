@@ -14,9 +14,9 @@ import {
   renderMashup,
   type TrackAnalysis,
 } from "@/lib/mashup";
-import { OfferCard, WaitCompare, type PaywallOffer } from "@/components/Paywall";
+import { type PaywallOffer } from "@/components/Paywall";
 
-type Props = { strings: UiStrings; offer: PaywallOffer; lang?: string };
+type Props = { strings: UiStrings; offer?: PaywallOffer; lang?: string };
 
 type LaneState = {
   file: File | null;
@@ -29,7 +29,7 @@ const STAGES = ["sync", "align", "mix", "encode"] as const;
 /** The cloud render's typical time, from the pricing contract's estimate (~60 s per render). */
 const PAID_SECONDS = 60;
 
-export default function MixDesk({ strings, offer, lang }: Props) {
+export default function MixDesk({ strings, lang }: Props) {
   const [a, setA] = useState<LaneState>({ file: null, buffer: null, analysis: null });
   const [b, setB] = useState<LaneState>({ file: null, buffer: null, analysis: null });
   const [crossfade, setCrossfade] = useState("8");
@@ -265,16 +265,6 @@ export default function MixDesk({ strings, offer, lang }: Props) {
           >
             <span className="mm-progress-fill" style={{ width: `${progress}%` }} />
           </div>
-          <WaitCompare
-            offer={offer}
-            title={strings.paywallWait}
-            freeSeconds={freeEstimate}
-            paidSeconds={PAID_SECONDS}
-            freeLabel="Free, on your device"
-            paidLabel="Cloud render"
-            lang={lang}
-            dismissLabel="Hide"
-          />
         </div>
       ) : null}
 
@@ -304,17 +294,6 @@ export default function MixDesk({ strings, offer, lang }: Props) {
           >
             {strings.downloadLabel}
           </a>
-          <OfferCard
-            moment="export"
-            offer={offer}
-            title="Want the server to do this mix instead?"
-            bullets={[
-              "Cloud renders finish in seconds, without working your device",
-              "20 cloud renders for $6, one-off — no subscription",
-              "Exports up to 10 minutes on Pro, 30 minutes on Studio",
-            ]}
-            workaround="Your free mix is ready above — download it any time."
-          />
         </div>
       ) : null}
     </section>

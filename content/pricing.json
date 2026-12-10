@@ -11,43 +11,28 @@
     },
     {
       "label": "Get Pro – $9/month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": true
     },
     {
       "label": "Get Pro yearly – $90/year",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": false
     },
     {
       "label": "Get Studio – $19/month",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": false
     },
     {
       "label": "Get Studio yearly – $190/year",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": false
     },
     {
       "label": "Buy 20 renders – $6",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-20",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": false
     }
   ],
   "sections": [
