@@ -206,6 +206,17 @@
       "navLabel": "Fair Use Guide",
       "lastModified": "2026-12-10",
       "canonical": "/mashup-copyright-fair-use/"
+    },
+    {
+      "path": "/mashup-tips/",
+      "contentKey": "mashup-tips",
+      "role": "guide",
+      "title": "Mashup Tips and Techniques: Make Songs Fit Together",
+      "description": "Practical mashup tips: pick songs with matching keys and BPM, beat-match before layering vocals, fix clashing frequencies, and structure a clean mashup.",
+      "index": true,
+      "navLabel": "Mashup Tips",
+      "lastModified": "2026-12-10",
+      "canonical": "/mashup-tips/"
     }
   ],
   "nav": [
@@ -224,6 +235,10 @@
     {
       "label": "Fair Use Guide",
       "href": "/mashup-copyright-fair-use/"
+    },
+    {
+      "label": "Mashup Tips",
+      "href": "/mashup-tips/"
     }
   ],
   "navGroups": [],
@@ -906,6 +921,10 @@
         {
           "label": "How to Mashup",
           "href": "/how-to-mashup-two-songs/"
+        },
+        {
+          "label": "Mashup Tips",
+          "href": "/mashup-tips/"
         }
       ]
     },
