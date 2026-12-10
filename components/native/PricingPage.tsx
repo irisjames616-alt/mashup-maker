@@ -8,7 +8,12 @@ import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
-type SectionWithTable = { table?: { head: readonly string[]; rows: readonly (readonly string[])[] } };
+type TableSpec = {
+  caption?: string;
+  columns: readonly string[];
+  rows: readonly { cells: readonly string[] }[];
+};
+type SectionWithTable = { table?: TableSpec };
 
 export default function PricingPage({ route, content, config }: Props) {
   const strings = uiStringsFor(config.language ?? "en");
@@ -44,13 +49,14 @@ export default function PricingPage({ route, content, config }: Props) {
                   {section.items ? <Points items={section.items} /> : null}
                   {table ? (
                     <table className="compare-table">
+                      {table.caption ? <caption>{table.caption}</caption> : null}
                       <thead>
-                        <tr>{table.head.map((cell) => <th key={cell}>{cell}</th>)}</tr>
+                        <tr>{table.columns.map((cell) => <th key={cell}>{cell}</th>)}</tr>
                       </thead>
                       <tbody>
                         {table.rows.map((row) => (
-                          <tr key={row.join("|")}>
-                            {row.map((cell, i) => (i === 0 ? <th key={i}>{cell}</th> : <td key={i}><CopyText text={cell} /></td>))}
+                          <tr key={row.cells.join("|")}>
+                            {row.cells.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}><CopyText text={cell} /></td>))}
                           </tr>
                         ))}
                       </tbody>

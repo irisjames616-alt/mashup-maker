@@ -181,7 +181,7 @@ export default function MixDesk({ strings, lang }: Props) {
           <span className="mm-drop-icon" aria-hidden="true">♪</span>
           {s.analysis ? (
             <>
-              <span className="mm-chosen">{strings.chosen(s.file!.name, s.analysis.duration)}</span>
+              <span className="mm-chosen">{strings.chosen.replace("{name}", s.file!.name).replace("{seconds}", String(s.analysis.duration))}</span>
               <span className="mm-readout">
                 <strong>{strings.detectedBpm(String(Math.round(s.analysis.bpm)))}</strong>
                 <span>{strings.detectedKey(s.analysis.key, s.analysis.camelot)}</span>

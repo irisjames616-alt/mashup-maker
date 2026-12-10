@@ -8,7 +8,7 @@ export type UiStrings = {
   trackBLabel: string;
   trackBHint: string;
   chooseFile: string;
-  chosen: (name: string, seconds: number) => string;
+  chosen: string;
   analyzing: string;
   crossfadeLabel: string;
   crossfadeUnit: string;
@@ -45,7 +45,7 @@ export const en: UiStrings = {
   trackBLabel: "Track B — the song you fade into",
   trackBHint: "MP3, WAV, M4A or FLAC",
   chooseFile: "Choose file",
-  chosen: (name, seconds) => `${name} · ${seconds}`,
+  chosen: "{name} · {seconds}",
   analyzing: "Reading the track…",
   crossfadeLabel: "Crossfade length",
   crossfadeUnit: "s",
