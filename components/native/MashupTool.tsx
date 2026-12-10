@@ -324,7 +324,10 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
                   <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
                 </svg>
               </span>
-              {t.dropPrompt}
+              <span className="mm-choose-copy">
+                <span className="mm-choose-cta">{t.chooseFile}</span>
+                <span className="mm-choose-sub">{t.dropHint}</span>
+              </span>
             </label>
           </div>
         )}
