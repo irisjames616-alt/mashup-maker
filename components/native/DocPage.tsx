@@ -18,7 +18,7 @@ export default async function DocPage({ contentKey }: { contentKey: string }) {
           <h1>{c.h1}</h1>
           <p className="mm-doc-lede">{c.heroText}</p>
           {(c.sections ?? []).map((section) => (
-            <section key={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
+            <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
               {section.body && <p>{richText(section.body)}</p>}
               {section.items && (
