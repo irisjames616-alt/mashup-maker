@@ -156,7 +156,7 @@ export default function PricingPage() {
               ))}
             </div>
             {plans?.table && (
-              <div className="mm-table-wrap">
+              <div className="mm-table-wrap" role="region" aria-label="Plan comparison table" tabIndex={0}>
                 <table className="mm-table">
                   <thead>
                     <tr>

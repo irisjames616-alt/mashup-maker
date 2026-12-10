@@ -27,6 +27,7 @@ export default async function MashupGuidePage({
           <p className="mm-doc-lede">{richText(c.heroText)}</p>
           {primary && (
             <p className="mm-guide-cta-row">
+              <span className="mm-guide-cta-note">Got two songs in mind?</span>
               <Link className="mm-primary" href={primary.href}>
                 {primary.label}
               </Link>
@@ -72,6 +73,7 @@ export default async function MashupGuidePage({
           )}
           {primary && (
             <p className="mm-guide-cta-row">
+              <span className="mm-guide-cta-note">Got two songs in mind?</span>
               <Link className="mm-primary" href={primary.href}>
                 {primary.label}
               </Link>
