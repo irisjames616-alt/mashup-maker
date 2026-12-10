@@ -21,7 +21,6 @@ export default function ContactPage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <Container>
           <Section id="top" title={content.h1 ?? content.title ?? ""} lead={content.heroText} level={1}>
             <div className="contact-split">
               <div>
@@ -42,7 +41,6 @@ export default function ContactPage({ route, content, config }: Props) {
               </div>
             </div>
           </Section>
-        </Container>
       </main>
       <SiteFooter config={config} />
     </>

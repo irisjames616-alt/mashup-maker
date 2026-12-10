@@ -45,6 +45,8 @@ export default function MixDesk({ strings, lang }: Props) {
   const [freeEstimate, setFreeEstimate] = useState<number | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [dragging, setDragging] = useState<"a" | "b" | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [seek, setSeek] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const inputA = useRef<HTMLInputElement | null>(null);
   const inputB = useRef<HTMLInputElement | null>(null);
@@ -283,9 +285,51 @@ export default function MixDesk({ strings, lang }: Props) {
           <p className="mm-result-title">{strings.resultTitle}</p>
           {peaks ? <Waveform peaks={peaks} alt={strings.waveAlt} /> : null}
           <p className="mm-result-meta">
-            {strings.detectedBpm.replace("{bpm}", String(Math.round(a.analysis!.bpm)))} · {strings.resultDuration.replace("{seconds}", String(resultSeconds))} · MP3
+            {strings.detectedBpm.replace("{bpm}", String(Math.round(a.analysis!.bpm)))} · {strings.detectedKey.replace("{key}", a.analysis!.key).replace("{camelot}", a.analysis!.camelot)}{" | "}
+            {strings.detectedBpm.replace("{bpm}", String(Math.round(b.analysis!.bpm)))} · {strings.detectedKey.replace("{key}", b.analysis!.key).replace("{camelot}", b.analysis!.camelot)} ·{" "}
+            {strings.resultDuration.replace("{seconds}", String(resultSeconds))} · MP3
           </p>
-          <audio ref={audioRef} controls src={resultUrl} className="mm-audio" preload="metadata" />
+          <audio
+            ref={audioRef}
+            src={resultUrl}
+            className="mm-audio"
+            preload="metadata"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onEnded={() => { setPlaying(false); setSeek(0); }}
+            onTimeUpdate={() => {
+              const el = audioRef.current;
+              if (el) setSeek(el.currentTime);
+            }}
+          />
+          <div className="mm-playrow">
+            <button
+              type="button"
+              className="mm-play"
+              aria-label={playing ? strings.pauseLabel : strings.playLabel}
+              onClick={() => {
+                const el = audioRef.current;
+                if (!el) return;
+                if (el.paused) { void el.play(); } else { el.pause(); }
+              }}
+            >
+              {playing ? strings.pauseLabel : strings.playLabel}
+            </button>
+            <input
+              className="mm-seek"
+              type="range"
+              min={0}
+              max={resultSeconds || 1}
+              step={0.1}
+              value={seek}
+              aria-label={strings.seekLabel}
+              onChange={(e) => {
+                const el = audioRef.current;
+                if (el) el.currentTime = Number(e.target.value);
+                setSeek(Number(e.target.value));
+              }}
+            />
+          </div>
           <a
             className="mm-download"
             href={resultUrl}

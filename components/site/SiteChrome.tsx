@@ -92,7 +92,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       <div className="mx-auto grid w-full max-w-[1120px] gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
         {(config.footerGroups as { title: string; links: NavLike[] }[]).map((group) => (
           <div key={group.title}>
-            <h2 className="mb-4 font-heading text-[17px] text-[var(--text-on-pine)]">{group.title}</h2>
+            <h2 className="mb-4 font-heading text-[17px]">{group.title}</h2>
             <ul className="flex flex-col gap-3">
               {group.links.map((link) => (
                 <li key={link.href}>

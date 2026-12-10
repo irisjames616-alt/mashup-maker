@@ -19,7 +19,6 @@ export default function HowToMashupTwoSongsPage({ route, content, config }: Prop
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <Container>
           <Section id="top" title={content.h1 ?? content.title ?? ""} lead={content.heroText} level={1}>
             {answer ? (
               <Section id="answer" title={answer.title} level={2}>
@@ -61,7 +60,6 @@ export default function HowToMashupTwoSongsPage({ route, content, config }: Prop
               </a>
             </p>
           </Section>
-        </Container>
       </main>
       <SiteFooter config={config} />
     </>

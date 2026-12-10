@@ -120,23 +120,27 @@ function corr(a: number[], b: number[]): number {
   return num / (Math.sqrt(da * dbv) || 1);
 }
 
-/** Chroma via Goertzel per pitch class per octave, frames spread over the whole track. */
+/** Chroma via windowed Goertzel per pitch class per octave; per-octave normalised, log-compressed. */
 export function detectKey(mono: Float32Array, sampleRate: number): { key: string; camelot: string } {
-  const N = 4096;
+  const N = 8192;
   if (mono.length < N) return { key: "C major", camelot: "8B" };
-  const framesWanted = 120;
+  const framesWanted = 60;
   const hop = Math.max(N, Math.floor((mono.length - N) / framesWanted));
-  const chroma = new Float64Array(12);
-  const cosT: number[][] = [];
-  const sinT: number[][] = [];
-  for (let pc = 0; pc < 12; pc++) {
-    cosT[pc] = [];
-    sinT[pc] = [];
-    for (let octave = 2; octave <= 6; octave++) {
-      const freq = 440 * Math.pow(2, (octave * 12 + pc - 69) / 12);
+  const OCTAVES = [3, 4, 5, 6];
+  const OCT_W = [0.5, 1, 0.8, 0.6];
+  const octChroma = OCTAVES.map(() => new Float64Array(12));
+  const hann = new Float64Array(N);
+  for (let i = 0; i < N; i++) hann[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (N - 1));
+  // Per-bin angular frequency. The kernel is cos(2πk·i/N) — a function of the
+  // sample index i — stepped with a rotation recurrence (4 mults per sample,
+  // no trig in the inner loop).
+  const bins: { o: number; pc: number; c: number; s: number }[] = [];
+  for (let o = 0; o < OCTAVES.length; o++) {
+    for (let pc = 0; pc < 12; pc++) {
+      const freq = 440 * Math.pow(2, (OCTAVES[o] * 12 + pc - 69) / 12);
       const k = Math.round((freq * N) / sampleRate);
-      cosT[pc].push(Math.cos((2 * Math.PI * k) / N) * 2 / N);
-      sinT[pc].push(Math.sin((2 * Math.PI * k) / N) * 2 / N);
+      const w = (2 * Math.PI * k) / N;
+      bins.push({ o, pc, c: Math.cos(w), s: Math.sin(w) });
     }
   }
   let counted = 0;
@@ -145,30 +149,46 @@ export function detectKey(mono: Float32Array, sampleRate: number): { key: string
     for (let i = start; i < start + N; i += 4) energy += mono[i] * mono[i];
     if (energy / (N / 4) < 1e-7) continue; // skip silence
     counted++;
-    const buf = mono.subarray(start, start + N);
-    for (let pc = 0; pc < 12; pc++) {
-      let mag = 0;
-      for (let o = 0; o < cosT[pc].length; o++) {
-        let re = 0, im = 0;
-        for (let i = 0; i < N; i++) {
-          const s = buf[i];
-          re += s * cosT[pc][o];
-          im -= s * sinT[pc][o];
-        }
-        mag += Math.sqrt(re * re + im * im);
+    const win = new Float64Array(N);
+    for (let i = 0; i < N; i++) win[i] = mono[start + i] * hann[i];
+    for (let b = 0; b < bins.length; b++) {
+      const bin = bins[b];
+      let re = 0, im = 0, cr = 1, ci = 0;
+      for (let i = 0; i < N; i++) {
+        const x = win[i];
+        re += x * cr;
+        im -= x * ci;
+        const ncr = cr * bin.c - ci * bin.s;
+        ci = cr * bin.s + ci * bin.c;
+        cr = ncr;
       }
-      chroma[pc] += mag;
+      octChroma[bin.o][bin.pc] += Math.hypot(re, im) * 2 / N;
     }
   }
   if (counted === 0) return { key: "C major", camelot: "8B" };
-  const c = Array.from(chroma, (v) => v / counted);
+  const c = new Float64Array(12);
+  for (let o = 0; o < OCTAVES.length; o++) {
+    let sum = 0;
+    for (let pc = 0; pc < 12; pc++) sum += octChroma[o][pc];
+    if (sum > 0) for (let pc = 0; pc < 12; pc++) c[pc] += OCT_W[o] * (octChroma[o][pc] / sum);
+  }
+  const chroma = Array.from(c, (v) => Math.log(1 + 8 * v));
+  const total = chroma.reduce((s, v) => s + v, 0) || 1;
   let best = -2, bestIdx = 0, bestMinor = false;
   for (let idx = 0; idx < 12; idx++) {
-    const rot = (i: number) => c[(idx + i) % 12];
+    const rot = (i: number) => chroma[(idx + i) % 12];
     const maj = corr(MAJOR_PROFILE, MAJOR_PROFILE.map((_, i) => rot(i)));
     const min = corr(MINOR_PROFILE, MINOR_PROFILE.map((_, i) => rot(i)));
-    if (maj > best) { best = maj; bestIdx = idx; bestMinor = false; }
-    if (min > best) { best = min; bestIdx = idx; bestMinor = true; }
+    // Tonic strength: root, its fifth and its third (major or minor) carry the
+    // key's harmonic weight; this breaks the ties a plain profile correlation
+    // leaves on chord-led material (a relative-minor scale fits every chord).
+    const third = rot(4) + 0.5 * rot(3); // major third, half weight for minor
+    const tonicMaj = (rot(0) + 0.8 * rot(7) + third) / total;
+    const tonicMin = (rot(0) + 0.8 * rot(7) + rot(3)) / total;
+    const scoreMaj = maj + 0.9 * tonicMaj;
+    const scoreMin = min + 0.9 * tonicMin;
+    if (scoreMaj > best) { best = scoreMaj; bestIdx = idx; bestMinor = false; }
+    if (scoreMin > best) { best = scoreMin; bestIdx = idx; bestMinor = true; }
   }
   const name = NOTE_NAMES[bestIdx] + (bestMinor ? " minor" : " major");
   const camelot = bestMinor ? MINOR_CAMELOT[bestIdx] : MAJOR_CAMELOT[bestIdx];

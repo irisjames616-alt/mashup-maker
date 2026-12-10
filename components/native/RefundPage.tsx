@@ -14,7 +14,6 @@ export default function RefundPage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} route={route} />
       <main id="main">
-        <Container>
           <Section id="top" title={content.h1 ?? content.title ?? ""} lead={content.heroText} level={1}>
             {steps?.steps ? (
               <ol className="refund-steps">
@@ -43,7 +42,6 @@ export default function RefundPage({ route, content, config }: Props) {
               <CopyText text="Still stuck after these steps? Write to us on the [contact page](/contact/) — include the email you paid with and the date of the charge." />
             </p>
           </Section>
-        </Container>
       </main>
       <SiteFooter config={config} />
     </>

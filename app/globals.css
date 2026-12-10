@@ -334,6 +334,10 @@ input[type="radio"] {
   color: var(--text-on-pine);
 }
 
+.site-footer h2 {
+  color: var(--text-on-pine);
+}
+
 .section {
   padding-block: var(--space-section);
 }

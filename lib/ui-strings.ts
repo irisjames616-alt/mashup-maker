@@ -24,6 +24,7 @@ export type UiStrings = {
   downloadLabel: string;
   playLabel: string;
   pauseLabel: string;
+  seekLabel: string;
   detectedBpm: string;
   detectedKey: string;
   resultDuration: string;
@@ -61,6 +62,7 @@ export const en: UiStrings = {
   downloadLabel: "Download mashup",
   playLabel: "Play mashup",
   pauseLabel: "Pause mashup",
+  seekLabel: "Seek in mashup",
   detectedBpm: "{bpm} BPM",
   detectedKey: "{key} · {camelot}",
   resultDuration: "{seconds} long",
