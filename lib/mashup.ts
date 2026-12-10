@@ -172,23 +172,29 @@ export function detectKey(mono: Float32Array, sampleRate: number): { key: string
     for (let pc = 0; pc < 12; pc++) sum += octChroma[o][pc];
     if (sum > 0) for (let pc = 0; pc < 12; pc++) c[pc] += OCT_W[o] * (octChroma[o][pc] / sum);
   }
-  const chroma = Array.from(c, (v) => Math.log(1 + 8 * v));
+  const chroma = c;
   const total = chroma.reduce((s, v) => s + v, 0) || 1;
-  let best = -2, bestIdx = 0, bestMinor = false;
+  // Diatonic-mass scoring: how much chroma energy sits inside the candidate
+  // key's seven pitch classes, minus what falls outside, plus a tonic-weight
+  // term that separates a major key from its relative minor (identical scale
+  // sets — the tonic's own energy decides). Correlation with the Krumhansl
+  // profiles stays in as a small tiebreak for noisy real-song chroma.
+  const MAJOR_SET = [0, 2, 4, 5, 7, 9, 11];
+  const MINOR_SET = [0, 2, 3, 5, 7, 8, 10];
+  let best = -3, bestIdx = 0, bestMinor = false;
   for (let idx = 0; idx < 12; idx++) {
     const rot = (i: number) => chroma[(idx + i) % 12];
-    const maj = corr(MAJOR_PROFILE, MAJOR_PROFILE.map((_, i) => rot(i)));
-    const min = corr(MINOR_PROFILE, MINOR_PROFILE.map((_, i) => rot(i)));
-    // Tonic strength: root, its fifth and its third (major or minor) carry the
-    // key's harmonic weight; this breaks the ties a plain profile correlation
-    // leaves on chord-led material (a relative-minor scale fits every chord).
-    const third = rot(4) + 0.5 * rot(3); // major third, half weight for minor
-    const tonicMaj = (rot(0) + 0.8 * rot(7) + third) / total;
-    const tonicMin = (rot(0) + 0.8 * rot(7) + rot(3)) / total;
-    const scoreMaj = maj + 0.9 * tonicMaj;
-    const scoreMin = min + 0.9 * tonicMin;
-    if (scoreMaj > best) { best = scoreMaj; bestIdx = idx; bestMinor = false; }
-    if (scoreMin > best) { best = scoreMin; bestIdx = idx; bestMinor = true; }
+    const maj = corr(MAJOR_PROFILE, MAJOR_PROFILE.map((_, i) => chroma[(idx + i) % 12]));
+    const min = corr(MINOR_PROFILE, MINOR_PROFILE.map((_, i) => chroma[(idx + i) % 12]));
+    for (const minor of [false, true]) {
+      const set = minor ? MINOR_SET : MAJOR_SET;
+      let inside = 0;
+      for (const step of set) inside += chroma[(idx + step) % 12];
+      const outside = total - inside;
+      const tonic = chroma[idx] / total;
+      const score = (inside - outside) / total + 0.5 * tonic + 0.15 * (minor ? min : maj);
+      if (score > best) { best = score; bestIdx = idx; bestMinor = minor; }
+    }
   }
   const name = NOTE_NAMES[bestIdx] + (bestMinor ? " minor" : " major");
   const camelot = bestMinor ? MINOR_CAMELOT[bestIdx] : MAJOR_CAMELOT[bestIdx];
