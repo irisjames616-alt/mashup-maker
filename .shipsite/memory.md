@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-09 · Mashup Maker 免费档没有次数限额：免费混音完全在访客浏览器本机完成、无计数无登录；付费卖的是云端渲染（Pro $9/月 40 次、Studio $19/月 120 次、20 Renders $6 一次性包）。旧决策「免费 10 次/月、3 分钟、Creator 档升级卡」已作废。 — why: 新定价契约与站点事实表（2026-12 运行）取代了 strat-2026-12-08 的旧限额方案；再写 10 次/月限额或 Creator 档会与合同价格冲突，QA 按事实表判失败。 (from run_00d64b01-ee7-design)
 - 2026-12-08 · In-tool upgrade prompts (Mashup Maker): each free-limit moment (10 mashups/month, 3-min track, MP3 192kbps export, 0 saved projects) shows a .mm-upgrade card with the free vs Creator allowance and links to /pricing/ — ne — why: Growth strategist task strat-2026-12-08: record paywall_shown at each limit moment and keep selling off while payments are not connected (pricing shows coming soon); checkout_completed is wired on /pricing/ off a ?checkout=complete return marker and cannot fir (from run_f8a51e43-7b7)
 
 ## Open issues
