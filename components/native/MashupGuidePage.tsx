@@ -36,6 +36,17 @@ export default async function MashupGuidePage({
             <section key={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
               {section.body && <p>{richText(section.body)}</p>}
+              {section.image && (
+                    <figure className="mm-section-figure">
+                      <img
+                        src={typeof section.image === "string" ? section.image : section.image.src}
+                        alt={(typeof section.image === "string" ? section.imageAlt : section.image.alt) ?? ""}
+                        loading="lazy"
+                        width={1200}
+                        height={800}
+                      />
+                    </figure>
+                  )}
               {section.items && (
                 <dl className="mm-doc-items">
                   {section.items.map((item) => (

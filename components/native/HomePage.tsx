@@ -28,6 +28,17 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 <div className="mm-section-inner">
                   <h2>{section.title}</h2>
                   <p className="mm-section-body">{richText(section.body)}</p>
+                  {section.image && (
+                    <figure className="mm-section-figure">
+                      <img
+                        src={typeof section.image === "string" ? section.image : section.image.src}
+                        alt={(typeof section.image === "string" ? section.imageAlt : section.image.alt) ?? ""}
+                        loading="lazy"
+                        width={1200}
+                        height={800}
+                      />
+                    </figure>
+                  )}
                   {section.items && (
                     <ul className="mm-points">
                       {section.items.map((item) => (

@@ -39,14 +39,14 @@ const primary = {
   // Example songs (real CC BY tracks shipped with the site)
   exampleA: "Load an example song for Track A",
   exampleB: "Load an example song for Track B",
-  exampleCredit: "Example songs: “Miss You” and “New Start!” by PIKASONIC (soundcloud.com/pika5onic), CC BY 3.0, via",
+  exampleCredit: "“Miss You” & “New Start!” by PIKASONIC, CC BY 3.0 —",
   exampleCreditSource: "Wikimedia Commons",
 
   // Primary action
   primaryNotReady: "Add both songs",
   primaryReady: "Blend these two songs",
   primaryWorking: "Blending…",
-  freeNote: "Runs in your browser — your songs stay on your device.",
+  freeNote: "Your songs stay on your device.",
 
   // Progress stages
   stageBlend: "Matching the tempos and blending…",

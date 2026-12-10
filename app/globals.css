@@ -148,6 +148,32 @@ body {
   display: block;
 }
 
+/* Scannable step/point lists: one card per item in a responsive grid, so a
+   stack of bold-phrase + body items reads as columns, not a wall. */
+.mm-points,
+.mm-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.mm-points li,
+.mm-steps li {
+  margin: 0;
+  line-height: 1.7;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.mm-points li strong,
+.mm-steps li strong {
+  margin-bottom: 6px;
+  font-family: var(--font-display), sans-serif;
+}
+
 /* Skip link */
 .mm-skip {
   position: absolute;
@@ -874,6 +900,18 @@ body {
 
 .mm-pricing-note { margin-bottom: 48px; }
 
+/* Planned page media, rendered below the section's lead text. */
+.mm-section-figure {
+  margin: 24px 0 0;
+  max-width: 640px;
+}
+.mm-section-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border, #8a7c63);
+}
+
 /* Doc (legal) pages */
 .mm-doc { padding: 56px 24px 96px; }
 .mm-doc h1 {
@@ -898,7 +936,21 @@ body {
   font-size: 17px;
   max-width: 62ch;
 }
-.mm-doc-section { margin-bottom: 48px; }
+.mm-doc-section { margin-bottom: 0; }
+/* One spacing token between same-level doc sections, so the rhythm of the
+   page does not swing between 48px and 250px+. */
+.mm-doc-section + .mm-doc-section { margin-top: var(--space-section, 64px); }
+/* Reading measure: keep every doc reading block between 45 and ~90
+   characters a line, on legal, guide and pricing pages alike. */
+.mm-doc :is(p, li, dd, dt) { max-width: 70ch; text-wrap: pretty; }
+.mm-pricing :is(p, li, dd) { max-width: 70ch; text-wrap: pretty; }
+.mm-section-body { max-width: 70ch; text-wrap: pretty; }
+.mm-doc h2, .mm-doc h3, .mm-doc-lede, .mm-lede { text-wrap: balance; }
+.mm-contact-grid h2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--type-title);
+  line-height: 1.2;
+}
 .mm-doc-items { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .mm-doc-item { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; }
 .mm-doc-item dt { color: var(--text); font-weight: 600; margin: 0; }

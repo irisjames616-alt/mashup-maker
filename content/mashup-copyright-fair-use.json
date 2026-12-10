@@ -14,7 +14,9 @@
     {
       "id": "four-factors",
       "title": "The four fair use factors, applied to mashups",
-      "body": "US fair use law weighs four factors. None decides alone, but together they sketch the line between a transformative new work and a copy wearing a new name. Here is what each one means when your raw material is two existing songs.",
+      "body": "US fair use law weighs four factors. The statute is [17 U.S.C. § 107](https://www.law.cornell.edu/uscode/text/17/107), and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/) collects the court decisions that apply it. None of the four decides alone, but together they sketch the line between a transformative new work and a copy wearing a new name. Here is what each one means when your raw material is two songs and your question is mashup copyright: fair use is weighed case by case on these facts.",
+      "image": "/images/hero-studio.png",
+      "imageAlt": "A small home studio setup where a mashup is being mixed",
       "items": [
         {
           "title": "1. How transformative is your use?",
@@ -38,6 +40,8 @@
       "id": "proof-in-the-tool",
       "title": "See the analysis on a real mashup",
       "body": "You can watch the same reasoning apply to a track you control. The example below was made in Mashup Maker itself, from two tracks in the site's licensed sample library (CC0 and CC BY), so the result is fully reproducible — load your own files and the same cards appear.",
+      "image": "/images/bedroom-listener.png",
+      "imageAlt": "A listener at a desk with headphones checking a finished mashup",
       "items": [
         {
           "title": "The detections",
@@ -70,8 +74,8 @@
     },
     {
       "id": "free-tier",
-      "title": "Free, unlimited, on your device",
-      "body": "The free tier runs the whole job in your browser with unlimited use on your device — there is no monthly mashup limit and no account to create. If heavier export options ever matter to you, the plan details live on the pricing page."
+      "title": "Free, on your device",
+      "body": "The free tier runs the whole job in your browser on your device — there is no monthly mashup limit and no account to create. If heavier export options ever matter to you, the plan details live on the pricing page."
     }
   ],
   "faq": [

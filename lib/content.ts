@@ -59,7 +59,8 @@ export type PageSection = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
-  image?: PageImage;
+  image?: PageImage | string;
+  imageAlt?: string;
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
@@ -279,7 +280,7 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
   scanText(content.heroText);
   for (const section of content.sections ?? []) {
     scanText(section.body);
-    add(section.image?.sourceUrl, section.image?.credit);
+    add(typeof section.image === "object" ? section.image?.sourceUrl : undefined, typeof section.image === "object" ? section.image?.credit : undefined);
     for (const item of section.items ?? []) {
       scanText(item.title);
       scanText(item.body);
