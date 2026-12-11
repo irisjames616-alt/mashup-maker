@@ -147,7 +147,7 @@ const run = async () => {
         const els = ["[data-tool-primary]", "[data-tool-output]"];
         return els.map((s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().bottom <= window.innerHeight + 40 : false; });
       });
-      if (inView.includes(false)) results.controls.push({ name: "first-screen", ok: false, detail: "result below fold" });
+      if (inView.includes(false)) { results.controls.push({ name: "first-screen", ok: false, detail: "result below fold" }); failures++; }
       else results.controls.push({ name: "first-screen", ok: true, detail: "tool + result within first screen" });
     } catch (e) {
       results.realInput.push({ tool: "browser-mashup", fixtures: Object.keys(manifest.fixtures || {}), ok: false, finished: false, seconds: Math.round((Date.now() - t0) / 1000), detail: String(e).slice(0, 160) });
