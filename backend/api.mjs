@@ -50,7 +50,9 @@ function activeTier(rows) {
   return sub ? { tierId: sub.tier_id, currentPeriodEnd: sub.current_period_end } : { tierId: "free", currentPeriodEnd: null };
 }
 
-// The pricing contract's tiers (read_plan(".shipsite/plan/pricing.md")).
+// The pricing contract's tiers (read_plan(".shipsite/plan/pricing.md"), 2026-12).
+// Free mixes in the browser; paid tiers buy cloud renders (Replicate) with
+// WAV export. No intro offer: the contract gives none.
 const TIERS = [
   {
     id: "free",
@@ -59,43 +61,81 @@ const TIERS = [
     period: "month",
     intro_price_usd: null,
     annual_amount_usd: null,
-    features: { export: "MP3 192kbps", track_minutes: 3, mashups_per_month: 10, saved_projects: 0 },
-  },
-  {
-    id: "creator",
-    name: "Creator",
-    amount_usd: 6,
-    period: "month",
-    intro_price_usd: 1,
-    annual_amount_usd: 60,
-    features: { export: "MP3 320kbps", track_minutes: 10, mashups_per_month: 60, saved_projects: 20 },
-  },
-  {
-    id: "creator-lifetime",
-    name: "Creator Lifetime",
-    amount_usd: 49,
-    period: "once",
-    intro_price_usd: null,
-    annual_amount_usd: null,
-    features: { export: "MP3 320kbps", track_minutes: 10, mashups_per_month: 60, saved_projects: 20 },
+    lane: "browser",
+    features: { export: "MP3 192kbps", track_minutes: 3, exports_per_month: 10, cloud_renders: 0 },
   },
   {
     id: "pro",
     name: "Pro",
-    amount_usd: 14,
+    amount_usd: 9,
     period: "month",
     intro_price_usd: null,
-    annual_amount_usd: 140,
-    features: { export: "WAV lossless", track_minutes: 20, mashups_per_month: 200, saved_projects: 100, commercial_license: true },
+    annual_amount_usd: null,
+    lane: "cloud",
+    features: { export: "WAV lossless", track_minutes: 10, cloud_renders_per_month: 40 },
+  },
+  {
+    id: "pro-annual",
+    name: "Pro Annual",
+    amount_usd: 90,
+    period: "year",
+    intro_price_usd: null,
+    annual_amount_usd: null,
+    lane: "cloud",
+    features: { export: "WAV lossless", track_minutes: 10, cloud_renders_per_month: 40 },
+  },
+  {
+    id: "studio",
+    name: "Studio",
+    amount_usd: 19,
+    period: "month",
+    intro_price_usd: null,
+    annual_amount_usd: null,
+    lane: "cloud",
+    features: { export: "WAV 48kHz", track_minutes: 30, cloud_renders_per_month: 120, parallel_renders: true },
+  },
+  {
+    id: "studio-annual",
+    name: "Studio Annual",
+    amount_usd: 190,
+    period: "year",
+    intro_price_usd: null,
+    annual_amount_usd: null,
+    lane: "cloud",
+    features: { export: "WAV 48kHz", track_minutes: 30, cloud_renders_per_month: 120, parallel_renders: true },
+  },
+  {
+    id: "pack-20",
+    name: "20 Renders",
+    amount_usd: 6,
+    period: "once",
+    intro_price_usd: null,
+    annual_amount_usd: null,
+    lane: "cloud",
+    features: { export: "WAV lossless", track_minutes: 10, renders_total: 20, never_expires: true },
   },
 ];
 
+const ENTRY_TIER_ID = "pro";
+
+// One-time (pack-20) buyers hold renders from the moment they paid; monthly
+// and annual holders are metered per calendar month.
+function tierAllowance(tierId, features) {
+  if (tierId === "free") return { unit: "exports", period: "month", limit: features.exports_per_month };
+  if (tierId === "pack-20") return { unit: "renders", period: "total", limit: features.renders_total };
+  return { unit: "renders", period: "month", limit: features.cloud_renders_per_month };
+}
+
+function currentPeriod() {
+  return new Date().toISOString().slice(0, 7); // YYYY-MM
+}
+
 function stripeReady(env) {
-  return Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PRICE_CREATOR_MONTHLY);
+  return Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_PRICE_PRO_MONTHLY);
 }
 
 function notConnected() {
-  return json({ error: "stripe_not_connected" }, 503);
+  return json({ error: "payments_not_connected" }, 503);
 }
 
 async function handleAuthConfig(env) {
@@ -190,8 +230,195 @@ async function handlePayStatus(env, request) {
   return json({ keysBound: bound, mode: !bound ? "test" : /^(sk|rk)_live_/.test(key) ? "live" : "test", plan });
 }
 
-async function handlePlan() {
-  return json({ tiers: TIERS });
+async function ensureMeterTables(env) {
+  // Mirror migrations/0003_renders_metering.sql so a fresh deploy never 500s
+  // on a missing table (see memory: schema.sql must stay in sync too).
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS renders (
+       id TEXT PRIMARY KEY,
+       user_id TEXT NOT NULL,
+       tier TEXT NOT NULL,
+       status TEXT NOT NULL DEFAULT 'queued',
+       request TEXT NOT NULL,
+       result_key TEXT,
+       error TEXT,
+       created_at TEXT NOT NULL,
+       updated_at TEXT NOT NULL
+     )`
+  ).run();
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS usage_counters (
+       subject_id TEXT NOT NULL,
+       period TEXT NOT NULL,
+       exports_used INTEGER NOT NULL DEFAULT 0,
+       renders_used INTEGER NOT NULL DEFAULT 0,
+       packs TEXT,
+       PRIMARY KEY (subject_id, period)
+     )`
+  ).run();
+}
+
+async function activeTierFor(env, userId) {
+  const subs = await env.DB.prepare(`SELECT tier_id, status, current_period_end FROM subscriptions WHERE user_id = ? AND status = 'active'`)
+    .bind(userId)
+    .all();
+  return subs.results?.[0]?.tier_id || "free";
+}
+
+async function counterFor(env, subject, period) {
+  await ensureMeterTables(env);
+  const rows = await env.DB.prepare(`SELECT exports_used, renders_used FROM usage_counters WHERE subject_id = ? AND period = ?`)
+    .bind(subject, period)
+    .all();
+  return rows.results?.[0] || { exports_used: 0, renders_used: 0 };
+}
+
+// GET /api/pay/plan — the caller's tier and remaining allowance. Anonymous
+// callers read the free tier (free mixing never touches the server).
+function planForTier(tierId) {
+  const tier = TIERS.find((t) => t.id === tierId) || TIERS[0];
+  const f = tier.features;
+  const limit = tierAllowance(tierId, f);
+  const rendersLimit = limit.unit === "renders" ? limit.limit : 0;
+  return {
+    tier: tierId,
+    renders_limit: rendersLimit,
+    export_limit_seconds: f.track_minutes * 60,
+    audio_quality: tierId === "free" ? "mp3-standard" : tierId === "studio" ? "wav-48k" : "wav-lossless",
+    renders_period: limit.period,
+  };
+}
+
+async function handlePlan(env, request) {
+  try {
+    const user = await sessionUser(env, request);
+    if (!user || !env.DB) {
+      const base = planForTier("free");
+      return json({ ...base, renders_used: 0, renders_remaining: 0, export_used: 0 });
+    }
+    const tierId = await activeTierFor(env, user.id);
+    const allowance = tierAllowance(tierId, TIERS.find((t) => t.id === tierId)?.features || {});
+    const period = allowance.period === "total" ? "total" : currentPeriod();
+    const c = await counterFor(env, String(user.id), period);
+    const packLeft = allowance.period === "total" ? allowance.limit - c.renders_used : 0;
+    const pack = packLeft > 0 ? { renders_pack_remaining: packLeft } : {};
+    const remaining =
+      allowance.period === "total"
+        ? 0
+        : Math.max(0, allowance.limit - c.renders_used);
+    return json({
+      ...planForTier(tierId),
+      renders_used: c.renders_used,
+      renders_remaining: remaining,
+      export_used: c.exports_used,
+      ...pack,
+    });
+  } catch {
+    return json(planForTier("free"));
+  }
+}
+
+const replicateReady = (env) => Boolean(env.REPLICATE_API_TOKEN);
+
+async function chargeRender(env, userId, tierId) {
+  const allowance = tierAllowance(tierId, TIERS.find((t) => t.id === tierId)?.features || {});
+  const period = allowance.period === "total" ? "total" : currentPeriod();
+  const c = await counterFor(env, String(userId), period);
+  if (c.renders_used >= allowance.limit) return { ok: false };
+  await env.DB.prepare(
+    `INSERT INTO usage_counters (subject_id, period, renders_used) VALUES (?, ?, 1)
+     ON CONFLICT (subject_id, period) DO UPDATE SET renders_used = renders_used + 1`
+  )
+    .bind(String(userId), period)
+    .run();
+  return { ok: true };
+}
+
+// POST /api/render/create — paid cloud renders (Replicate), Google-session
+// signed callers only; the free tier never touches this route.
+async function handleRenderCreate(env, request) {
+  const user = await sessionUser(env, request);
+  if (!user) return json({ error: "sign_in_required" }, 401);
+  if (!env.DB) return json({ error: "sign_in_required" }, 401);
+  const tierId = await activeTierFor(env, user.id);
+  if (tierId === "free" || tierId === "pack-20") {
+    if (tierId !== "pack-20") return json({ error: "no_active_render_entitlement" }, 403);
+  }
+  if (!replicateReady(env)) return json({ error: "replicate_not_connected" }, 503);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const a = String(body?.track_a_key || "").trim();
+  const b = String(body?.track_b_key || "").trim();
+  if (!a || !b) return json({ error: "missing_tracks" }, 400);
+  const charged = await chargeRender(env, user.id, tierId);
+  if (!charged.ok) return json({ error: "render_allowance_exhausted" }, 429);
+  const id = "rn_" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO renders (id, user_id, tier, status, request, created_at, updated_at) VALUES (?, ?, ?, 'queued', ?, ?, ?)`
+  )
+    .bind(id, String(user.id), tierId, JSON.stringify({ track_a_key: a.slice(0, 512), track_b_key: b.slice(0, 512) }), now, now)
+    .run();
+  // Start the prediction; a failure is recorded on the render, not thrown.
+  try {
+    const model = env.REPLICATE_MODEL || "cjwbw/stem-splitter";
+    const res = await fetch(`https://api.replicate.com/v1/models/${model}/predictions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.REPLICATE_API_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        input: { track_a: a, track_b: b },
+        webhook: new URL(`/api/render/status/${id}`, new URL(request.url).origin).toString(),
+        webhook_events_filter: ["completed"],
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.id) {
+      await env.DB.prepare(`UPDATE renders SET status = 'processing', result_key = ?, updated_at = ? WHERE id = ?`)
+        .bind(data.id, new Date().toISOString(), id)
+        .run();
+    } else {
+      await env.DB.prepare(`UPDATE renders SET status = 'error', error = ?, updated_at = ? WHERE id = ?`)
+        .bind(String(data?.detail || "replicate_error").slice(0, 500), new Date().toISOString(), id)
+        .run();
+    }
+  } catch (err) {
+    await env.DB.prepare(`UPDATE renders SET status = 'error', error = ?, updated_at = ? WHERE id = ?`)
+      .bind(String(err?.message || "replicate_unreachable").slice(0, 500), new Date().toISOString(), id)
+      .run();
+  }
+  return json({ render_id: id, status: "queued" });
+}
+
+async function renderOwned(env, request, id) {
+  const user = await sessionUser(env, request);
+  if (!user) return { error: json({ error: "sign_in_required" }, 401) };
+  const rows = await env.DB.prepare(`SELECT user_id, status, result_key, error FROM renders WHERE id = ?`).bind(id).all();
+  const row = rows.results?.[0];
+  if (!row) return { error: json({ error: "render_not_found" }, 404) };
+  if (String(row.user_id) !== String(user.id)) return { error: json({ error: "not_owner" }, 403) };
+  return { row, user };
+}
+
+async function handleRenderStatus(env, request, id) {
+  const owned = await renderOwned(env, request, id);
+  if (owned.error) return owned.error;
+  return json({ render_id: id, status: owned.row.status, error: owned.row.error || null });
+}
+
+async function handleRenderDownload(env, request, id) {
+  const owned = await renderOwned(env, request, id);
+  if (owned.error) return owned.error;
+  if (owned.row.status !== "done" || !owned.row.result_key) return json({ error: "render_not_ready" }, 409);
+  if (!env.RENDERS) return json({ error: "render_store_missing" }, 503);
+  const obj = await env.RENDERS.get(`outputs/${id}/mix`);
+  if (!obj) return json({ error: "render_not_found" }, 404);
+  return new Response(obj.body, {
+    headers: { "Content-Type": obj.httpMetadata?.contentType || "audio/mpeg", "Cache-Control": "no-store" },
+  });
 }
 
 async function handlePortal(env, request) {
@@ -211,8 +438,17 @@ async function ensureContactTable(env) {
   ).run();
 }
 
-async function handleContact(env, request) {
+const contactLimits = new Map();
+
+async function handleContact(env, request, limit = 5) {
   if (!env.DB) return json({ error: "not_stored" }, 503);
+  // Small per-isolate rate limit: enough to blunt a burst; the D1 table keeps
+  // the full record for review.
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const bucket = contactLimits.get(ip);
+  const now = Date.now();
+  if (!bucket || now - bucket.start > 60_000) contactLimits.set(ip, { start: now, n: 1 });
+  else if (++bucket.n > limit) return json({ error: "rate_limited" }, 429);
   let data;
   try {
     data = await request.json();
@@ -336,15 +572,20 @@ export async function handleApi(request, env) {
     if (pathname === "/api/auth/config" && method === "GET") return await handleAuthConfig(env);
     if (pathname === "/api/auth/me" && method === "GET") return await handleAuthMe(env, request);
     if (pathname === "/api/auth/signout" && method === "POST") return await handleSignout(env, request);
+    if (pathname === "/api/auth/logout" && method === "POST") return await handleSignout(env, request);
     if (pathname === "/api/auth/google/start" && method === "GET") return await handleGoogleStart(env, request);
     if (pathname === "/api/auth/google/callback" && method === "GET") return await handleGoogleCallback(env, request);
     if (pathname === "/api/pay/checkout" && (method === "POST" || method === "GET")) return await handleCheckout(env, request);
     if (pathname === "/api/pay/webhook" && method === "POST") return await handleWebhook(env, request);
     if (pathname === "/api/pay/return" && method === "GET") return await handleReturn(env, request);
-    if (pathname === "/api/pay/plan" && method === "GET") return await handlePlan();
+    if (pathname === "/api/pay/plan" && method === "GET") return await handlePlan(env, request);
+    if (pathname === "/api/render/create" && method === "POST") return await handleRenderCreate(env, request);
+    if (pathname.startsWith("/api/render/status/") && method === "GET") return await handleRenderStatus(env, request, pathname.slice("/api/render/status/".length));
+    if (pathname.startsWith("/api/render/download/") && method === "GET") return await handleRenderDownload(env, request, pathname.slice("/api/render/download/".length));
     if (pathname === "/api/pay/status" && method === "GET") return handlePayStatus(env, request);
     if (pathname === "/api/pay/portal" && (method === "GET" || method === "POST")) return await handlePortal(env, request);
-    if (pathname === "/api/contact" && method === "POST") return await handleContact(env, request);
+    if (pathname === "/api/contact" && method === "POST") return await handleContact(env, request, 20);
+    if (pathname === "/api/_site/contact" && method === "POST") return await handleContact(env, request, 5);
     if (pathname === "/api/_site/events" && method === "POST") return await handleEvents(env, request);
     return json({ error: "not_found" }, 404);
   } catch (err) {

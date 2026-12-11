@@ -10,3 +10,7 @@ CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_subs_user ON subscriptions(user_id);
 CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred ON shipsite_events (occurred_at);
+-- migrations/0003_renders_metering.sql: cloud renders + usage metering.
+CREATE TABLE IF NOT EXISTS renders (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, tier TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'queued', request TEXT NOT NULL, result_key TEXT, error TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_renders_user ON renders (user_id, created_at);
+CREATE TABLE IF NOT EXISTS usage_counters (subject_id TEXT NOT NULL, period TEXT NOT NULL, exports_used INTEGER NOT NULL DEFAULT 0, renders_used INTEGER NOT NULL DEFAULT 0, packs TEXT, PRIMARY KEY (subject_id, period));

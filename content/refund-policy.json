@@ -1,34 +1,50 @@
 {
-  "title": "Refund and Cancellation Policy – Mashup Maker",
-  "description": "How to cancel a Mashup Maker plan and when a charge can be refunded: monthly and yearly plans, the lifetime pack, and how to reach us about a charge.",
-  "h1": "Refunds and cancellations",
-  "heroText": "You can cancel any paid plan at any time, and the plan stays active until the end of the period you have already paid for. This page explains when money comes back and how to ask.",
-  "ctas": [],
-  "sections": [
+  "title": "Refund Policy – Mashup Maker",
+  "description": "When Mashup Maker refunds a purchase: failed cloud renders, cancellations, and unused render packs.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "Cancel from your account page, or ask us to do it through the contact form. Cancelling stops the next renewal charge immediately.",
-      "items": [
-        {
-          "title": "Monthly and yearly plans",
-          "body": "Your plan runs to the end of the current billing period, then stops. Partial-period refunds are not issued for time you did not use."
-        },
-        {
-          "title": "Lifetime pack",
-          "body": "The $49 Creator Lifetime pack is a one-time purchase with no renewals to cancel. It stays yours unless you ask for a refund under the terms below."
-        }
-      ]
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
     },
     {
-      "id": "refunds",
-      "title": "When we refund",
-      "body": "We refund a charge that went wrong: a double charge, a renewal you meant to stop, a first month billed at the wrong amount, or a plan that did not deliver what this site states. Write to us through the contact form within 30 days of the charge, and tell us which charge, when it landed, and what went wrong. Refunds go back to the original payment method. Cancel-anytime means no future charges; it does not by itself mean past charges return, which is why we look at each case rather than promise blanket refunds we cannot honor."
+      "label": "See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "failed-renders",
+      "title": "When a render fails, you don't pay for it",
+      "body": "A cloud render should return a finished mashup. If a render fails before it produces a usable file, the owner restores that render to your allowance. Tell the owner through the contact form within 7 days, and say which render failed. If the same failure keeps happening, the owner refunds the affected amount instead."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Monthly and yearly plans",
+      "body": "You can cancel a plan at any time through your payment provider or the contact form. Cancelling stops the next charge; the plan runs to the end of the period you already paid for. Renders left in that period do not carry over. If you were charged twice for the same period, or a renewal charge went out after you cancelled, the owner refunds the duplicate in full."
+    },
+    {
+      "id": "packs",
+      "title": "The 20 Renders pack",
+      "body": "Pack credits never expire, so there is little to refund. Still, if you bought a pack by mistake and have not used any of its renders, ask within 14 days of purchase and the owner refunds it in full. A pack with used renders cannot be refunded, because each render costs the site money the moment it runs."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Use the [contact form](/contact/). Include the email address you paid with, the date of the charge, and one short sentence on what went wrong. The owner answers within 3 business days and refunds through Stripe, back to the card you paid with."
+    },
+    {
+      "id": "not-covered",
+      "title": "What refunds don't cover",
+      "body": "The free tool runs on your own device and costs nothing, so it never needs a refund. A render that completed successfully is not refunded just because you dislike the musical result; you can remix the same track on your device for free as often as you like."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refunds and cancellations"
+    "name": "Refund Policy – Mashup Maker"
   }
 }

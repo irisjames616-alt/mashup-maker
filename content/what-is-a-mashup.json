@@ -1,91 +1,126 @@
 {
-  "title": "What Is a Mashup? Definition & How It Works",
-  "description": "A mashup blends two songs into one track. Learn what a mashup is, how beat matching and key detection make songs fit, and hear one yourself for free.",
-  "h1": "What Is a Mashup?",
-  "heroText": "You have heard one at a party or under a short video without knowing it had a name: two songs you know, singing together as if they were always one track. This page explains what a mashup actually is, what makes two songs fit together, and how one gets made. By the end you will know enough to make your own — and you can do it in your browser for free, without an account, with your files never leaving your device.",
+  "title": "What Is a Mashup? Beat and Key Matching Explained – Mashup Maker",
+  "description": "What is a mashup? See how two songs are blended into one: matched tempos, compatible keys, and a clean transition. Learn the terms and try the free browser tool.",
+  "h1": "What Is a Mashup? Beat and Key Matching Explained",
+  "heroText": "A mashup is one new track built from two existing songs: the vocals of one laid over the instrumental of the other, with both adjusted so tempos and keys line up. Mashup Maker does the matching for you — it detects each song's BPM and musical key, aligns them, and exports the blend from your browser.",
   "ctas": [
     {
-      "label": "Make a mashup free",
+      "label": "Make a mashup now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Read the step-by-step guide",
+      "href": "/how-to-mashup-two-songs/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "definition",
+      "id": "answer",
       "title": "The short answer",
-      "body": "A mashup is a track that combines two existing songs into one — typically the vocals of one song laid over the instrumental of another, with the two aligned in tempo and key so they sound like a single performance. If you want one line to cite: **a mashup is a new track built by blending two existing songs, usually one song's vocals over the other's instrumental, matched in tempo and key.** Nothing new is composed in the traditional sense; the creativity is in the pairing and the blend. That is what separates it from a remix, which starts from a single song and reworks it. The rest of this page unpacks what that matching involves and where mashups come from."
-    },
-    {
-      "id": "what-makes-it-work",
-      "title": "What makes a mashup work",
-      "body": "Two songs can both be great and still sound terrible together. The difference between a mashup that clicks and one that collapses is a handful of technical jobs, each small on its own and essential in combination. Here is what is actually happening under the hood of every mashup that works.",
+      "body": "What is a mashup, in one sentence? It is a single song made by playing two others at the same time — usually the sung part of one track over the beat and chords of another. DJs and bedroom producers have made them for decades, and the internet turned the format into a genre of its own. The craft has two technical parts: beat matching, which gets both songs moving at the same tempo so the drums lock together, and key matching, which keeps them in compatible musical keys so the harmonies do not clash. A mashup that gets both right sounds like one coherent song; one that misses either sounds like two songs fighting.",
       "items": [
         {
-          "title": "Beat matching",
-          "body": "Both songs need to sit on the same pulse, so their beats line up instead of overlapping out of step. When the beat grids align, the drums of the instrumental lock with the rhythm the vocalist sang over — the listener stops hearing two songs and hears one groove. Misaligned beats are the single most common reason an amateur mashup sounds amateur: nothing is \"wrong\" with either song, they just never agree on where the one-count lands."
+          "title": "The blend",
+          "body": "Vocals from track A ride on the instrumental of track B. The most loved mashups pick songs that were never meant to meet, so the pairing itself is the hook."
         },
         {
-          "title": "Tempo sync and BPM detection",
-          "body": "Before beats can align, the songs must play at the same tempo. BPM detection measures each track's beats per minute, then one track is stretched — usually only slightly, often just a few percent — to meet the other. Listeners barely register a small tempo shift, but they immediately notice two tempos drifting against each other. Automatic BPM detection is why a browser tool can do this job in seconds that once took a DJ tapping a beat by hand."
+          "title": "The sync",
+          "body": "One song's tempo is nudged until both BPM values agree, and any key difference is handled by choosing compatible tracks or shifting one into range."
         },
         {
-          "title": "Key detection and harmonic compatibility",
-          "body": "Tempo is only half of it. Songs in incompatible keys clash: the melody of one fights the chords of the other and the result sounds sour even when the beats are perfect. Key detection identifies each song's musical key, and harmonic compatibility — how close two keys sit on the circle of fifths — predicts whether the melodies will agree. Songs in closely related keys blend almost without adjustment; songs in distant keys need more careful pairing, like picking a different vocal section or a different verse to sing over the instrumental."
-        },
-        {
-          "title": "Crossfade and DJ transitions",
-          "body": "When the two songs meet instead of playing at once, the seam matters. A crossfade — one track fading out as the other fades in, usually placed on a beat — turns an abrupt switch into a transition. This is the same move DJs have used for decades to keep a dance floor moving between records, and in a mashup it is what makes a sequential blend feel like one continuous piece rather than two files glued together."
-        },
-        {
-          "title": "Vocal isolation",
-          "body": "The classic mashup recipe takes the vocals from one song and the instrumental from another, which means pulling the vocal apart from its original backing. Vocal isolation — separating a singer from the instruments around them — is one of the most common techniques in the craft, whether done with stem separation tools, acapella versions, or careful EQ work. It is the step that turns \"two songs playing together\" into \"one song singing over another.\""
+          "title": "The edit",
+          "body": "Short intros, a clean crossfade or dj transition between sections, and a hard-hitting exit turn two loops into something with a beginning, middle and end."
         }
       ]
     },
     {
-      "id": "types-and-history",
-      "title": "Types of mashup, and where they came from",
-      "body": "Mashups fall into two broad shapes, and both have been around since the craft's earliest days.",
+      "id": "theory",
+      "title": "How the pieces fit together",
+      "body": "Every mashup leans on the same small set of techniques. Understanding them is what separates a listenable mix from a wall of noise — and each one maps to a step in the [step-by-step guide](/how-to-mashup-two-songs/).",
       "items": [
         {
-          "title": "Overlay mashups",
-          "body": "Both songs play at the same time: a vocal from one track rides the instrumental of another from start to finish. This is the archetype most people picture — the familiar voice over an unexpected beat."
+          "title": "Beat matching and tempo sync",
+          "body": "Two songs at different speeds cannot share a timeline. Tempo sync stretches or compresses one track — usually by a few percent, rarely more than about 8% without the song audibly dragging — until both drum patterns land on the same grid. Once the grid matches, the kick drum of one song hits at the same moment as the other's, which is what your ear reads as 'one song'. Beat matching is the oldest DJ skill in the book, and in a mashup it is done with software rather than by hand."
         },
         {
-          "title": "Sequential mashups",
-          "body": "One song runs into the other, joined by a transition — a crossfade on the beat, or a blend where the two overlap briefly and hand over. Sequential blends feel more like a DJ set; overlay blends feel more like a new song. Many mashups mix both, switching styles between sections."
+          "title": "Key detection and harmonic mixing",
+          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key; harmonic mixing then pairs songs whose keys are close on the circle of fifths, so the vocal's notes land on chords that support them. Mixed In Key popularised writing this as a number-plus-letter code (for example 8A), and DJ.Studio and Moises both build key detection into their workflow today. If two songs are a semitone or two apart, a small pitch shift can bring them into line without changing the melody."
+        },
+        {
+          "title": "Structure and the dj transition",
+          "body": "A mashup is arranged, not just layered. Most run 2 to 4 minutes and follow the pop shape: a short intro on one instrumental, the vocal entrance as the drop, a middle section that swaps which song leads, and an outro. The dj transition between sections is where amateur mixes fall apart — a well-placed crossfade, a beat-cut, or a quick filter sweep hides the seam. Cutting vocals so each phrase ends on the beat matters as much as the fade itself."
+        },
+        {
+          "title": "Reading the audio waveform",
+          "body": "Editing software shows each track as an audio waveform, the drawn shape of its loudness over time. The waveform is where you work: aligned peaks mean the beats line up, a tall block marks a chorus worth lifting, and a quiet stretch marks a natural place to drop the beat or fade. BPM detection reads that same timing data automatically, which is why modern tools can propose a sync before you touch anything."
         }
       ]
     },
     {
-      "id": "how-its-made",
-      "title": "How a mashup is made",
-      "body": "The workflow comes down to two tracks and a short chain of moves. You pick the two songs — one to sing, one to carry it. The tool or the maker detects each track's BPM and key, tempo-syncs one to the other, aligns their beats, and places the transition. Then the blend is previewed, adjusted, and exported as a finished audio file. A generation ago this meant a DAW, an acapella hunt and an evening of manual beat-gridding. Now a browser tool detects and matches everything automatically, and the human decisions — which two songs, where the vocal lands — take minutes instead of hours. For the full walkthrough with every step in order, see [How to Mashup Two Songs](/how-to-mashup-two-songs/); for the taste-level choices that separate a good blend from a muddy one, [Mashup Tips and Techniques](/mashup-tips/) covers pairing songs and placing vocals."
-    },
-    {
-      "id": "rights",
-      "title": "A note on rights",
-      "body": "A mashup uses two copyrighted works at once, which puts it in more complicated legal territory than either song alone. Fair use is a real defense but a narrow one — it depends on the purpose, the amount used and the effect on the original works' market, and it is judged case by case, not guaranteed. Nothing on this page is legal advice and no technique makes a mashup automatically safe. If you plan to share or publish one, read the [copyright and fair use](/mashup-copyright-fair-use/) page first so you know what the questions are."
-    },
-    {
-      "id": "try-it",
-      "title": "Make one yourself",
-      "body": "You now know what a mashup is and what holds one together — the fastest way to understand it fully is to hear your own two songs blended. Mashup Maker runs entirely in your browser: no sign-up, no queue, and your files stay on your device. Load two songs, let the tool detect and match their BPM and key, pick overlay or sequential, and export a finished MP3 free. The whole thing takes about a minute."
+      "id": "faq",
+      "title": "Mashup questions, answered",
+      "body": "The four questions beginners ask most, from the difference a remixer will argue about to how to get your first file. Each links onward where the full answer lives."
     }
   ],
   "faq": [
     {
-      "question": "How is a mashup different from a remix or an edit?",
-      "answer": "A remix starts from one song and reworks it — new arrangement, new production, sometimes new parts. An edit is a light touch-up of a single track, a restructure or a intro swap. A mashup is built from two complete songs brought together; its creative act is the pairing, not the reworking of either song."
+      "question": "Is a mashup the same as a remix?",
+      "answer": "No. A remix reworks one song: same material, new arrangement, tempo or production. A mashup always combines two complete songs, taking the sung part of one and the instrumental of another. That two-source rule is why mashups lean so heavily on beat matching and key matching — the builder has to reconcile two finished tracks that were never written to fit, while a remixer works inside one song's own material."
     },
     {
-      "question": "Do the two songs need the same BPM and key?",
-      "answer": "No. Tempo and key are matched during the making — one track is nudged onto the other's beat grid, and key compatibility guides which pairings will sound sweet rather than sour. Songs that start close together need less adjusting, but any two tracks can be brought in line."
+      "question": "Are mashups legal to make and share?",
+      "answer": "Both songs in a mashup are usually protected by copyright, so distributing one without permission from the rights holders is not automatically covered by fair use — it depends on purpose, amount used and market effect, as the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) explains. Making a mashup for private listening is one thing; publishing it on monetised channels is another. Our [copyright and fair use page](/mashup-copyright-fair-use/) walks through the practical line."
     },
     {
-      "question": "Is making a mashup legal?",
-      "answer": "Making one for private listening is one thing; sharing or publishing it is where fair use questions begin, since the mashup combines two copyrighted works. Fair use is judged case by case and offers no blanket protection. See the copyright and fair use page for what actually determines the answer."
+      "question": "Which songs make a good mashup pair?",
+      "answer": "Pairs that share a tempo range or sit in related keys need the least correction, so look for songs within a few BPM of each other first. A busy, rhythmic vocal loves a sparse, chord-driven instrumental; two dense arrangements fight for the same space. The best pairs also contrast in mood — a rap verse over a pop chorus beat is the classic move. More pairing heuristics live on our [mashup tips page](/mashup-tips/)."
+    },
+    {
+      "question": "How do I actually make one?",
+      "answer": "Pick two audio files you have the rights to use, upload both into [Mashup Maker](/), and the tool reads each track's BPM and musical key in your browser, aligns them, and gives you the blended track to export. Nothing is installed and your files are not uploaded to a server. If you want the full walkthrough first, the [how-to guide](/how-to-mashup-two-songs/) covers every step with a worked example."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "What Is a Mashup? Beat and Key Matching Explained",
+        "description": "What is a mashup? How two songs become one: beat matching, key detection, structure and the transition, explained for beginners.",
+        "author": {
+          "@type": "Organization",
+          "name": "Mashup Maker"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Mashup Maker"
+        },
+        "about": [
+          "mashup",
+          "beat matching",
+          "key detection"
+        ],
+        "url": "https://site.example/what-is-a-mashup/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Mashup Maker",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "What Is a Mashup",
+            "item": "https://site.example/what-is-a-mashup/"
+          }
+        ]
+      }
+    ]
+  }
 }

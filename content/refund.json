@@ -1,0 +1,45 @@
+{
+  "title": "Get a Refund – Mashup Maker",
+  "description": "A failed cloud render or a wrong charge? Here is exactly what to send, where to send it, and what happens next.",
+  "h1": "Get a Refund",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Read the full policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "when",
+      "title": "You can ask when",
+      "body": "Three situations qualify. A cloud render failed and never produced a usable file. A duplicate or post-cancellation charge appeared on your statement. Or you bought a 20 Renders pack by mistake and have not used a single render from it yet."
+    },
+    {
+      "id": "what-to-send",
+      "title": "What to include",
+      "body": "One message is enough if it carries three things: the email address you paid with, the date and amount of the charge, and one sentence on what went wrong — for example, the render stalled, or the finished file's mp3 export came out silent or corrupted. Attach nothing; the description is enough to find the payment."
+    },
+    {
+      "id": "what-happens",
+      "title": "What happens next",
+      "body": "The owner checks the payment record, answers within 3 business days, and refunds through Stripe to the card you paid with. A failed render is usually fixed faster: the render is restored to your allowance so you can run it again without paying."
+    },
+    {
+      "id": "before-you-ask",
+      "title": "Before you ask",
+      "body": "If your render finished but you don't like the musical result, a refund is not the fix. Run the free tool on your own device instead, or read the [mixing tips](/mashup-tips/) to pick tracks that sit closer together in speed and key."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Get a Refund – Mashup Maker"
+  }
+}

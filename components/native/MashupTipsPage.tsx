@@ -27,7 +27,7 @@ export default async function MashupTipsPage({
           <p className="mm-doc-lede">{richText(c.heroText)}</p>
           {primary && (
             <p className="mm-guide-cta-row">
-              <span className="mm-guide-cta-note">Got two songs in mind?</span>
+              <span className="mm-guide-cta-note">{t.gotTwoSongs}</span>
               <Link className="mm-primary" href={primary.href}>
                 {primary.label}
               </Link>
@@ -62,7 +62,7 @@ export default async function MashupTipsPage({
           ))}
           {c.faq && c.faq.length > 0 && (
             <section className="mm-doc-section" aria-labelledby="doc-faq">
-              <h2 id="doc-faq">Questions</h2>
+              <h2 id="doc-faq">{t.questionsHeading}</h2>
               {c.faq.map((item) => (
                 <details key={item.question} className="mm-faq-item">
                   <summary>{item.question}</summary>
@@ -73,7 +73,7 @@ export default async function MashupTipsPage({
           )}
           {primary && (
             <p className="mm-guide-cta-row">
-              <span className="mm-guide-cta-note">Got two songs in mind?</span>
+              <span className="mm-guide-cta-note">{t.gotTwoSongs}</span>
               <Link className="mm-primary" href={primary.href}>
                 {primary.label}
               </Link>

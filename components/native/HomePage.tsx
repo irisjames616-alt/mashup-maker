@@ -7,7 +7,6 @@ import type { NativeRouteProps } from "./registry";
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const updated = siteConfig.routes?.find((r) => r.path === "/")?.lastModified;
   return (
     <>
       <SiteHeader config={config} strings={t} />
@@ -15,25 +14,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <section className="mm-hero">
           <div className="container">
             <h1>{content.h1}</h1>
-            <p className="mm-lede">{richText(content.heroText)}</p>
-            {updated && (
-              <p className="mm-last-updated">
-                <time dateTime={updated}>Last updated {updated}</time>
-              </p>
-            )}
           </div>
         </section>
-        <section className="mm-toolband" id="mix">
+        <section className="mm-toolband" id="tool">
           <div className="container">
             <MashupTool strings={t} />
           </div>
         </section>
+        <div className="container">
+          <p className="mm-hero-intro">{richText(content.heroText)}</p>
+        </div>
         <div className="mm-sections">
           {content.sections.map((section) => (
             <section className="mm-section" key={section.id} id={section.id}>
               <div className="container">
+                <h2>{section.title}</h2>
                 <div className="mm-section-inner">
-                  <h2>{section.title}</h2>
                   <p className="mm-section-body">{richText(section.body)}</p>
                   {section.image && (
                     <figure className="mm-section-figure">
@@ -94,8 +90,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.faq && content.faq.length > 0 && (
             <section className="mm-section" id="faq">
               <div className="container">
+                <h2>FAQ</h2>
                 <div className="mm-section-inner">
-                  <h2>FAQ</h2>
                   {content.faq.map((qa) => (
                     <details className="mm-faq-item" key={qa.question}>
                       <summary>{qa.question}</summary>
@@ -109,7 +105,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <section className="mm-closing">
             <div className="container">
               <p className="mm-closing-line">{content.description ?? content.h1}</p>
-              <a className="primary-btn" href="#mix">{content.ctas[0]?.label ?? t.primaryReady}</a>
+              <a className="mm-closing-link" href="#tool">{content.ctas[0]?.label ?? t.primaryReady}</a>
             </div>
           </section>
         </div>

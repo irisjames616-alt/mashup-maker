@@ -48,6 +48,10 @@ database_name = "mashup-maker-preview"
 database_id = "e9051949-836f-40a3-983c-9566bd211ffe"
 migrations_dir = "migrations"
 
+# R2 (RENDERS) not bound: the owner must enable R2 in the Cloudflare dashboard
+# (API answers 10042). /api/render/download/:id serves 503 render_store_missing
+# without it; re-add [[env.<env>.r2_buckets]] binding="RENDERS" when enabled.
+
 [env.production]
 name = "shipsite-site-prj-4b744f9c-725-mashup-maker"
 workers_dev = true
@@ -73,3 +77,5 @@ binding = "DB"
 database_name = "mashup-maker-production"
 database_id = "cd5e875f-bfcd-42e7-83d0-079022b5196c"
 migrations_dir = "migrations"
+
+

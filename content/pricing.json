@@ -1,142 +1,139 @@
 {
-  "title": "Pricing – Mashup Maker Plans",
-  "description": "Mashup Maker plans: a free browser mixer, Creator from $6/month with a $1 first month, and Pro for longer tracks and lossless export. Cancel anytime.",
-  "h1": "Mashup Maker pricing",
-  "heroText": "Mashup Maker plans are for people who keep mixing two songs into finished tracks: a few mashups a month or a batch for a set, a podcast intro or a wedding first dance. Pick the plan by how long your songs run and how you want the result.",
-  "ctas": [],
+  "title": "Pricing – Mashup Maker",
+  "description": "Mix two songs free in your browser. Pro and Studio add monthly cloud renders; a 20-render pack never expires. Prices from $6.",
+  "h1": "Mashup Maker Pricing",
+  "heroText": "Mixing two songs on your own device is free and needs no sign-in — 10 exports a month, up to 3 minutes each. The paid plans sell cloud renders: times when our server does the mixing work for you, useful when your device is slow or your browser tab cannot stay open.",
+  "ctas": [
+    {
+      "label": "Start mixing free",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "body": "Every plan uses the same mixer. The plans differ in how many mashups you can make, how long each song can run, and what you get back as a file. Paid plans are coming soon.",
       "id": "plans",
+      "title": "Plans",
+      "body": "Three ways to use the site, priced once and shown whole. Pick the free path unless you specifically need cloud renders.",
       "items": [
         {
-          "body": "For a first try. Load two songs, hear the crossfade, and keep what the browser tool gives you at no cost. Its limits are shown right in the tool.",
-          "title": "Free — $0"
+          "title": "Free",
+          "body": "$0. Mix two songs beat-matched in your browser, on your own device — 10 exports a month, up to 3 minutes each, standard MP3. Your audio files never leave your machine. No account needed."
         },
         {
-          "body": "New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects.",
-          "title": "Creator — $1 for your first month, then $6/month"
+          "title": "Pro",
+          "body": "$9 a month. 40 cloud renders a month, so the mix is made on our server instead of your device."
         },
         {
-          "body": "The same Creator plan billed once: $60 a year instead of $72. Save 17% — identical allowances, no monthly billing.",
-          "title": "Creator yearly — $5/month"
+          "title": "Pro yearly",
+          "body": "$7.50 a month, billed $90 yearly — save 17% against paying monthly. 40 cloud renders a month."
         },
         {
-          "body": "Pay once, keep the full Creator plan's limits for good — the same allowances as the monthly plan above. No renewals.",
-          "title": "Creator Lifetime — $49 once"
+          "title": "Studio",
+          "body": "$19 a month. 120 cloud renders a month, for a heavier workflow."
         },
         {
-          "body": "For longer sources and cleaner results: 200 mashups per month, songs up to 20 minutes, WAV lossless plus MP3 320 kbps export, 100 saved projects.",
-          "title": "Pro — $14/month"
+          "title": "Studio yearly",
+          "body": "$15.83 a month, billed $190 yearly — save 17% against paying monthly. 120 cloud renders a month."
         },
         {
-          "body": "Pro billed once a year: $140 instead of $168. Save 17%. Same 200 mashups, 20-minute songs, WAV and MP3 export, 100 saved projects.",
-          "title": "Pro yearly — $11.67/month"
+          "title": "20 Renders",
+          "body": "$6 once. 20 cloud renders that never expire — no subscription, no monthly reset."
         }
-      ],
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The plans differ in where the mix runs and how many cloud renders come with them.",
       "table": {
+        "caption": "Plan differences",
         "columns": [
-          "Plan",
-          "Price",
-          "Mashups / month",
-          "Song length",
-          "Export",
-          "Saved projects"
+          "Free",
+          "Pro",
+          "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Free",
-              "$0",
-              "Tool's free limits",
-              "Browser tool limit",
-              "Browser tool format",
-              "—"
+              "Device mixing in the browser",
+              "Included",
+              "Included",
+              "Included"
             ],
             "status": "working",
-            "recordKey": "plan-free",
-            "observedAt": "2026-12-08"
+            "recordKey": "device-mixing",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Creator",
-              "$6/month or $60/year",
-              "60",
-              "10 min",
-              "MP3 320 kbps",
-              "20"
+              "Cloud renders per month",
+              "0",
+              "40",
+              "120"
             ],
             "status": "working",
-            "recordKey": "plan-creator",
-            "observedAt": "2026-12-08"
+            "recordKey": "cloud-renders",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Creator Lifetime",
-              "$49 once",
-              "60",
-              "10 min",
-              "MP3 320 kbps",
-              "20"
+              "Yearly billing option",
+              "—",
+              "Yes",
+              "Yes"
             ],
             "status": "working",
-            "recordKey": "plan-creator-lifetime",
-            "observedAt": "2026-12-08"
+            "recordKey": "yearly-option",
+            "observedAt": "2026-12-07"
           },
           {
             "cells": [
-              "Pro",
-              "$14/month or $140/year",
-              "200",
-              "20 min",
-              "WAV lossless + MP3 320 kbps",
-              "100"
+              "One-time render pack",
+              "—",
+              "Yes",
+              "Yes"
             ],
             "status": "working",
-            "recordKey": "plan-pro",
-            "observedAt": "2026-12-08"
+            "recordKey": "render-pack",
+            "observedAt": "2026-12-07"
           }
         ],
-        "lastCheckedAt": "2026-12-08"
-      },
-      "title": "Plans"
+        "lastCheckedAt": "2026-12-07"
+      }
     },
     {
-      "body": "Only the four columns in the table above differ between plans. The mixing itself — beat matching, key detection, the crossfade — is identical on every plan, and every paid plan can export MP3 320 kbps; Pro adds lossless WAV. The free browser tool always exports the browser's own format at no cost.",
-      "id": "compare-note",
-      "title": "What separates the plans"
+      "id": "trust",
+      "title": "Trust",
+      "body": "Cloud renders are coming soon — cloud mixing is not switched on yet, and no paid checkout is offered. Free mixing runs entirely in your browser."
     }
   ],
   "faq": [
     {
-      "answer": "Your first month is the full Creator plan, with exactly the limits listed in the table above — nothing is cut back during the trial. After it continues at the regular monthly rate, and you can cancel before then and pay nothing more. It is open to first-time customers only.",
-      "question": "What does the $1 first month include?"
+      "question": "What exactly is a cloud render?",
+      "answer": "A render is one finished mashup produced on our server instead of your device. Your two audio files are sent to the server, mixed there, and returned as a download. Free mixing does the same work on your own machine — nothing is uploaded — so a render matters most when your device is slow or you cannot keep a browser tab open."
     },
     {
-      "answer": "The MP3 is the everyday file: small enough to send in a message, and it plays everywhere. The WAV on Pro is the studio copy — nothing in it is compressed, so a video editor or an archive shelf starts from the mix with nothing thrown away. Pick by where the file is going.",
-      "question": "What is the difference between the MP3 and the WAV export?"
+      "question": "Do I need an account to mix for free?",
+      "answer": "No. The mixer runs on the first screen with no sign-in and no payment — free mixing is counted as 10 exports a month. An account only exists once you buy a plan, and buying is the sign-in."
     },
     {
-      "answer": "Yearly is cheaper per month — Creator is $5/month billed as $60 a year, Pro is $11.67/month billed as $140 a year. Pick monthly if you want to stop any time without a year committed; pick yearly if you expect to keep making mashups and want the 17% saving.",
-      "question": "Monthly or yearly — which should I pick?"
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel any time. What happens to the rest of your billing period and any refund follows the terms on the [refund policy](/refund-policy/) page."
     },
     {
-      "answer": "Yes. Monthly and yearly subscriptions can be cancelled any time from your account; you keep your plan until the end of the period you have paid for. Creator Lifetime is a one-time purchase and needs no cancelling.",
-      "question": "Can I cancel?"
+      "question": "Do the 20 renders in a pack expire?",
+      "answer": "No. Pack renders never expire, so you can buy a pack, use two renders this month and the rest whenever a project calls for them. Only subscription renders reset each month."
     },
     {
-      "answer": "Refunds follow the refund policy linked in the footer: subscriptions can be refunded within 14 days of a charge if you have used only a small part of the plan's allowance, and the one-time Creator Lifetime purchase within 14 days of buying.",
-      "question": "How do refunds work?"
-    },
-    {
-      "answer": "Yes — the browser tool on the home page stays free with no account. Paid plans are for longer songs, cleaner exports and saved projects, not for access to the mixer itself.",
-      "question": "Is there still a free option?"
+      "question": "Which plan should I start with?",
+      "answer": "Start with the free device mixer. If you find yourself wanting the server to do the work — long files, an older device, many mixes in one session — a Pro subscription or a $6 pack covers exactly that, and Studio triples the monthly render count."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Mashup Maker pricing",
+    "name": "Mashup Maker Pricing",
     "publisher": {
       "@type": "Organization",
       "name": "Mashup Maker"
