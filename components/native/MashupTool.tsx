@@ -484,6 +484,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
               href={result.url}
               download="mashup.mp3"
               data-download="mp3"
+              data-shipsite-export="mp3"
               onClick={() => track("export", { format: "mp3" })}
             >
               {t.download}

@@ -32,9 +32,32 @@ export function SiteHeader({
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // A page_view is reported when the page is shown, never on load of anything else.
+  // A page_view is reported when the page is shown, never on load of anything
+  // else. The visit's first page view of a tab carries entrance (plus the
+  // referrer host and utm_source), like the measurement kit's own pageView:
+  // the kit drops its duplicate when this report lands within its window, so
+  // the visit's entrance must be on this one or it is never recorded.
   useEffect(() => {
-    track("page_view");
+    const w = window as any;
+    const first = !(w.__mmPageViews > 0);
+    w.__mmPageViews = (w.__mmPageViews || 0) + 1;
+    const props: Record<string, unknown> = {};
+    if (first) {
+      let host = "";
+      try {
+        host = document.referrer ? new URL(document.referrer).hostname : "";
+      } catch {
+        host = "";
+      }
+      const navigation = w.performance?.getEntriesByType?.("navigation")?.[0] as { type?: string } | undefined;
+      if (host !== window.location.hostname && navigation?.type !== "reload") {
+        props.entrance = true;
+        if (host) props.referrer = host;
+        const utm = new URLSearchParams(window.location.search).get("utm_source");
+        if (utm && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(utm)) props.utm_source = utm.toLowerCase();
+      }
+    }
+    track("page_view", props);
   }, [pathname]);
 
   return (
