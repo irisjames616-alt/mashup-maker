@@ -25,6 +25,11 @@ export default async function MashupGuidePage({
         <div className="container mm-doc">
           <h1>{c.h1}</h1>
           <p className="mm-doc-lede">{richText(c.heroText)}</p>
+          {route.lastModified && (
+            <p className="mm-last-updated">
+              <time dateTime={route.lastModified}>Last updated {route.lastModified}</time>
+            </p>
+          )}
           {primary && (
             <p className="mm-guide-cta-row">
               <span className="mm-guide-cta-note">Got two songs in mind?</span>
