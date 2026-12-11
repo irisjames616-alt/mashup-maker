@@ -355,8 +355,12 @@
 ],
   "nav": [
   {
-    "label": "Mashup Maker",
-    "href": "/"
+    "label": "How to Mashup",
+    "href": "/how-to-mashup-two-songs/"
+  },
+  {
+    "label": "Tips",
+    "href": "/mashup-tips/"
   },
   {
     "label": "Pricing",

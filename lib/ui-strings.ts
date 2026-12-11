@@ -19,6 +19,7 @@ const primary = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   brandTagline: "Mix two songs in your browser",
+  contactLink: "Contact",
   footerMadeWith: "Free, no account, no upload step.",
 
   // Drop decks
@@ -73,19 +74,24 @@ const primary = {
   // Free-plan limit (moment: limit) — the contract's max_track_minutes
   limitTitle: "That song runs past the free 3-minute limit",
 
-  // Upgrade prompts (the site's own design system) at each free-limit moment.
-  // Each states the free limit against the Creator allowance and links to
-  // /pricing/ — nothing is sold in the tool; payments are not connected yet.
-  upgradeCta: "See Creator pricing",
-  trackPromptBody: "Free blends the first 3 minutes of each song. Creator takes songs up to 10 minutes each.",
+  // Free-limit moments (the standard paywall cards, offer = the contract's
+  // entry offer: 20 Renders, $6 one-time, the cheapest paid way in).
+  offerCta: "Get 20 cloud renders — $6",
+  offerTerms: "One-time pack of 20 renders. No subscription.",
+  offerBullet1: "20 cloud renders on our server — each mashup ready in about 15 seconds",
+  offerBullet2: "No rendering load on your device or battery",
+  offerCompare: "Pro $9/mo does 40 renders a month, 10-minute songs and WAV",
+  planFreeLabel: "Free",
+  planProLabel: "Pro — $9/mo",
+  trackPromptBody: "Free blends the first 3 minutes of each song. A cloud render handles longer songs.",
   monthlyPromptTitle: "That was your 10th free mashup this month",
-  monthlyPromptBody: "The free plan makes 10 mashups a month. Creator makes 60, with songs up to 10 minutes and MP3 320 kbps export.",
-  exportPromptBody: "Free exports MP3 192 kbps. Creator exports MP3 320 kbps, takes songs up to 10 minutes and saves 20 projects.",
-  savedPromptTitle: "Free keeps 0 saved projects",
-  savedPromptBody: "Creator saves 20 projects, so you can re-open a finished mashup and keep working on it.",
+  monthlyPromptBody: "Free exports 10 mashups a month; Pro does 40 cloud renders a month.",
+  exportPromptBody: "Free exports standard MP3 from your device. A cloud render finishes the job in about 15 seconds.",
+  cloudFreeLabel: "On your device",
+  cloudPaidLabel: "Cloud render",
 
   // Export moment (the contract's export paywall, beside the download)
-  exportOfferTitle: "Your mashup is done — hear it in 320 kbps",
+  exportOfferTitle: "Your mashup is done — go cloud for longer songs and WAV",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

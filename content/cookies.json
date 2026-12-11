@@ -1,40 +1,25 @@
 {
-  "title": "Cookie Notice – Mashup Maker",
-  "description": "What Mashup Maker stores in your browser: essential settings only, no tracking or advertising cookies.",
-  "h1": "Cookie Notice",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the mixer",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Mashup Maker",
+  "description": "Cookie Policy for Mashup Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Mashup Maker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What this site stores",
-      "body": "Mashup Maker keeps your experience working with the smallest set of browser storage it can. The free tool needs no account, so it sets no cookies at all."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "essential",
-      "title": "Essential storage only",
-      "body": "After you sign in through a purchase, the site stores one essential session cookie so the site can recognize your plan and render allowance. This cookie is required for paid cloud renders to work and cannot be switched off."
-    },
-    {
-      "id": "no-tracking",
-      "title": "No tracking, no ad cookies",
-      "body": "This site runs no advertising cookies, no social-media pixels and no cross-site trackers. Payments go through Stripe, which may set its own cookies on its checkout page; Stripe's own notice covers those."
-    },
-    {
-      "id": "changes",
-      "title": "If this changes",
-      "body": "If the site ever needs a cookie beyond these, this notice will say so before it happens, and the privacy policy will describe it."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice – Mashup Maker"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
   }
 }

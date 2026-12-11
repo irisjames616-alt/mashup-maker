@@ -6,13 +6,15 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
-import PricingPage from "./PricingPage";
-import PrivacyPage from "./PrivacyPage";
-import RefundPolicyPage from "./RefundPolicyPage";
-import TermsPage from "./TermsPage";
+import CookiePolicyPage from "./CookiePolicyPage";
 import MashupGuidePage from "./MashupGuidePage";
 import FairUseGuidePage from "./FairUseGuidePage";
 import MashupTipsPage from "./MashupTipsPage";
+import PricingPage from "./PricingPage";
+import PrivacyPage from "./PrivacyPage";
+import RefundPolicyPage from "./RefundPolicyPage";
+import RefundPage from "./RefundPage";
+import TermsPage from "./TermsPage";
 import WhatIsMashupPage from "./WhatIsMashupPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -28,13 +30,15 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
-  "/pricing/": PricingPage,
-  "/privacy/": PrivacyPage,
-  "/refund-policy/": RefundPolicyPage,
-  "/terms/": TermsPage,
+  "/cookies/": CookiePolicyPage,
   "/how-to-mashup-two-songs/": MashupGuidePage,
   "/mashup-copyright-fair-use/": FairUseGuidePage,
   "/mashup-tips/": MashupTipsPage,
+  "/pricing/": PricingPage,
+  "/privacy/": PrivacyPage,
+  "/refund-policy/": RefundPolicyPage,
+  "/refund/": RefundPage,
+  "/terms/": TermsPage,
   "/what-is-a-mashup/": WhatIsMashupPage,
 };
 

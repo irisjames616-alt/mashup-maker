@@ -1,10 +1,10 @@
 "use client";
 
 // Pricing: conventional, scannable — cards side by side, a monthly/annual
-// toggle (both sets stay in the HTML), the comparison table, the note and the
-// FAQ. Every price and every limit comes from content/pricing.json and the
-// pricing contract; each paid card's CTA goes straight to that tier's
-// checkout.
+// toggle (both sets stay in the HTML), the comparison table and the FAQ.
+// Every card's approved copy comes from content/pricing.json sections in
+// order; each paid card's CTA goes straight to that tier's checkout in the
+// pricing contract (pro, pro-annual, studio, studio-annual, pack-20).
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -16,76 +16,31 @@ import { sanitizePageContent, type PageContent } from "@/lib/content";
 import { richText } from "@/lib/rich-text";
 import rawContent from "@/content/pricing.json";
 
-type Tier = {
-  title: string;
-  price: string;
-  note?: string;
-  strike?: string;
-  body: string;
-  cta: { label: string; href: string; checkout?: string } | null;
-  recommended?: boolean;
+type PlanItem = { title: string; body: string };
+
+// Checkout plan ids from the pricing contract.
+const CHECKOUT_BY_TITLE: Record<string, { plan: string; label: string }> = {
+  Pro: { plan: "pro", label: "Get Pro monthly" },
+  "Pro yearly": { plan: "pro-annual", label: "Get Pro yearly" },
+  Studio: { plan: "studio", label: "Get Studio monthly" },
+  "Studio yearly": { plan: "studio-annual", label: "Get Studio yearly" },
+  "20 Renders": { plan: "pack-20", label: "Buy 20 renders once" },
 };
 
-const MONTHLY_TIERS: Tier[] = [
-  {
-    title: "Free",
-    price: "$0",
-    body: "For a first try. Load two songs, hear the crossfade, and keep what the browser tool gives you at no cost. Its limits are shown right in the tool.",
-    cta: { label: "Use the free tool", href: "/" },
-  },
-  {
-    title: "Creator",
-    price: "$1",
-    note: "for your first month, then $6/month",
-    strike: "$6.00",
-    body: "New customers only; cancel anytime. 60 mashups per month, songs up to 10 minutes each, MP3 320 kbps export, 20 saved projects.",
-    cta: { label: "Start Creator for $1", href: "/api/pay/checkout?plan=creator", checkout: "creator" },
-    recommended: true,
-  },
-  {
-    title: "Pro",
-    price: "$14/month",
-    body: "For longer sources and cleaner results: 200 mashups per month, songs up to 20 minutes, WAV lossless plus MP3 320 kbps export, 100 saved projects.",
-    cta: { label: "Start Pro", href: "/api/pay/checkout?plan=pro", checkout: "pro" },
-  },
-  {
-    title: "Creator Lifetime",
-    price: "$49 once",
-    body: "Pay once, keep the full Creator plan's limits for good — the same allowances as the monthly plan above. No renewals.",
-    cta: { label: "Buy Lifetime", href: "/api/pay/checkout?plan=lifetime", checkout: "lifetime" },
-  },
-];
+const MONTHLY_TITLES = ["Free", "Pro", "Studio", "20 Renders"];
+const YEARLY_TITLES = ["Free", "Pro yearly", "Studio yearly", "20 Renders"];
 
-const YEARLY_TIERS: Tier[] = [
-  {
-    title: "Creator yearly",
-    price: "$5/month",
-    note: "billed once: $60 a year instead of $72 — save 17%",
-    body: "The same Creator plan billed once: $60 a year instead of $72. Save 17% — identical allowances, no monthly billing.",
-    cta: { label: "Start Creator yearly", href: "/api/pay/checkout?plan=creator-annual", checkout: "creator-annual" },
-    recommended: true,
-  },
-  {
-    title: "Pro yearly",
-    price: "$11.67/month",
-    note: "billed once: $140 a year instead of $168 — save 17%",
-    body: "Pro billed once a year: $140 instead of $168. Save 17%. Same 200 mashups, 20-minute songs, WAV and MP3 export, 100 saved projects.",
-    cta: { label: "Start Pro yearly", href: "/api/pay/checkout?plan=pro-annual", checkout: "pro-annual" },
-  },
-];
+function checkoutHref(plan: string) {
+  return `/api/pay/checkout?plan=${plan}`;
+}
 
 export default function PricingPage() {
   const t = uiStringsFor(siteConfig.language);
   const c = sanitizePageContent(rawContent as unknown as PageContent);
   const [period, setPeriod] = useState<"month" | "year">("month");
 
-  // checkout_completed (owner-accounts.md): every upgrade CTA in the tool
-  // leads here, so the completion check lives on the page the checkout
-  // returns to. When payments go live, the provider's return URL
-  // (?checkout=complete&tier=…&session_id=…) lands on /pricing/ and this
-  // fires once. It cannot fire today: payments are not connected — paid
-  // plans show as coming soon, there is no checkout control and no link
-  // into /api/pay — so nothing ever sets that marker yet.
+  // checkout_completed (owner-accounts.md): every upgrade CTA leads here, so
+  // the completion check lives on the page the checkout returns to.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("checkout") === "complete") {
@@ -96,9 +51,59 @@ export default function PricingPage() {
     }
   }, []);
 
-  const tiers = period === "month" ? MONTHLY_TIERS : YEARLY_TIERS;
   const plans = c.sections.find((s) => s.id === "plans");
-  const note = c.sections.find((s) => s.id === "compare-note");
+  const compare = c.sections.find((s) => s.id === "compare");
+  const trust = c.sections.find((s) => s.id === "trust");
+  const items = (plans?.items ?? []) as PlanItem[];
+
+  const tierCard = (item: PlanItem, recommended: boolean) => {
+    const checkout = CHECKOUT_BY_TITLE[item.title];
+    const isFree = item.title === "Free";
+    return (
+      <article
+        key={item.title}
+        className={`mm-tier${recommended ? " is-recommended" : ""}`}
+        data-plan={checkout ? checkout.plan : "free"}
+      >
+        {recommended && <p className="mm-tier-flag">Recommended</p>}
+        <h3 className="mm-tier-name">{item.title}</h3>
+        <p className="mm-tier-body">{richText(item.body)}</p>
+        {isFree ? (
+          <Link className="mm-secondary mm-tier-cta" href="/">
+            Start mixing free
+          </Link>
+        ) : (
+          <a
+            className="mm-primary mm-tier-cta"
+            href={checkoutHref(checkout.plan)}
+            data-shipsite-checkout
+            data-product={checkout.plan}
+          >
+            {checkout.label}
+          </a>
+        )}
+      </article>
+    );
+  };
+
+  const tierGroup = (titles: string[], hidden: boolean) => {
+    const recommendedTitle =
+      period === "month" ? "Pro" : "Pro yearly";
+    return (
+      <div
+        className="mm-tiers"
+        hidden={hidden}
+        aria-hidden={hidden}
+        data-period={period === "month" ? "monthly" : "yearly"}
+      >
+        {titles.map((title) => {
+          const item = items.find((i) => i.title === title);
+          if (!item) return null;
+          return tierCard(item, title === recommendedTitle);
+        })}
+      </div>
+    );
+  };
 
   return (
     <>
@@ -108,8 +113,8 @@ export default function PricingPage() {
           <h1 className="mm-page-title">{c.h1}</h1>
           <p className="mm-page-lede">{c.heroText}</p>
 
-          <section aria-labelledby="plans" id="plans" className="mm-pricing-plans">
-            <h2 id="plans" className="mm-section-title">{plans?.title ?? "Plans"}</h2>
+          <section aria-labelledby="plans-title" id="plans" className="mm-pricing-plans">
+            <h2 id="plans-title" className="mm-section-title">{plans?.title ?? "Plans"}</h2>
             <p className="mm-page-body">{plans?.body}</p>
             <div className="mm-toggle" role="group" aria-label="Billing period">
               <button
@@ -129,46 +134,26 @@ export default function PricingPage() {
                 Yearly
               </button>
             </div>
-            <div className="mm-tiers">
-              {tiers.map((tier) => (
-                <article key={tier.title} className={`mm-tier${tier.recommended ? " is-recommended" : ""}`}>
-                  {tier.recommended && <p className="mm-tier-flag">Recommended</p>}
-                  <h3 className="mm-tier-name">{tier.title}</h3>
-                  <p className="mm-tier-price">
-                    {tier.strike && <s className="mm-tier-strike">{tier.strike}</s>}
-                    <span className="mm-tier-amount">{tier.price}</span>
-                    {tier.note && <span className="mm-tier-note"> {tier.note}</span>}
-                  </p>
-                  <p className="mm-tier-body">{richText(tier.body)}</p>
-                  {tier.cta &&
-                    (tier.cta.checkout ? (
-                      // The site launches free first: payments are not connected,
-                      // so paid plans show a quiet "Coming soon" tag instead of a
-                      // checkout control. The full sentence is said once, in the
-                      // plans intro above — not repeated on every card.
-                      <p className="mm-tier-soon">Coming soon</p>
-                    ) : (
-                      <Link className="mm-secondary mm-tier-cta" href={tier.cta.href}>
-                        {tier.cta.label}
-                      </Link>
-                    ))}
-                </article>
-              ))}
-            </div>
-            {plans?.table && (
-              <div className="mm-table-wrap" role="region" aria-label="Plan comparison table" tabIndex={0}>
+            {/* Both billing sets stay in the HTML; the toggle hides one. */}
+            {tierGroup(MONTHLY_TITLES, period !== "month")}
+            {tierGroup(YEARLY_TITLES, period !== "year")}
+            {compare?.table && (
+              <div id={compare.id} className="mm-table-wrap" role="region" aria-label="Plan comparison table" tabIndex={0}>
                 <table className="mm-table">
+                  {compare.table.caption && <caption>{compare.table.caption}</caption>}
                   <thead>
                     <tr>
-                      {plans.table.columns.map((col) => (
+                      <th scope="col">Plan</th>
+                      {compare.table.columns.map((col) => (
                         <th key={col} scope="col">{col}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {plans.table.rows.map((row) => (
+                    {compare.table.rows.map((row) => (
                       <tr key={row.cells[0]}>
-                        {row.cells.map((cell, i) => (
+                        <th scope="row">{row.cells[0]}</th>
+                        {row.cells.slice(1).map((cell, i) => (
                           <td key={i}>{cell}</td>
                         ))}
                       </tr>
@@ -177,16 +162,15 @@ export default function PricingPage() {
                 </table>
               </div>
             )}
-            {plans?.table?.lastCheckedAt && (
+            {compare?.table?.lastCheckedAt && (
               <p className="mm-smallprint">
-                <time dateTime={plans.table.lastCheckedAt}>{plans.table.lastCheckedAt}</time>
+                Checked{" "}
+                <time dateTime={compare.table.lastCheckedAt}>{compare.table.lastCheckedAt}</time>
               </p>
             )}
-          </section>
-
-          <section aria-labelledby="compare-note" id="compare-note" className="mm-pricing-note">
-            <h2 id="compare-note" className="mm-section-title">{note?.title}</h2>
-            <p className="mm-page-body">{richText(note?.body ?? "")}</p>
+            {trust && (
+              <p id={trust.id} className="mm-page-body mm-trust-line">{richText(trust.body)}</p>
+            )}
           </section>
 
           <section aria-labelledby="faq-title" className="mm-faq">
@@ -198,6 +182,10 @@ export default function PricingPage() {
               </details>
             ))}
           </section>
+
+          <p className="mm-closing">
+            <a href="/#mix">Back to the mixer — start blending two songs now</a>
+          </p>
         </div>
       </main>
       <SiteFooter config={siteConfig} strings={t} />

@@ -48,6 +48,10 @@ database_name = "mashup-maker-preview"
 database_id = "e9051949-836f-40a3-983c-9566bd211ffe"
 migrations_dir = "migrations"
 
+[[env.preview.r2_buckets]]
+binding = "RENDERS"
+bucket_name = "mashup-maker-renders-preview"
+
 [env.production]
 name = "shipsite-site-prj-4b744f9c-725-mashup-maker"
 workers_dev = true
@@ -73,3 +77,7 @@ binding = "DB"
 database_name = "mashup-maker-production"
 database_id = "cd5e875f-bfcd-42e7-83d0-079022b5196c"
 migrations_dir = "migrations"
+
+[[env.production.r2_buckets]]
+binding = "RENDERS"
+bucket_name = "mashup-maker-renders-production"

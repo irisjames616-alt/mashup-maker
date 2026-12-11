@@ -81,6 +81,9 @@ export function SiteHeader({
             );
           })}
         </nav>
+        <a className="mm-header-cta" href="/contact/">
+          {t.contactLink}
+        </a>
         <button
           type="button"
           className="mm-menu-btn"
@@ -103,6 +106,7 @@ export function SiteHeader({
               </Link>
             );
           })}
+          <Link href="/contact/">{t.contactLink}</Link>
         </nav>
       )}
     </header>
