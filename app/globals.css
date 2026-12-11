@@ -52,7 +52,7 @@
 
 :root {
   --mm-measure: 68ch;
-  --mm-content: 1120px;
+  --mm-content: 1168px; /* box incl. 2 × 24px padding — content edge = 1120px */
 
   /* Aliases the page CSS reads; same values as the recipe. */
   --surface-2: #e9ebe4;
