@@ -1,52 +1,50 @@
 {
   "title": "Contact – Mashup Maker",
-  "description": "Reach Mashup Maker through the message form: a mashup result that sounds wrong, a billing question, a privacy or deletion request, or a missing feature.",
-  "h1": "Contact us",
-  "heroText": "Write to us with the message form on this page. A person reads every message. Tell us what you were doing and what you expected, and we can usually sort it in one reply.",
-  "ctas": [],
+  "description": "Write to the owner of Mashup Maker through the contact form: a result that looks wrong, a billing question, or a privacy request.",
+  "h1": "Contact Mashup Maker",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/refund/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "body": "The more precise your message, the faster the fix.",
-      "id": "what-to-write",
-      "items": [
-        {
-          "body": "Name the two songs, the section where it goes wrong — the crossfade, the beat matching, a key clash — and what you expected to hear. That is usually enough for us to reproduce it.",
-          "title": "A result that sounds off"
-        },
-        {
-          "body": "The email on the account, the date and amount of the charge, and what happened. For money back, see the [refund policy](/refund-policy/) first so your message has what we need.",
-          "title": "Billing and plans"
-        },
-        {
-          "body": "Say what you want removed: your account, saved projects, or everything. We confirm in writing once it is done.",
-          "title": "Privacy and deletion"
-        },
-        {
-          "body": "Tell us the job you were trying to finish, not just the control you looked for. Real use cases decide what gets built next.",
-          "title": "A missing feature"
-        }
-      ],
-      "title": "What to include"
+      "id": "reach-the-owner",
+      "title": "Write through the form",
+      "body": "This site is run by one independent owner, and the contact form below is the way to reach them. Every message goes to the site's own mailbox and is read by the owner. You can expect an answer within 3 business days."
     },
     {
-      "body": "We cannot clear rights to a song, tell you whether your mashup is legally protected, or give legal advice on fair use. We also cannot debug third-party software or recover projects that were never saved.",
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with"
+      "id": "wrong-result",
+      "title": "A result that looks wrong",
+      "body": "If a mashup sounds off — the two tracks drift out of time, the bpm detection lands on a strange number, or a key reading looks wrong for a song you know — write in. Say which tool you used, name the two tracks, give the BPM and key readings the site showed, and describe what you expected. That is enough to reproduce the problem and fix it."
+    },
+    {
+      "id": "billing",
+      "title": "Billing, plans and refunds",
+      "body": "For a question about a plan, a charge, a cancellation or a refund, say which plan you are on and include the email address you paid with. The [refund page](/refund/) lists the situations that qualify and what happens next, so check it first; it may already answer you."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and deletion requests",
+      "body": "If you want to know what data the site holds about you, or want it deleted, say so in the form with the email address connected to your account. The [privacy policy](/privacy/) describes what the site stores: nothing for free mixing on your device, and only your account and payment record for paid renders."
+    },
+    {
+      "id": "missing-feature",
+      "title": "A feature you wish existed",
+      "body": "Requests shape the roadmap. Tell the owner what job you were trying to finish and what got in your way. A concrete use — the exact kind of tracks and the exact moment it failed — is worth more than a feature name."
+    },
+    {
+      "id": "not-covered",
+      "title": "What this site can't help with",
+      "body": "Three things sit outside this mailbox. The owner cannot clear rights for a specific mashup or tell you whether your planned release is legal; the [copyright page](/mashup-copyright-fair-use/) explains why that answer depends on your use. The owner cannot recover a file: free mixes are made and kept on your device, so only you hold them. And the site cannot accept audio files through this form — describe the problem in words instead."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact"
-  },
-  "faq": [
-    {
-      "answer": "We read every message sent through this form and reply by email, usually within a couple of business days. Billing and privacy requests are handled first.",
-      "question": "How fast do you reply?"
-    },
-    {
-      "answer": "Not through the form yet. Describe the two songs and the section where it goes wrong instead — that is enough for us to reproduce most problems.",
-      "question": "Can I attach my mashup to the message?"
-    }
-  ]
+    "name": "Contact – Mashup Maker"
+  }
 }

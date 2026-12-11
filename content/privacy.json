@@ -1,42 +1,50 @@
 {
   "title": "Privacy Policy – Mashup Maker",
-  "description": "How Mashup Maker handles the data you give it: account details, uploaded songs, payment processing through Stripe, and how to have your data deleted.",
-  "h1": "Privacy policy",
-  "heroText": "This page explains what Mashup Maker collects, what it does with your songs, and how to have it deleted. It is written to be read, not to be escaped from.",
+  "description": "What Mashup Maker collects, what never leaves your device, and how to reach us about your data.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what data the site holds and why. We keep it short because we collect very little.",
   "ctas": [],
   "sections": [
     {
       "id": "what-we-collect",
       "title": "What we collect",
-      "body": "We keep the smallest set of data the service needs to work.",
+      "body": "We collect only what you send us on purpose. When you write to us through the contact form, we keep your message, the email address you type into it, and anything you attach, so we can read and answer you. We collect nothing else about your visit.",
       "items": [
         {
-          "title": "Account data",
-          "body": "If you sign in, we store your email address so you can return to your plan and your saved projects. Without an account, we have no account data to store."
-        },
-        {
-          "title": "Your audio",
-          "body": "Songs you upload are processed to make your mashup; we do not publish them, share them or train on them. Saved projects keep only what you choose to save."
-        },
-        {
-          "title": "Payment data",
-          "body": "Card details go to Stripe, not to us. Payments run through Stripe, which handles them under its own privacy policy; we receive the payment status and the plan it belongs to."
-        },
-        {
-          "title": "Basic usage data",
-          "body": "We keep ordinary server logs for security and to fix problems. We do not sell them or build advertising profiles from them."
+          "title": "Your messages",
+          "body": "We use your message to answer you and, if you ask us to delete your data, to find it. We do not add you to any mailing list and we do not share your message with anyone else."
         }
       ]
     },
     {
-      "id": "your-rights",
-      "title": "Your choices",
-      "body": "You can delete your account from the account page, which removes your saved projects. For anything else, including a copy of your data or a full deletion request, write to us through the contact form and we will handle it directly."
+      "id": "your-audio-files",
+      "title": "Your audio files",
+      "body": "Free mixing runs entirely on your own device. The two songs you choose never leave your machine, so we never store, listen to, or process them. When you buy a plan and use a cloud render, your audio files travel to our server so it can perform the mix, and we handle them only to produce your result.",
+      "items": [
+        {
+          "title": "Your choices",
+          "body": "You decide between the two paths each time you mix. The free path keeps your files on your device; the render path sends them to our server for that one job."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-tracking",
+      "title": "Cookies and tracking",
+      "body": "We use the minimum cookies the site needs to function and do not run advertising trackers. Your browser and its settings control what is stored on your device."
+    },
+    {
+      "id": "contact-and-deletion",
+      "title": "Contact and deletion",
+      "body": "You can ask us anything about your data through the contact form, including a full deletion request. Tell us the email address you wrote from, and we will delete everything we hold for you and confirm that we have done so. We answer data questions through the same form, so you do not need a separate channel."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy policy"
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Mashup Maker"
+    }
   }
 }

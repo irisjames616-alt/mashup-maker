@@ -1,0 +1,40 @@
+{
+  "title": "Cookie Notice – Mashup Maker",
+  "description": "What Mashup Maker stores in your browser: essential settings only, no tracking or advertising cookies.",
+  "h1": "Cookie Notice",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the mixer",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "Mashup Maker keeps your experience working with the smallest set of browser storage it can. The free tool needs no account, so it sets no cookies at all."
+    },
+    {
+      "id": "essential",
+      "title": "Essential storage only",
+      "body": "After you sign in through a purchase, the site stores one essential session cookie so the site can recognize your plan and render allowance. This cookie is required for paid cloud renders to work and cannot be switched off."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking, no ad cookies",
+      "body": "This site runs no advertising cookies, no social-media pixels and no cross-site trackers. Payments go through Stripe, which may set its own cookies on its checkout page; Stripe's own notice covers those."
+    },
+    {
+      "id": "changes",
+      "title": "If this changes",
+      "body": "If the site ever needs a cookie beyond these, this notice will say so before it happens, and the privacy policy will describe it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice – Mashup Maker"
+  }
+}
