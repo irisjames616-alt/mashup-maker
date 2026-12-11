@@ -145,12 +145,6 @@ export default function PricingPage() {
                 </table>
               </div>
             )}
-            {compare?.table?.lastCheckedAt && (
-              <p className="mm-smallprint">
-                Checked{" "}
-                <time dateTime={compare.table.lastCheckedAt}>{compare.table.lastCheckedAt}</time>
-              </p>
-            )}
             {trust && (
               <p id={trust.id} className="mm-page-body mm-trust-line">{richText(trust.body)}</p>
             )}
