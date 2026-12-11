@@ -13,6 +13,7 @@ import TermsPage from "./TermsPage";
 import MashupGuidePage from "./MashupGuidePage";
 import FairUseGuidePage from "./FairUseGuidePage";
 import MashupTipsPage from "./MashupTipsPage";
+import WhatIsMashupPage from "./WhatIsMashupPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-mashup-two-songs/": MashupGuidePage,
   "/mashup-copyright-fair-use/": FairUseGuidePage,
   "/mashup-tips/": MashupTipsPage,
+  "/what-is-a-mashup/": WhatIsMashupPage,
 };
 

@@ -23,4 +23,5 @@ _(none yet)_
 - 2026-12-07 · Mashup Maker 首屏渲染被 site_browser_busy（平台浏览器整轮被占）连续多轮阻塞；home draft 已定稿、self_check 干净，只需重发 render_draft（空 SEARCH/REPLACE 编辑触发，SEARCH 文本须与 read_draft 逐字一致）。 why: 渲染是设计 stage 唯一未完成验收项；draft 不需要改，任何"重写 draft"的动作都是浪费。 (from run_28cb64e4-0df-design)
 
 ## Lessons
+- 2026-12-10 · backend-behavior-smoke builds its D1 env from db/schema.sql, not migrations/ — schema.sql must stay in sync with every migration (contact table is id TEXT PK, path, payload JSON). — why: run_ca830728-a56: probe answered 500 because schema.sql still had the old AUTOINCREMENT table while migrations had moved on; fixed by syncing schema.sql + CREATE TABLE IF NOT EXISTS in handleContact. (from run_ca830728-a56)
 - 2026-12-08 · Mashup Maker 设计定稿：松绿调音台方向——背景 #f8f4ec、深松绿 #133a35、琥珀主按钮 #f2a51d、浅青结果色 #8fd6c6；Bricolage Grotesque + Atkinson Hyperlegible；首屏右 2/3 为混音卡，手机端去掉套餐行、lede 压两行使 Choose file 进上半屏；控件描边 ≥3:1（#8a7c63/#8a5c00），按压态加深填充并下沉 2px，页眉页脚用 # — why: render_draft 实测修复（2026-12-07）：手机首屏动作低于中屏、控件描边 2.0:1 不达标、按压无可见反馈、hairline 分隔线被判设计套路；这些数字下次改版不得回退。 (from run_3ea45c67-e8a-design)
