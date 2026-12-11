@@ -69,6 +69,7 @@ function freeClip(ctx: BaseAudioContext, buffer: AudioBuffer): AudioBuffer {
 
 export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [tracks, setTracks] = useState<Record<SlotId, Track | null>>({ a: null, b: null });
+  const [failed, setFailed] = useState<Record<SlotId, string | null>>({ a: null, b: null });
   const [loading, setLoading] = useState<Record<SlotId, boolean>>({ a: false, b: false });
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [playing, setPlaying] = useState(false);
@@ -151,14 +152,17 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
 
   async function loadFile(slot: SlotId, file: File) {
     if (!/\.(mp3|wav|m4a|aac|ogg|oga|flac|webm)$/i.test(file.name) && !file.type.startsWith("audio/")) {
+      setFailed((s) => ({ ...s, [slot]: file.name }));
       setPhase({ kind: "error", message: t.errorDecode });
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
+      setFailed((s) => ({ ...s, [slot]: file.name }));
       setPhase({ kind: "error", message: formatMessage(t.errorTooLarge, { limit: MAX_LIMIT_LABEL }) });
       return;
     }
     setLoading((s) => ({ ...s, [slot]: true }));
+    setFailed((s) => ({ ...s, [slot]: null }));
     setPhase({ kind: "idle" });
     try {
       const bytes = await file.arrayBuffer();
@@ -177,6 +181,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         },
       }));
     } catch {
+      setFailed((s) => ({ ...s, [slot]: file.name }));
       setPhase({ kind: "error", message: t.errorDecode });
     } finally {
       setLoading((s) => ({ ...s, [slot]: false }));
@@ -195,10 +200,12 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
 
   function removeTrack(slot: SlotId) {
     setTracks((s) => ({ ...s, [slot]: null }));
+    setFailed((s) => ({ ...s, [slot]: null }));
     setPhase({ kind: "idle" });
   }
 
   const ready = Boolean(tracks.a && tracks.b);
+  const touched = Boolean(tracks.a || tracks.b || failed.a || failed.b);
   const working = phase.kind === "working";
   const overLimit = plan === "free" && (trackOverLimit(tracks.a) || trackOverLimit(tracks.b));
   const monthlyLimitReached = plan === "free" && mashupsThisMonth >= FREE_MASHUPS_PER_MONTH;
@@ -379,7 +386,9 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         </p>
       </div>
 
-      {plan === "free" && overLimit && (
+      {/* The paywall cards sell cloud renders; while the payment keys are not
+          bound, nothing is on sale, so the offer cards stay silent. */}
+      {plan === "free" && keysBound && overLimit && (
         <LimitCard
           id="mm-limit-track-minutes"
           offer={PRO_OFFER}
@@ -390,7 +399,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
           workaround={t.trackPromptBody}
         />
       )}
-      {plan === "free" && monthlyLimitReached && !overLimit && (
+      {plan === "free" && keysBound && monthlyLimitReached && !overLimit && (
         <LimitCard
           id="mm-limit-monthly"
           offer={PRO_OFFER}
@@ -401,7 +410,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
           workaround={t.monthlyPromptBody}
         />
       )}
-      {plan === "free" && (overLimit || monthlyLimitReached) && <PaywallShown moment={overLimit ? "track-minutes" : "monthly-limit"} />}
+      {plan === "free" && keysBound && (overLimit || monthlyLimitReached) && <PaywallShown moment={overLimit ? "track-minutes" : "monthly-limit"} />}
 
       <div className="mm-action">
         <button
@@ -409,7 +418,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
           data-tool-primary
           data-jtbd-action="blend"
           className="primary-btn mm-primary primary"
-          aria-disabled={!ready || working ? "true" : undefined}
+          aria-disabled={!touched || working ? "true" : undefined}
           aria-busy={working ? "true" : undefined}
           onClick={primaryClick}
         >
@@ -504,16 +513,10 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             </a>
             <span className="mm-download-note">{formatMessage(t.downloadNote, { duration: fmt(result.duration) })}</span>
           </div>
-          {plan === "free" && (
+          {plan === "free" && keysBound && (
             <OfferCard
               moment="export"
-              offer={{
-                id: "pack-20-entry",
-                tierId: "pack-20",
-                button: t.offerCta,
-                terms: t.offerTerms,
-                href: "/api/pay/checkout?plan=pack-20",
-              }}
+              offer={ENTRY_OFFER}
               title={t.exportOfferTitle}
               bullets={[t.offerBullet1, t.offerCompare]}
               workaround={t.exportPromptBody}

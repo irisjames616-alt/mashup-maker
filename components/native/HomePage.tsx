@@ -28,8 +28,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.sections.map((section) => (
             <section className="mm-section" key={section.id} id={section.id}>
               <div className="container">
+                <h2>{section.title}</h2>
                 <div className="mm-section-inner">
-                  <h2>{section.title}</h2>
                   <p className="mm-section-body">{richText(section.body)}</p>
                   {section.image && (
                     <figure className="mm-section-figure">
@@ -90,8 +90,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {content.faq && content.faq.length > 0 && (
             <section className="mm-section" id="faq">
               <div className="container">
+                <h2>FAQ</h2>
                 <div className="mm-section-inner">
-                  <h2>FAQ</h2>
                   {content.faq.map((qa) => (
                     <details className="mm-faq-item" key={qa.question}>
                       <summary>{qa.question}</summary>

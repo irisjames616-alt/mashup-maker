@@ -1,8 +1,10 @@
 "use client";
 
-// Contact: the message form is the page's centre — what to write sits beside
-// it, what we cannot help with below. The form posts to the site's own Worker
-// (/api/contact), which stores the message in D1 and answers here.
+// Contact: the message form is where the eye lands — beside it, what to
+// write; below, the rest of the page's sections in the content's own order
+// (wrong result, billing, privacy, feature requests, what we cannot help
+// with). The form posts to the site's own Worker (/api/_site/contact), which
+// stores the message in D1 and rate-limits repeats.
 
 import { useState } from "react";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -10,6 +12,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import { sanitizePageContent, type PageContent } from "@/lib/content";
 import { richText } from "@/lib/rich-text";
+import Link from "next/link";
 import rawContent from "@/content/contact.json";
 
 export default function ContactPage() {
@@ -25,7 +28,7 @@ export default function ContactPage() {
     setSending(true);
     setStatus("");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -49,8 +52,9 @@ export default function ContactPage() {
     }
   }
 
-  const include = c.sections.find((s) => s.id === "what-to-write");
-  const cannot = c.sections.find((s) => s.id === "what-we-cannot-help-with");
+  const reach = c.sections.find((s) => s.id === "reach-the-owner");
+  const rest = c.sections.filter((s) => s.id !== "reach-the-owner");
+  const refundCta = c.ctas.find((cta) => !cta.primary) ?? c.ctas[0];
 
   return (
     <>
@@ -58,8 +62,6 @@ export default function ContactPage() {
       <main id="main">
         <div className="container mm-page">
           <h1 className="mm-page-title">{c.h1}</h1>
-          <p className="mm-page-lede">{c.heroText}</p>
-
           <div className="mm-contact-grid">
             <form className="mm-form" data-shipsite-contact onSubmit={onSubmit}>
               <div className="mm-field">
@@ -102,23 +104,48 @@ export default function ContactPage() {
             </form>
 
             <div className="mm-contact-side">
-              <section aria-labelledby="what-to-write" id="what-to-write">
-                <h2 id="what-to-write">{include?.title}</h2>
-                <p className="mm-page-body">{include?.body}</p>
-                <ul className="mm-points">
-                  {(include?.items ?? []).map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}.</strong> {richText(item.body)}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              <section aria-labelledby="what-we-cannot-help-with" id="what-we-cannot-help-with">
-                <h2 id="what-we-cannot-help-with">{cannot?.title}</h2>
-                <p className="mm-page-body">{cannot?.body}</p>
-              </section>
+              {reach && (
+                <section aria-labelledby={`contact-${reach.id}`} id={reach.id}>
+                  <h2 id={`contact-${reach.id}`}>{reach.title}</h2>
+                  <p className="mm-page-body">{richText(reach.body)}</p>
+                  {reach.items && reach.items.length > 0 && (
+                    <ul className="mm-points">
+                      {reach.items.map((item) => (
+                        <li key={item.title}>
+                          <strong>{item.title}.</strong> {richText(item.body)}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              )}
             </div>
           </div>
+
+          {rest.map((section) => (
+            <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`contact-${section.id}`}>
+              <h2 id={`contact-${section.id}`}>{section.title}</h2>
+              {section.body && <p className="mm-page-body">{richText(section.body)}</p>}
+              {section.items && section.items.length > 0 && (
+                <dl className="mm-doc-items">
+                  {section.items.map((item) => (
+                    <div key={item.title} className="mm-doc-item">
+                      <dt>{item.title}</dt>
+                      <dd>{richText(item.body)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </section>
+          ))}
+
+          {refundCta && (
+            <p className="mm-guide-cta-row">
+              <Link className="mm-secondary" href={refundCta.href}>
+                {refundCta.label}
+              </Link>
+            </p>
+          )}
         </div>
       </main>
       <SiteFooter config={siteConfig} strings={t} />

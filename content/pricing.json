@@ -8,46 +8,6 @@
       "label": "Start mixing free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy 20 renders once",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "renders-20",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -58,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-    "body": "$0. Mix two songs beat-matched in your browser, on your own device — 10 exports a month, up to 3 minutes each, standard MP3. Your audio files never leave your machine. No account needed."
+          "body": "$0. Mix two songs beat-matched in your browser, on your own device — 10 exports a month, up to 3 minutes each, standard MP3. Your audio files never leave your machine. No account needed."
         },
         {
           "title": "Pro",
@@ -98,6 +58,7 @@
             "cells": [
               "Device mixing in the browser",
               "Included",
+              "Included",
               "Included"
             ],
             "status": "working",
@@ -108,7 +69,8 @@
             "cells": [
               "Cloud renders per month",
               "0",
-              "40"
+              "40",
+              "120"
             ],
             "status": "working",
             "recordKey": "cloud-renders",
@@ -118,6 +80,7 @@
             "cells": [
               "Yearly billing option",
               "—",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -128,6 +91,7 @@
             "cells": [
               "One-time render pack",
               "—",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -141,7 +105,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout through Stripe. Cancel any time."
+      "body": "Cloud renders are coming soon — cloud mixing is not switched on yet, and no paid checkout is offered. Free mixing runs entirely in your browser."
     }
   ],
   "faq": [
@@ -151,7 +115,7 @@
     },
     {
       "question": "Do I need an account to mix for free?",
-      "answer": "No. The mixer runs on the first screen with no sign-in, no payment and no daily count. An account only exists once you buy a plan, and buying is the sign-in."
+      "answer": "No. The mixer runs on the first screen with no sign-in and no payment — free mixing is counted as 10 exports a month. An account only exists once you buy a plan, and buying is the sign-in."
     },
     {
       "question": "How do I cancel a subscription?",

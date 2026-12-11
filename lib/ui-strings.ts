@@ -20,6 +20,10 @@ const primary = {
   menuClose: "Close menu",
   brandTagline: "Mix two songs in your browser",
   contactLink: "Contact",
+  gotTwoSongs: "Got two songs in mind?",
+  seePricing: "See pricing",
+  questionsHeading: "Questions",
+  lastUpdated: "Last updated",
   footerMadeWith: "Free, no account, no upload step.",
 
   // Drop decks
@@ -35,7 +39,7 @@ const primary = {
   bpmLabel: "BPM",
   keyLabel: "Key",
   detectNote: "Detection looks uncertain for this file — the mix will still land on the beat.",
-  errorDecode: "That file would not open as audio. Try an MP3, WAV, M4A, OGG or FLAC.",
+  errorDecode: "That file would not open as audio. Try an MP3 or WAV file — M4A, OGG and FLAC also work.",
   errorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 
   // Example songs (real CC BY tracks shipped with the site)
@@ -65,6 +69,8 @@ const primary = {
   seekLabel: "Seek in the mashup",
   download: "Download MP3",
   comingSoon: "Paid plans are coming soon",
+  tierRecommended: "Recommended",
+  startFree: "Start mixing free",
   downloadNote: "192 kbps MP3 · {duration}",
   startOver: "Start over",
 

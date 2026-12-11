@@ -35,7 +35,7 @@ export default async function DocPage({ contentKey }: { contentKey: string }) {
           ))}
           {c.faq && c.faq.length > 0 && (
             <section className="mm-doc-section" aria-labelledby="doc-faq">
-              <h2 id="doc-faq">Questions</h2>
+              <h2 id="doc-faq">{t.questionsHeading}</h2>
               {c.faq.map((item) => (
                 <details key={item.question} className="mm-faq-item">
                   <summary>{item.question}</summary>

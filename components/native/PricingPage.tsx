@@ -3,8 +3,9 @@
 // Pricing: conventional, scannable — cards side by side, a monthly/annual
 // toggle (both sets stay in the HTML), the comparison table and the FAQ.
 // Every card's approved copy comes from content/pricing.json sections in
-// order; each paid card's CTA goes straight to that tier's checkout in the
-// pricing contract (pro, pro-annual, studio, studio-annual, pack-20).
+// order; while sales are paused (owner decision, free-first launch) each paid
+// card shows a "coming soon" line instead of a checkout link. Tiers in the
+// pricing contract: pro, pro-annual, studio, studio-annual, pack-20.
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -18,21 +19,9 @@ import rawContent from "@/content/pricing.json";
 
 type PlanItem = { title: string; body: string };
 
-// Checkout plan ids from the pricing contract.
-const CHECKOUT_BY_TITLE: Record<string, { plan: string; label: string }> = {
-  Pro: { plan: "pro", label: "Get Pro monthly" },
-  "Pro yearly": { plan: "pro-annual", label: "Get Pro yearly" },
-  Studio: { plan: "studio", label: "Get Studio monthly" },
-  "Studio yearly": { plan: "studio-annual", label: "Get Studio yearly" },
-  "20 Renders": { plan: "pack-20", label: "Buy 20 renders once" },
-};
-
 const MONTHLY_TITLES = ["Free", "Pro", "Studio", "20 Renders"];
 const YEARLY_TITLES = ["Free", "Pro yearly", "Studio yearly", "20 Renders"];
 
-function checkoutHref(plan: string) {
-  return `/api/pay/checkout?plan=${plan}`;
-}
 
 export default function PricingPage() {
   const t = uiStringsFor(siteConfig.language);
@@ -57,30 +46,24 @@ export default function PricingPage() {
   const items = (plans?.items ?? []) as PlanItem[];
 
   const tierCard = (item: PlanItem, recommended: boolean) => {
-    const checkout = CHECKOUT_BY_TITLE[item.title];
     const isFree = item.title === "Free";
     return (
       <article
         key={item.title}
         className={`mm-tier${recommended ? " is-recommended" : ""}`}
-        data-plan={checkout ? checkout.plan : "free"}
+        data-plan={item.title.toLowerCase().replace(/\s+/g, "-")}
       >
-        {recommended && <p className="mm-tier-flag">Recommended</p>}
+        {recommended && <p className="mm-tier-flag">{t.tierRecommended}</p>}
         <h3 className="mm-tier-name">{item.title}</h3>
         <p className="mm-tier-body">{richText(item.body)}</p>
         {isFree ? (
           <Link className="mm-secondary mm-tier-cta" href="/">
-            Start mixing free
+            {t.startFree}
           </Link>
         ) : (
-          <a
-            className="mm-primary mm-tier-cta"
-            href={checkoutHref(checkout.plan)}
-            data-shipsite-checkout
-            data-product={checkout.plan}
-          >
-            {checkout.label}
-          </a>
+          // Cloud renders are not on sale while the site launches free first:
+          // the tier stays, with nothing to buy today.
+          <p className="mm-tier-soon">{t.comingSoon}</p>
         )}
       </article>
     );
@@ -184,7 +167,7 @@ export default function PricingPage() {
           </section>
 
           <p className="mm-closing">
-            <a href="/#mix">Back to the mixer — start blending two songs now</a>
+            <a href="/#tool">Back to the mixer — start blending two songs now</a>
           </p>
         </div>
       </main>

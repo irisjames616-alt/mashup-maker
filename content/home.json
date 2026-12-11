@@ -68,8 +68,8 @@
       "body": "Mixing here costs nothing because your browser does the work: the standard web audio technology that [MDN documents](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) runs on your device, not on our servers. A mashup built from commercial songs raises copyright questions of its own, and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/fair-index.html) is a plain-language place to start before you publish one.",
       "items": [
         {
-          "title": "No account, no counter",
-          "body": "Free mixing needs no sign-up and keeps no daily count. Open the page and mix."
+          "title": "Free, no sign-up",
+          "body": "Free mixing needs no account: your browser does the work. Ten exports a month, up to 3 minutes each."
         },
         {
           "title": "Paid plans add server renders",

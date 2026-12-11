@@ -27,12 +27,12 @@ export default async function MashupGuidePage({
           <p className="mm-doc-lede">{richText(c.heroText)}</p>
           {route.lastModified && (
             <p className="mm-last-updated">
-              <time dateTime={route.lastModified}>Last updated {route.lastModified}</time>
+              <time dateTime={route.lastModified}>{t.lastUpdated} {route.lastModified}</time>
             </p>
           )}
           {primary && (
             <p className="mm-guide-cta-row">
-              <span className="mm-guide-cta-note">Got two songs in mind?</span>
+              <span className="mm-guide-cta-note">{t.gotTwoSongs}</span>
               <Link className="mm-primary" href={primary.href}>
                 {primary.label}
               </Link>
@@ -42,6 +42,16 @@ export default async function MashupGuidePage({
             <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
               {section.body && <p>{richText(section.body)}</p>}
+              {section.steps && (
+                <ol className="mm-doc-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <strong>{step.title}</strong>
+                      <span>{richText(step.body)}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
               {section.image && (
                     <figure className="mm-section-figure">
                       <img
@@ -67,7 +77,7 @@ export default async function MashupGuidePage({
           ))}
           {c.faq && c.faq.length > 0 && (
             <section className="mm-doc-section" aria-labelledby="doc-faq">
-              <h2 id="doc-faq">Questions</h2>
+              <h2 id="doc-faq">{t.questionsHeading}</h2>
               {c.faq.map((item) => (
                 <details key={item.question} className="mm-faq-item">
                   <summary>{item.question}</summary>
@@ -78,12 +88,12 @@ export default async function MashupGuidePage({
           )}
           {primary && (
             <p className="mm-guide-cta-row">
-              <span className="mm-guide-cta-note">Got two songs in mind?</span>
+              <span className="mm-guide-cta-note">{t.gotTwoSongs}</span>
               <Link className="mm-primary" href={primary.href}>
                 {primary.label}
               </Link>
               <Link className="mm-secondary" href="/pricing/">
-                See pricing
+                {t.seePricing}
               </Link>
             </p>
           )}

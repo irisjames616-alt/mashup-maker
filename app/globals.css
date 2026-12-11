@@ -273,6 +273,12 @@ body {
 /* Hero */
 /* The hero, tool band and sections are plain bands; the .container inside
    each sets the shared content edge (1120px + 24px) for the whole page. */
+.container {
+  box-sizing: border-box;
+  max-width: 1168px; /* 1120px content + 2 × 24px padding */
+  margin-inline: auto;
+  padding-inline: 24px;
+}
 .mm-hero {
   padding: 56px 0 32px;
 }
@@ -585,7 +591,8 @@ body {
   flex-direction: column;
   gap: 72px;
 }
-.mm-section {
+.mm-section { display: block; }
+.mm-section > .container {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 32px;
@@ -600,8 +607,9 @@ body {
   color: var(--text);
   text-wrap: balance;
 }
-.mm-section-body { font-size: 16px; color: var(--text-quiet); display: flex; flex-direction: column; gap: 14px; }
-.mm-section-body p { margin: 0; max-width: var(--mm-measure); }
+.mm-section-body { font-size: 16px; line-height: 1.6; color: var(--text-quiet); }
+.mm-section-body > p { margin: 0 0 14px; max-width: var(--mm-measure); }
+.mm-section-body > :last-child { margin-bottom: 0; }
 .mm-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .mm-points li {
   padding-left: 22px;
@@ -625,6 +633,13 @@ body {
   min-width: 600px;
   border-collapse: collapse;
   font-size: 15px;
+}
+.mm-table caption {
+  text-align: left;
+  padding: 0 0 10px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
 }
 .mm-table th, .mm-table td {
   text-align: left;
@@ -756,7 +771,7 @@ body {
 .mm-upgrade-cta { min-height: 44px; align-self: flex-start; }
 
 @media (max-width: 900px) {
-  .mm-section { grid-template-columns: 1fr; gap: 16px; }
+  .mm-section > .container { grid-template-columns: 1fr; gap: 16px; }
 }
 
 /* ---------- Inner pages: pricing, contact, docs ---------- */
@@ -854,13 +869,9 @@ body {
   margin: 0;
   align-self: flex-start;
   color: var(--text-quiet);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  background: var(--surface-alt);
-  border-radius: 999px;
-  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 0;
 }
 .mm-tier {
   background: var(--surface);
@@ -875,7 +886,7 @@ body {
   align-self: flex-start;
   background: var(--accent);
   color: var(--ink-on-accent);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   border-radius: 999px;
   padding: 4px 12px;
@@ -957,7 +968,11 @@ body {
   line-height: 1.2;
 }
 .mm-doc-items { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.mm-doc-item { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; }
+.mm-doc-steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: mmstep; display: flex; flex-direction: column; gap: 20px; }
+.mm-doc-steps li { counter-increment: mmstep; position: relative; padding-left: 48px; }
+.mm-doc-steps li::before { content: counter(mmstep); position: absolute; left: 0; top: 2px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-a); color: #fff; font-weight: 700; font-size: 15px; }
+.mm-doc-steps li strong { display: block; margin-bottom: 4px; }
+.mm-doc-steps li span { color: var(--text-quiet); line-height: 1.6; }.mm-doc-item { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; }
 .mm-doc-item dt { color: var(--text); font-weight: 600; margin: 0; }
 .mm-doc-item dd { color: var(--text-quiet); margin: 0; font-size: 16px; line-height: 1.6; }
 
@@ -1031,6 +1046,7 @@ body {
 .mm-faq-item p { margin: 0; padding: 0 18px 16px; color: var(--text-quiet); max-width: var(--mm-measure); }
 
 @media (max-width: 900px) {
+  .mm-section > .container { grid-template-columns: 1fr; gap: 12px; }
   .mm-contact-grid { grid-template-columns: 1fr; }
   .mm-doc-item { grid-template-columns: 1fr; gap: 4px; }
   .mm-page { padding: 40px 24px 72px; }
@@ -1048,12 +1064,12 @@ body {
 }
 .mm-hero-intro {
   max-width: 64ch;
-  margin: 0 auto;
+  margin: 0 0 56px;
   font-size: 16px;
   line-height: 1.55;
   color: var(--text-muted, #4a5450);
   text-wrap: pretty;
-  text-align: center;
+  text-align: left;
 }
 .mm-closing-link {
   display: inline-block;
