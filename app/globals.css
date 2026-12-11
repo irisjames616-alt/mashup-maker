@@ -742,7 +742,7 @@ body {
 .mm-footer-small {
   max-width: var(--mm-content);
   margin: 0 auto;
-  padding: 8px 24px 32px;
+  padding: 8px 0 32px;
   color: var(--text-quiet);
   font-size: 13px;
 }
