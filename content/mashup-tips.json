@@ -2,7 +2,7 @@
   "title": "Mashup Tips and Techniques: Make Songs Fit Together",
   "description": "Practical mashup tips: pick songs with matching keys and BPM, beat-match before layering vocals, fix clashing frequencies, and structure a clean mashup.",
   "h1": "Mashup Tips and Techniques",
-  "heroText": "What makes two songs fit together in a mashup comes down to compatibility first and technique second: if the two tracks sit in compatible keys and close tempos, almost any way you blend them will sound musical — and if they don't, no amount of editing will rescue the pairing. This page walks through the checks and techniques in the order that matters: choose well, beat-match, keep the frequencies clean, then structure the blend. When you're ready to try, Mashup Maker detects the BPM and key of your two tracks and matches them for you, right in your browser.",
+  "heroText": "What makes two songs fit together in a mashup comes down to compatibility first and technique second: if the two tracks sit in compatible keys and close tempos, almost any way you blend them will sound musical — and if they don't, no amount of editing will rescue the pairing. This page walks through the checks and techniques in the order that matters: choose well, beat-match, keep the frequencies clean, then structure the blend. When you're ready to try, Mashup Maker detects the BPM and key of your two tracks and matches them for you, right in your browser. If you are new to mashups, the [definition page](/what-is-a-mashup/) explains the form first.",
   "ctas": [
     {
       "label": "Open the mixer",

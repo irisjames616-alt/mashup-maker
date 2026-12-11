@@ -139,7 +139,11 @@ function detectKey(mono: Float32Array, sampleRate: number): KeyResult {
       if (freq < 60 || freq > 2200) continue;
       const midi = 69 + 12 * Math.log2(freq / 440);
       const pc = ((Math.round(midi) % 12) + 12) % 12;
-      chroma[pc] += magnitude;
+      // Bass-weighted chroma: each octave above middle C counts half as
+      // much. Chord roots and the tonal centre live in the low register, so
+      // a loud high melody no longer outweighs the underlying harmony.
+      const octave = Math.max(0, Math.log2(freq / 261.63));
+      chroma[pc] += magnitude * Math.pow(2, -octave);
     }
   }
   if (framesUsed === 0) return { label: "C major", camelot: "8B", confident: false };

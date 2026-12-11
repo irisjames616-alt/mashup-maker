@@ -2,7 +2,7 @@
   "title": "How to Mashup Two Songs (Step-by-Step Guide)",
   "description": "Make a mashup from two songs in your browser: upload two tracks, get automatic BPM and key matching, crossfade, and export your MP3. No sign-up, no queue.",
   "h1": "How to Mashup Two Songs",
-  "heroText": "A mashup is two songs blended into one after their tempo and key have been matched. Mashup Maker does that matching for you: load two songs from your device, and the tool detects the BPM and key of each, aligns them, and hands you a finished file. No sign-up, no queue, and your files never leave your browser — everything happens on your device.",
+  "heroText": "A mashup is two songs blended into one after their tempo and key have been matched. Mashup Maker does that matching for you: load two songs from your device, and the tool detects the BPM and key of each, aligns them, and hands you a finished file. No sign-up, no queue, and your files never leave your browser — everything happens on your device. New to mashups altogether? Start with the [definition of a mashup](/what-is-a-mashup/).",
   "ctas": [
     {
       "label": "Open the mixer",

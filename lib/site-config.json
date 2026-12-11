@@ -217,6 +217,17 @@
       "navLabel": "Mashup Tips",
       "lastModified": "2026-12-10",
       "canonical": "/mashup-tips/"
+    },
+    {
+      "path": "/what-is-a-mashup/",
+      "contentKey": "what-is-a-mashup",
+      "role": "article",
+      "title": "What Is a Mashup? Definition & How It Works",
+      "description": "A mashup blends two songs into one track. Learn what a mashup is, how beat matching and key detection make songs fit, and hear one yourself for free.",
+      "index": true,
+      "navLabel": "What is a mashup",
+      "lastModified": "2026-12-11",
+      "canonical": "/what-is-a-mashup/"
     }
   ],
   "nav": [
@@ -239,6 +250,10 @@
     {
       "label": "Mashup Tips",
       "href": "/mashup-tips/"
+    },
+    {
+      "label": "What is a mashup",
+      "href": "/what-is-a-mashup/"
     }
   ],
   "navGroups": [],
