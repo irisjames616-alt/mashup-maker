@@ -1105,12 +1105,12 @@
           "actions": [
             {
               "do": "upload",
-              "target": "trackA",
+              "target": "tracka",
               "fixture": "music-wav"
             },
             {
               "do": "upload",
-              "target": "trackB",
+              "target": "trackb",
               "fixture": "music-wav-far"
             },
             {
@@ -1199,14 +1199,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1425,5 +1417,13 @@
       ]
     }
   ],
-  "footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with any streaming service or record label. Whether you may publish a mashup is a copyright question only you and the rights holders can settle — see Copyright & Fair Use."
+  "footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with any streaming service or record label. Whether you may publish a mashup is a copyright question only you and the rights holders can settle — see Copyright & Fair Use.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }
