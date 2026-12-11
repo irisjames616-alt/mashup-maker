@@ -178,11 +178,15 @@ const run = async () => {
     await mob.goto(URL.replace(/\/$/, "") + route, { waitUntil: "load" });
     await overflow(mob, route + " @390");
   }
-  // Pricing: every tier link is a checkout link that leaves the site.
+  // Pricing: sales are paused (publicSalesAllowed false) — no checkout links,
+  // each paid tier says so, and the free path still points at the tool.
   await page.goto(URL.replace(/\/$/, "") + "/pricing/", { waitUntil: "load" });
   const checkoutLinks = await page.locator("a[data-shipsite-checkout]").count();
-  results.controls.push({ name: "checkout-links", ok: checkoutLinks >= 3, detail: `${checkoutLinks} checkout links on pricing` });
-  if (checkoutLinks < 3) failures++;
+  const soonCount = await page.locator(".mm-tier-soon").count();
+  const freeLink = await page.locator('a[href="/"]').count();
+  const okPricing = checkoutLinks === 0 && soonCount >= 2 && freeLink > 0;
+  results.controls.push({ name: "pricing-sPaused", ok: okPricing, detail: `${checkoutLinks} checkout links, ${soonCount} coming-soon tiers, free link ${freeLink}` });
+  if (!okPricing) failures++;
 
   // Contact form round trip.
   await page.goto(URL.replace(/\/$/, "") + "/contact/", { waitUntil: "load" });
