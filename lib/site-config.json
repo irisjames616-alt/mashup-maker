@@ -1418,6 +1418,7 @@
     }
   ],
   "footerNote": "Mashup Maker is an independent site run by its owner and is not affiliated with any streaming service or record label. Whether you may publish a mashup is a copyright question only you and the rights holders can settle — see Copyright & Fair Use.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1425,6 +1426,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }
