@@ -71,14 +71,6 @@ export default async function MashupTipsPage({
               ))}
             </section>
           )}
-          {primary && (
-            <p className="mm-guide-cta-row">
-              <span className="mm-guide-cta-note">{t.gotTwoSongs}</span>
-              <Link className="mm-primary" href={primary.href}>
-                {primary.label}
-              </Link>
-            </p>
-          )}
         </div>
       </main>
       <SiteFooter config={siteConfig} strings={t} />
