@@ -556,10 +556,11 @@ async function handleEvents(env, request) {
   if (!name) return json({ error: "missing_name" }, 400);
   const path = typeof body?.path === "string" ? body.path.slice(0, 512) : null;
   const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props) : null;
+  const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : null;
   const id = `evt_${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
   const occurredAt = new Date().toISOString();
-  await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)`)
-    .bind(id, name, path, props, occurredAt)
+  await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)`)
+    .bind(id, name, path, props, occurredAt, sid)
     .run();
   return json({ ok: true, id });
 }

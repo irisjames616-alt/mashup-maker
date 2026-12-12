@@ -24,6 +24,13 @@ export default async function MashupTipsPage({
       <main id="main">
         <div className="container mm-doc">
           <h1>{c.h1}</h1>
+          {route.lastModified && (
+            <p className="mm-last-updated">
+              <time dateTime={route.lastModified}>
+                {t.lastUpdated} {route.lastModified}
+              </time>
+            </p>
+          )}
           <p className="mm-doc-lede">{richText(c.heroText)}</p>
           {primary && (
             <p className="mm-guide-cta-row">
@@ -47,6 +54,16 @@ export default async function MashupTipsPage({
                     height={800}
                   />
                 </figure>
+              )}
+              {section.steps && (
+                <ol className="mm-doc-steps">
+                  {section.steps.map((step) => (
+                    <li key={step.title}>
+                      <strong>{step.title}</strong>
+                      {richText(step.body)}
+                    </li>
+                  ))}
+                </ol>
               )}
               {section.items && (
                 <dl className="mm-doc-items">

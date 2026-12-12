@@ -5,12 +5,27 @@
 // batched. page_view fires when a page is shown; task_start, task_complete
 // and export fire from the tool's own handlers.
 
+// The visit's id, the same one the measurement kit sends (sessionStorage
+// shipsite_sid): every report from this page carries it, so the event record
+// can tie a download to the visit that made it.
+function visitId(): string {
+  try {
+    const kept = JSON.parse(sessionStorage.getItem("shipsite_sid") || "null") as
+      | { id?: string }
+      | null;
+    return kept?.id && /^[0-9a-f]{16}$/.test(kept.id) ? kept.id : "";
+  } catch {
+    return "";
+  }
+}
+
 export function track(name: string, props?: Record<string, unknown>): void {
   if (typeof window === "undefined") return;
   const payload = {
     name,
     path: window.location.pathname,
     props: props ?? {},
+    sid: visitId(),
   };
   const body = JSON.stringify(payload);
   try {
