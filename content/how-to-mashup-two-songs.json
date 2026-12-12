@@ -45,6 +45,31 @@
       ]
     },
     {
+      "id": "keys-close",
+      "title": "Keys that sit close (and what counts as close)",
+      "body": "Key matching for mashups comes down to one question: when both songs play at once, do their notes agree or fight? Songs that go well together usually sit in the same key, in a relative key (C major and A minor share all seven notes), or one step away on the circle of fifths — a neighbour with one more or one fewer sharp or flat. On the wheel-based key notation many DJs use, that is the same number with 8A next to 9A. Those pairs are compatible songs for a mashup: the chords of one land on the chords of the other and nothing sounds sour. Two keys four or five steps apart, by contrast, clash on nearly every note the songs share, which is why the beat can be perfect and the mix still hurts to hear."
+    },
+    {
+      "id": "tempo-range",
+      "title": "Tempo: how many BPM apart is too much",
+      "body": "The bpm difference two songs can carry is smaller than most beginners expect. A gap of about eight to ten percent stretches well: a song at 100 BPM and one at 110 BPM still sound natural when one is nudged onto the other's grid. Beyond roughly fifteen percent the stretch starts to drag or race — the drums lose their snap and the vocals sag. Two escape hatches exist. Halving or doubling one tempo (a 140 BPM track read as 70 BPM) makes a huge gap usable when the rhythms genuinely line up. And a quiet bridge or intro forgives a tempo change that a full chorus would not. When in doubt, trust your ears over the raw numbers: tap along to both songs and listen for which one you would actually slow down."
+    },
+    {
+      "id": "energy-era",
+      "title": "Energy and era: why feel matters more than numbers",
+      "body": "Numbers say two tracks fit; feel decides whether anyone wants to hear it. A 2008 synth-pop song and a 2022 drill beat can agree on key and tempo and still refuse to meet — the drums swing differently, the vocals sit at different loudness, and the production eras announce themselves. Songs that go well together tend to come from the same decade or the same corner of the mood map: both laid-back, both aggressive, both built for dancing. Energy is the other half of the check. A whisper-quiet verse under a festival drop buries the quiet song; pairing similar energy levels means neither track has to be crushed to fit. Scan each candidate song for its busiest and calmest section and match those to each other, not just the averages."
+    },
+    {
+      "id": "tool-reads",
+      "title": "Let the tool read both tracks for you",
+      "body": "You do not have to do this arithmetic by hand. Drop two tracks into [the mashup maker on the homepage](/) and the tool reads both BPM and key automatically, shows the numbers for each song, and does the tempo-matched blend for you — one track is aligned onto the other's grid while the keys are checked side by side. What used to take a DJ's ear and a beatgrid editor takes a few seconds of listening on your own device, with nothing uploaded anywhere. Use the tool's readout as the fast version of checks one and two above, then spend your judgement where it actually pays off: on energy, era and arrangement."
+    },
+    {
+      "id": "swap-carries",
+      "title": "When a pair almost works: swap which song carries",
+      "body": "Nearly-fit pairs are worth a second pass before you abandon them. The most common fix is to swap which song carries: if the two tracks clash when song A holds the beat and song B holds the melody, try it the other way round. The drums of one song fight the drums of the other far more than either fights a melody line, so putting the busier rhythm on the bottom and letting the other song's vocal float on top often turns a muddy blend into a clean one. Second fix: change the section, not the song — a clash that fills a chorus may vanish in an instrumental verse, because fewer shared notes are sounding at once. If both swaps still sound sour, the keys themselves are the problem, and that pairing belongs on the shelf."
+    },
+    {
       "id": "steps",
       "title": "Mashup two songs, step by step",
       "body": "Each step below runs in the tool, and the tool does the parts that used to need DJ software.",
