@@ -5,7 +5,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry";
 
-export default function HomePage({ content, config }: NativeRouteProps) {
+export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   return (
     <>
@@ -14,6 +14,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         <section className="mm-hero">
           <div className="container">
             <h1>{content.h1}</h1>
+            {route.lastModified && (
+              <p className="mm-last-updated">
+                <time dateTime={route.lastModified}>{t.lastUpdated} {route.lastModified}</time>
+              </p>
+            )}
           </div>
         </section>
         <section className="mm-toolband" id="tool">
