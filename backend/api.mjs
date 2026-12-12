@@ -559,9 +559,25 @@ async function handleEvents(env, request) {
   const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : null;
   const id = `evt_${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
   const occurredAt = new Date().toISOString();
-  await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)`)
-    .bind(id, name, path, props, occurredAt, sid)
-    .run();
+  // The handler keeps its own schema (migrations/0002, 0003) so a database
+  // state that has not run the migrations yet still records the event.
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL)`
+  ).run();
+  try {
+    await env.DB.prepare(`ALTER TABLE shipsite_events ADD COLUMN sid TEXT`).run();
+  } catch {
+    // column already there
+  }
+  try {
+    await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)`)
+      .bind(id, name, path, props, occurredAt, sid)
+      .run();
+  } catch {
+    await env.DB.prepare(`INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)`)
+      .bind(id, name, path, props, occurredAt)
+      .run();
+  }
   return json({ ok: true, id });
 }
 
