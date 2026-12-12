@@ -127,7 +127,7 @@
       "copyContractRef": "copy:8da6c9542c30666847ca93f1a361abbdc6023d28f8950b8ee7eaae3a4a42a354",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/mashup-copyright-fair-use/",
@@ -1425,5 +1425,6 @@
       "google_sign_in",
       "payment_platform"
     ]
-  }
+  },
+  "attribution": false
 }
