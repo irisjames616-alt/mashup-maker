@@ -17,6 +17,11 @@
   ],
   "sections": [
     {
+      "id": "answer",
+      "title": "The short answer",
+      "body": "How do you mashup two songs? Pick two tracks that fit in tempo and key, decide which one carries the beat, let the tool align them, place the crossfade on a steady beat, and export the MP3 — five steps, all run in [the free browser tool](/): nothing is uploaded, the mixing happens on your own device."
+    },
+    {
       "id": "picking-songs",
       "title": "Pick two songs that can meet",
       "body": "Most mashups fail before any software is opened: the two songs never had a chance to fit. Choose with three checks.",
