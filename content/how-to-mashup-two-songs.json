@@ -17,11 +17,6 @@
   ],
   "sections": [
     {
-      "id": "answer",
-      "title": "The short answer",
-      "body": "To mashup two songs, pick two tracks with close tempos, sync them to a common BPM, check that their musical keys work together, then blend them with a crossfade and export the result. The mixing runs on your own device, using your browser's built-in audio engine — an open standard documented at [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) — so your files never leave your computer."
-    },
-    {
       "id": "picking-songs",
       "title": "Pick two songs that can meet",
       "body": "Most mashups fail before any software is opened: the two songs never had a chance to fit. Choose with three checks.",
@@ -98,7 +93,13 @@
           "title": "Export and listen twice",
           "body": "Download the finished mashup as an MP3 and listen to it twice before you share it. First on headphones, where the seams between the songs show themselves. Then on whatever your audience will actually use — usually a phone speaker, which forgives more than you expect. Fix what the headphones found, export again, and the track is ready."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/dj-controller-hands.png",
+        "alt": "A hand moving a fader on a small mixing controller",
+        "credit": "Anna Pou via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-using-a-music-mixer-8132710/"
+      }
     },
     {
       "id": "export-and-share",
@@ -122,12 +123,18 @@
     {
       "id": "faq",
       "title": "Questions people ask",
-      "body": "Short answers to the things this guide does not settle."
+      "body": "One question belongs with rights rather than mixing: whether you may publish the mashup you make. The [copyright and fair use guide](/mashup-copyright-fair-use/) answers it in plain language.",
+      "items": [
+        {
+          "title": "What happens if the two songs have different keys?",
+          "body": "The tool detects and shows each song's key, and it matches the beats regardless. The keys themselves are not forced together — if the pair sounds sour, that is the keys clashing, and the fix is a different pairing or a different section of each song."
+        }
+      ]
     },
     {
       "id": "start",
       "title": "Your turn",
-      "body": "The guide is six steps, and the tool runs most of them for you — [open the free mashup maker](/) and load your two songs."
+      "body": "The guide is six steps, and the tool runs most of them for you: it detects each song's BPM and musical key automatically, checks that the two tracks' keys sit together before you blend, aligns the beats, and exports the finished MP3 in your browser. [Open the free mashup maker](/) and load your two songs."
     }
   ],
   "schema": {
@@ -170,22 +177,6 @@
         "@type": "FAQPage",
         "@id": "https://site.example/how-to-mashup-two-songs/#faq",
         "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do I need an account or a paid plan to follow this guide?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Every step happens in the free browser tool with no sign-up. The paid plans sell cloud renders — the site's server makes the file instead of your device — and they matter only when you want that."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use songs downloaded from YouTube or Spotify?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The tool works with audio files you already have on your device. Pulling audio out of a streaming platform breaks that platform's terms of service, so the honest path is a file you own or a legitimate download."
-            }
-          },
           {
             "@type": "Question",
             "name": "What happens if the two songs have different keys?",

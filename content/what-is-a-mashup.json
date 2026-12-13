@@ -56,7 +56,13 @@
           "title": "Reading the audio waveform",
           "body": "Editing software shows each track as an audio waveform, the drawn shape of its loudness over time. The waveform is where you work: aligned peaks mean the beats line up, a tall block marks a chorus worth lifting, and a quiet stretch marks a natural place to drop the beat or fade. BPM detection reads that same timing data automatically, which is why modern tools can propose a sync before you touch anything."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/hero-studio.png",
+        "alt": "A man working on music at a desk in a dim bedroom at night",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-man-sitting-at-the-table-7097823/"
+      }
     },
     {
       "id": "faq",
