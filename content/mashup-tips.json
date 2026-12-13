@@ -57,7 +57,7 @@
         },
         {
           "title": "Use the crossfade, not the mute button",
-          "body": "A hard cut between songs startles the listener unless it lands exactly on a downbeat and both tracks are loud. A crossfade of a few seconds lets the ear follow you. Save hard cuts for moments you built on purpose — right after a fill, or on the first beat of a new section."
+          "body": "The two transitions answer different questions, and each has its moment. A fade is the default: a few seconds of crossfade — the old track easing out while the new one eases in — lets the ear follow you, and it suits every join between different sections, a chorus handing over to a verse or a busy drop calming into a bridge. A hard cut suits a moment you built on purpose: it lands exactly on a downbeat, both tracks are loud and full, and the switch itself is the point — right after a fill, or on the first beat of a new section. When in doubt, fade; cut only where the beat carries you."
         },
         {
           "title": "Loop the good four bars",
@@ -73,30 +73,56 @@
         }
       ],
       "image": {
-        "src": "/images/desk-speakers.png",
-        "alt": "A laptop and speakers on a desk for checking a finished mix",
-        "credit": "Burak The Weekender via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/silver-and-black-laptop-205508/"
+        "src": "/images/bedroom-listener.png",
+        "alt": "A young person in a hoodie sitting on a bed putting on headphones",
+        "credit": "Sarah Dietz via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-blue-hoodie-sitting-on-bed-using-black-laptop-computer-4011252/"
       }
-    }
-  ],
-  "faq": [
-    {
-      "question": "How do I choose which two songs to mash up?",
-      "answer": "Start with two songs you already know by heart, because you will hear every flaw. Look for a song whose chorus you love and another with a strong, steady beat. Check their tempo and musical keys in the tool first; a pair that matches on both is easier to make sound good than a pair you must force."
     },
     {
-      "question": "Is making a mashup legal?",
-      "answer": "Mashups of copyrighted songs usually need permission from the rights holders, though short remixes made for private enjoyment are rarely pursued. Whether and how you may publish one depends on the fair use factors and on where you share it. Read the site's [copyright and fair use guide](/mashup-copyright-fair-use/) before releasing anything publicly."
-    },
-    {
-      "question": "What file do I get, and what quality?",
-      "answer": "You export an MP3 of the finished mashup, downloaded straight from your browser. Because the free mix is made on your own device, the file comes from your machine and no upload step sits between you and the download. Play it anywhere a normal MP3 plays."
-    },
-    {
-      "question": "Do I need other software or plug-ins for these techniques?",
-      "answer": "No. Beat matching, key detection and the mix itself run in the browser on the home page, and the techniques above are decisions you make about which parts of each song to use and when. A beginner can get a listenable result on the first try; the tips are what turn it into one people replay."
-    }
+      "id": "common-failures",
+        "title": "Common failures: what went wrong, and the fix",
+        "body": "Most bad mashups fail the same two ways. Reading the failure against the fix is the fastest mashup tip there is.",
+        "items": [
+          {
+            "title": "Failure 1: both songs sing at once",
+            "body": "The reason: two full tracks, each with its own vocal, share the same air, and the listener hears an argument instead of a song. The fix: pick roles before you blend — one song carries the beat as an instrumental-style bed, the other's vocal floats on top. If you cannot lower or isolate the bed's vocal, let the two songs alternate by section instead of overlapping: verse from one, chorus from the other."
+          },
+          {
+            "title": "Failure 2: the beats line up but the mix still sounds wrong",
+            "body": "The reason: the keys clash, or the two production eras and energy levels fight. The beatgrid can be perfect and the blend still sour. The fix: check the detected keys first (same key, a relative key, or one step apart blends cleanly), then try swapping which song carries the beat, and move the join to a section where fewer notes sound at once — an instrumental verse, not two full choruses."
+          }
+        ]
+      },
+      {
+        "id": "vocal-room",
+        "title": "Three concrete ways to make room for a vocal",
+        "body": "A lead vocal only sits on top when the track underneath gets out of its way. Three moves do that, in order of how often they save a mix.",
+        "items": [
+          {
+            "title": "Dip the bed under the vocal lines",
+            "body": "Wherever the lead vocal sings, ease the bed track's volume down a few decibels and bring it back between phrases. A short fade in and out per phrase reads as arrangement, not as a fault."
+          },
+          {
+            "title": "Use an instrumental, not a lowered full track",
+            "body": "A full track turned down still holds its own vocal and the mids the lead needs. An instrumental version — or the tool-friendly route, a section of the song that has no vocal, like an intro loop — clears the whole lane instead of just quieting it."
+          },
+          {
+            "title": "Give the vocal its own sections",
+            "body": "Place the vocal-bearing parts where the bed is busiest rhythmically but emptiest melodically — over a drum-and-bass loop rather than another chorus. Overlap only where the two songs genuinely share the air, and the vocal never has to fight."
+          }
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "One question this page hands to another",
+        "body": "Is making a mashup legal? That turns on fair use and on where you publish, and the [copyright and fair use guide](/mashup-copyright-fair-use/) answers it in full — this page is about technique."
+      },
+      {
+        "id": "start",
+        "title": "Put these tips to work",
+        "body": "Drop two songs into [the mashup maker on the homepage](/): it detects each song's BPM and musical key automatically, aligns the two tracks on the beat, and exports your MP3 straight from the browser — the shortest path from mashup tips to a mix people replay."
+      }
   ],
   "schema": {
     "@context": "https://schema.org",

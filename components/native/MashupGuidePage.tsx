@@ -92,9 +92,6 @@ export default async function MashupGuidePage({
               <Link className="mm-primary" href={primary.href}>
                 {primary.label}
               </Link>
-              <Link className="mm-secondary" href="/pricing/">
-                {t.seePricing}
-              </Link>
             </p>
           )}
         </div>
