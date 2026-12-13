@@ -2,7 +2,7 @@
   "title": "Pricing – Mashup Maker",
   "description": "Mix two songs free in your browser. Pro and Studio add monthly cloud renders; a 20-render pack never expires. Prices from $6.",
   "h1": "Mashup Maker Pricing",
-  "heroText": "Mixing two songs on your own device is free and needs no sign-in — 10 exports a month, up to 3 minutes each. The paid plans sell cloud renders: times when our server does the mixing work for you, useful when your device is slow or your browser tab cannot stay open.",
+  "heroText": "Mixing two songs on your own device is free and needs no sign-in, and the whole blend runs on your own device. The paid plans sell cloud renders: times when our server does the mixing work for you, useful when your device is slow or your browser tab cannot stay open.",
   "ctas": [
     {
       "label": "Start mixing free",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Mix two songs beat-matched in your browser, on your own device — 10 exports a month, up to 3 minutes each, standard MP3. Your audio files never leave your machine. No account needed."
+          "body": "$0. Mix two songs beat-matched in your browser, on your own device — standard MP3. Your audio files never leave your machine. No account needed."
         },
         {
           "title": "Pro",
@@ -115,7 +115,7 @@
     },
     {
       "question": "Do I need an account to mix for free?",
-      "answer": "No. The mixer runs on the first screen with no sign-in and no payment — free mixing is counted as 10 exports a month. An account only exists once you buy a plan, and buying is the sign-in."
+      "answer": "No. The mixer runs on the first screen with no sign-in and no payment. An account only exists once you buy a plan, and buying is the sign-in."
     },
     {
       "question": "How do I cancel a subscription?",

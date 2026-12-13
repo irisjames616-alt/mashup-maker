@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import MashupTool from "./MashupTool";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { richText } from "@/lib/rich-text";
@@ -31,7 +32,23 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </div>
         <div className="mm-sections">
           {content.sections.map((section) => (
-            <section className="mm-section" key={section.id} id={section.id}>
+            <Fragment key={section.id}>
+            {section.id === "export-and-guide" && content.faq && content.faq.length > 0 && (
+              <section className="mm-section" id="faq">
+                <div className="container">
+                  <h2>FAQ</h2>
+                  <div className="mm-section-inner">
+                    {content.faq.map((qa) => (
+                      <details className="mm-faq-item" key={qa.question}>
+                        <summary>{qa.question}</summary>
+                        <p>{richText(qa.answer)}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+            <section className="mm-section" id={section.id}>
               <div className="container">
                 <h2>{section.title}</h2>
                 <div className="mm-section-inner">
@@ -91,22 +108,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </div>
               </div>
             </section>
+            </Fragment>
           ))}
-          {content.faq && content.faq.length > 0 && (
-            <section className="mm-section" id="faq">
-              <div className="container">
-                <h2>FAQ</h2>
-                <div className="mm-section-inner">
-                  {content.faq.map((qa) => (
-                    <details className="mm-faq-item" key={qa.question}>
-                      <summary>{qa.question}</summary>
-                      <p>{richText(qa.answer)}</p>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
           <section className="mm-closing">
             <div className="container">
               <p className="mm-closing-line">{content.description ?? content.h1}</p>

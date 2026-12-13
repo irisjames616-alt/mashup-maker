@@ -8,7 +8,7 @@ import { analyzeTrack } from "../../lib/audio/analyze";
 import { blendTracks } from "../../lib/audio/mix";
 import { encodeMp3 } from "../../lib/audio/mp3";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { LimitCard, OfferCard, offerIsShowable, type PaywallOffer } from "../Paywall";
+import { OfferCard, offerIsShowable, type PaywallOffer } from "../Paywall";
 import { track } from "../../lib/track";
 
 type Track = {
@@ -32,40 +32,8 @@ type Phase =
 const MAX_FILE_BYTES = 80 * 1024 * 1024;
 const MAX_LIMIT_LABEL = "80 MB";
 
-// The free plan's limits, from the pricing contract: 10 exports a month per
-// visitor (counted in this browser — free use needs no account) and a 3-minute
-// output (a longer song blends its first 3 minutes).
-const FREE_MASHUPS_PER_MONTH = 10;
-const FREE_TRACK_SECONDS = 180;
-
-function monthKey(): string {
-  const d = new Date();
-  return `mm-mashups-${d.getUTCFullYear()}-${d.getUTCMonth() + 1}`;
-}
-
-function readMonthCount(): number {
-  try {
-    const n = Number(window.localStorage.getItem(monthKey()));
-    return Number.isFinite(n) && n > 0 ? n : 0;
-  } catch {
-    return 0;
-  }
-}
-
-function trackOverLimit(track: Track | null): boolean {
-  return Boolean(track && track.buffer.duration > FREE_TRACK_SECONDS + 1);
-}
-
-/** The first 3 minutes of a track — what the free plan blends. */
-function freeClip(ctx: BaseAudioContext, buffer: AudioBuffer): AudioBuffer {
-  if (buffer.duration <= FREE_TRACK_SECONDS) return buffer;
-  const length = Math.floor(FREE_TRACK_SECONDS * buffer.sampleRate);
-  const clipped = ctx.createBuffer(Math.min(buffer.numberOfChannels, 2), length, buffer.sampleRate);
-  for (let ch = 0; ch < clipped.numberOfChannels; ch++) {
-    clipped.copyToChannel(buffer.getChannelData(ch).subarray(0, length), ch);
-  }
-  return clipped;
-}
+// Free mixing has no limits: the whole blend runs in the visitor's browser,
+// with no counting and no cap. Paid plans sell cloud renders only.
 
 export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [tracks, setTracks] = useState<Record<SlotId, Track | null>>({ a: null, b: null });
@@ -86,13 +54,6 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const [result, setResult] = useState<{ url: string; duration: number; peaks: number[] } | null>(null);
   const [plan, setPlan] = useState<"free" | "paid">("free");
   const [keysBound, setKeysBound] = useState(false);
-  const [mashupsThisMonth, setMashupsThisMonth] = useState(0);
-
-  // The monthly count lives in this browser (free use needs no account), so
-  // it is read after mount to keep the server and client render identical.
-  useEffect(() => {
-    setMashupsThisMonth(readMonthCount());
-  }, []);
 
   const context = useCallback(() => {
     if (!contextRef.current) {
@@ -207,8 +168,6 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
   const ready = Boolean(tracks.a && tracks.b);
   const touched = Boolean(tracks.a || tracks.b || failed.a || failed.b);
   const working = phase.kind === "working";
-  const overLimit = plan === "free" && (trackOverLimit(tracks.a) || trackOverLimit(tracks.b));
-  const monthlyLimitReached = plan === "free" && mashupsThisMonth >= FREE_MASHUPS_PER_MONTH;
 
   async function start() {
     const a = tracks.a;
@@ -219,7 +178,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
     setPosition(0);
     try {
       setPhase({ kind: "working", stage: "blend", progress: 0 });
-      const mixed = await blendTracks(freeClip(context(), a.buffer), freeClip(context(), b.buffer), a.bpm, b.bpm, (p) =>
+      const mixed = await blendTracks(a.buffer, b.buffer, a.bpm, b.bpm, (p) =>
         setPhase({ kind: "working", stage: "blend", progress: p }),
       );
       setPhase({ kind: "working", stage: "encode", progress: 0.7 });
@@ -233,13 +192,6 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
       });
       setPhase({ kind: "done" });
       track("task_complete", { operation: "browser-mashup", durationSec: Math.round(mixed.durationSec) });
-      if (plan === "free") {
-        const next = readMonthCount() + 1;
-        try {
-          window.localStorage.setItem(monthKey(), String(next));
-        } catch {}
-        setMashupsThisMonth(next);
-      }
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ block: "nearest" }));
     } catch {
       setPhase({ kind: "error", message: t.errorGeneric });
@@ -386,32 +338,6 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         </p>
       </div>
 
-      {/* The paywall cards sell cloud renders; while the payment keys are not
-          bound, nothing is on sale, so the offer cards stay silent. */}
-      {plan === "free" && keysBound && overLimit && (
-        <LimitCard
-          id="mm-limit-track-minutes"
-          offer={PRO_OFFER}
-          title={t.limitTitle}
-          limit={{ free: FREE_TRACK_SECONDS / 60, paid: 10, unit: "minute" }}
-          freeLabel={t.planFreeLabel}
-          paidLabel={t.planProLabel}
-          workaround={t.trackPromptBody}
-        />
-      )}
-      {plan === "free" && keysBound && monthlyLimitReached && !overLimit && (
-        <LimitCard
-          id="mm-limit-monthly"
-          offer={PRO_OFFER}
-          title={t.monthlyPromptTitle}
-          limit={{ free: FREE_MASHUPS_PER_MONTH, paid: 40, unit: "render" }}
-          freeLabel={t.planFreeLabel}
-          paidLabel={t.planProLabel}
-          workaround={t.monthlyPromptBody}
-        />
-      )}
-      {plan === "free" && keysBound && (overLimit || monthlyLimitReached) && <PaywallShown moment={overLimit ? "track-minutes" : "monthly-limit"} />}
-
       <div className="mm-action">
         <button
           type="button"
@@ -537,32 +463,6 @@ const ENTRY_OFFER: PaywallOffer = {
   terms: "One-time pack of 20 renders. No subscription.",
   href: "/api/pay/checkout?plan=pack-20",
 };
-
-const paywallShownCounts = new Map<string, number>();
-
-/** The limit moments' offer: Pro, the plan whose allowances the two cards
- * compare against (10-minute songs, 40 cloud renders a month). */
-const PRO_OFFER: PaywallOffer = {
-  id: "pro-entry",
-  tierId: "pro",
-  button: "Get Pro — $9/mo",
-  terms: "40 cloud renders a month, 10-minute songs, WAV downloads. Cancel anytime.",
-  href: "/api/pay/checkout?plan=pro",
-};
-
-/** Fires the paywall_shown event once per mount, with the count of how often
- * that moment has been triggered in this tab. */
-function PaywallShown({ moment }: { moment: string }) {
-  const firedRef = useRef(false);
-  useEffect(() => {
-    if (firedRef.current) return;
-    firedRef.current = true;
-    const count = (paywallShownCounts.get(moment) ?? 0) + 1;
-    paywallShownCounts.set(moment, count);
-    track("paywall_shown", { reason: moment, plan: "free", count });
-  }, [moment]);
-  return null;
-}
 
 function fmt(sec: number): string {
   const s = Math.max(0, Math.round(sec));
