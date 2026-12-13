@@ -1078,7 +1078,7 @@ body {
   color: var(--accent, #b0186b);
   text-decoration: underline;
   text-underline-offset: 5px;
-  padding: 8px 4px;
+  padding: 8px 0;
 }
 .mm-closing-link:hover {
   text-decoration-thickness: 2px;
