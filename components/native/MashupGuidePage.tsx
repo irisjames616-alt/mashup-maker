@@ -39,7 +39,25 @@ export default async function MashupGuidePage({
               </Link>
             </p>
           )}
-          {(c.sections ?? []).map((section) => (
+          {(() => {
+            let renderedFaq = false;
+            return (c.sections ?? []).map((section) => {
+            if (section.id === "faq" && c.faq && c.faq.length > 0 && !renderedFaq) {
+              renderedFaq = true;
+              return (
+                <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
+                  <h2 id={`doc-${section.id}`}>{section.title}</h2>
+                  {section.body && <p>{richText(section.body)}</p>}
+                  {c.faq.map((item) => (
+                    <details key={item.question} className="mm-faq-item">
+                      <summary>{item.question}</summary>
+                      <p>{richText(item.answer)}</p>
+                    </details>
+                  ))}
+                </section>
+              );
+            }
+            return (
             <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
               {section.body && <p>{richText(section.body)}</p>}
@@ -76,8 +94,10 @@ export default async function MashupGuidePage({
                 </dl>
               )}
             </section>
-          ))}
-          {c.faq && c.faq.length > 0 && (
+            );
+            });
+          })()}
+          {!(c.sections ?? []).some((s) => s.id === "faq") && c.faq && c.faq.length > 0 && (
             <section className="mm-doc-section" aria-labelledby="doc-faq">
               <h2 id="doc-faq">{t.questionsHeading}</h2>
               {c.faq.map((item) => (
