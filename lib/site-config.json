@@ -685,7 +685,7 @@
                 "children": [
                   {
                     "type": "prose",
-                    "source": "theory"
+                    "source": "beat-matching"
                   }
                 ]
               },
@@ -695,8 +695,8 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "the night bedroom-studio figure set beside the theory",
-                    "source": "theory",
+                    "variant": "the night bedroom-studio figure set beside the beat-matching prose",
+                    "source": "beat-matching",
                     "collapse": "stack"
                   }
                 ]
@@ -1237,12 +1237,12 @@
       "kind": "decorative",
       "role": "section-media",
       "route": "/what-is-a-mashup/",
-      "sectionId": "theory",
+      "sectionId": "beat-matching",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Set beside the theory prose as a tall figure, cropped to the desk-lit half of the frame so the page's evening mood carries without darkening the text"
+      "treatment": "Set beside the beat-matching prose as a tall figure, cropped to the desk-lit half of the frame so the page's evening mood carries without darkening the text"
     },
     {
       "path": "/images/bedroom-listener.png",
