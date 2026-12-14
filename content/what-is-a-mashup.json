@@ -36,36 +36,18 @@
       ]
     },
     {
-      "id": "theory",
-      "title": "How the pieces fit together",
-      "body": "Every mashup leans on the same small set of techniques. Understanding them is what separates a listenable mix from a wall of noise — and each one maps to a step in the [step-by-step guide](/how-to-mashup-two-songs/).",
-      "items": [
-        {
-          "title": "Beat matching and tempo sync",
-          "body": "Two songs at different speeds cannot share a timeline. Tempo sync stretches one track — usually a few percent, rarely more than about 8% before it audibly drags — until both drum patterns land on the same grid and the kicks hit together: what your ear reads as 'one song'. In a mashup, software does this rather than your hands."
-        },
-        {
-          "title": "Key detection and harmonic mixing",
-          "body": "Every song sits in a key, and some keys grind when they meet. Key detection names a track's key; harmonic mixing pairs songs close on the circle of fifths — the 8A-style code Mixed In Key popularised, now built into DJ.Studio and Moises — so the vocal's notes land on supporting chords. Songs a semitone apart come into line with a small pitch shift."
-        },
-        {
-          "title": "Structure and the dj transition",
-          "body": "A mashup is arranged, not just layered: most run 2 to 4 minutes, with a short intro, the vocal entrance as the drop, a middle section that swaps which song leads, then an outro. A crossfade, beat-cut or filter sweep hides the seam, and cutting vocals so each phrase ends on the beat matters as much as the fade."
-        },
-        {
-          "title": "Reading the audio waveform",
-          "body": "Editing software draws each track's loudness over time as a waveform: aligned peaks mean the beats line up, a tall block marks a chorus worth lifting, a quiet stretch marks a place to drop the beat or fade. BPM detection reads the same timing data, which is why tools can propose a sync before you touch anything."
-    }
-  ],
-  "table": {
-    "caption": "How far you can bend a song's tempo before it stops sounding like itself",
-    "columns": ["Tempo shift", "What you hear"],
-    "rows": [
-      { "cells": ["0–2%", "Imperceptible — vocals and instruments stay natural"] },
-      { "cells": ["3–8%", "Workable; on longer tracks the timing starts to drag"] },
-      { "cells": ["Over 8%", "Audible warble — pick a different vocal instead of stretching further"] }
-    ]
-  },
+      "id": "beat-matching",
+      "title": "Beat matching and tempo sync",
+      "body": "Two songs at different speeds cannot share a timeline. Tempo sync stretches one track — usually a few percent, rarely more than about 8% before it audibly drags — until both drum patterns land on the same grid and the kicks hit together: what your ear reads as 'one song'. In a mashup, software does this rather than your hands.",
+      "table": {
+        "caption": "How far you can bend a song's tempo before it stops sounding like itself",
+        "columns": ["Tempo shift", "What you hear"],
+        "rows": [
+          { "cells": ["0–2%", "Imperceptible — vocals and instruments stay natural"] },
+          { "cells": ["3–8%", "Workable; on longer tracks the timing starts to drag"] },
+          { "cells": ["Over 8%", "Audible warble — pick a different vocal instead of stretching further"] }
+        ]
+      },
       "image": {
         "src": "/images/hero-studio.png",
         "alt": "A man working on music at a desk in a dim bedroom at night",
@@ -74,9 +56,19 @@
       }
     },
     {
+      "id": "key-matching",
+      "title": "Key detection and harmonic mixing",
+      "body": "Every song sits in a key, and some keys grind when they meet. Key detection names a track's key; harmonic mixing pairs songs close on the circle of fifths — the 8A-style code Mixed In Key popularised, now built into DJ.Studio and Moises — so the vocal's notes land on supporting chords. Songs a semitone apart come into line with a small pitch shift."
+    },
+    {
       "id": "faq",
       "title": "Mashup questions, answered",
-      "body": "The four questions beginners ask most, from the difference a remixer will argue about to how to get your first file. Each links onward where the full answer lives."
+      "body": "The three questions beginners ask most, from the difference a remixer will argue about to which songs fit. Each links onward where the full answer lives."
+    },
+    {
+      "id": "try-the-tool",
+      "title": "Try a mashup in the browser tool",
+      "body": "After reading, head to the [mashup maker on the homepage](/): pick two songs, and it detects each track's BPM and musical key automatically, aligns them, and exports your mashup straight from the browser."
     }
   ],
   "faq": [
@@ -86,15 +78,11 @@
     },
     {
       "question": "Are mashups legal to make and share?",
-      "answer": "Both songs in a mashup are usually protected by copyright, so distributing one without permission from the rights holders is not automatically covered by fair use — it depends on purpose, amount used and market effect, as the [U.S. Copyright Office Fair Use Index](https://www.copyright.gov/fair-use/) explains. Making a mashup for private listening is one thing; publishing it on monetised channels is another. Our [copyright and fair use page](/mashup-copyright-fair-use/) walks through the practical line."
+      "answer": "Both songs in a mashup are usually protected by copyright; whether publishing yours is fair use depends on purpose, amount and market effect — the [copyright and fair use page](/mashup-copyright-fair-use/) walks the practical line."
     },
     {
       "question": "Which songs make a good mashup pair?",
-      "answer": "Pairs that share a tempo range or sit in related keys need the least correction, so look for songs within a few BPM of each other first. A busy, rhythmic vocal loves a sparse, chord-driven instrumental; two dense arrangements fight for the same space. The best pairs also contrast in mood — a rap verse over a pop chorus beat is the classic move. More pairing heuristics live on our [mashup tips page](/mashup-tips/)."
-    },
-    {
-      "question": "How do I actually make one?",
-      "answer": "Pick two audio files you have the rights to use, upload both into [Mashup Maker](/), and the tool reads each track's BPM and musical key in your browser, aligns them, and gives you the blended track to export. Nothing is installed and your files are not uploaded to a server. If you want the full walkthrough first, the [how-to guide](/how-to-mashup-two-songs/) covers every step with a worked example."
+      "answer": "Look for two songs within a few BPM of each other in related keys, one busy vocal over a sparse instrumental — the [how-to guide](/how-to-mashup-two-songs/) shows how to pick a pair that fits."
     }
   ],
   "schema": {
