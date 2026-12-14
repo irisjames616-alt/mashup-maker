@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig, type Route } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { richText } from "@/lib/rich-text";
+import GuideTable from "./GuideTable";
 import Link from "next/link";
 
 // Technique guide page: same family as MashupGuidePage (same header, footer,

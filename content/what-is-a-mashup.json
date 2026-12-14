@@ -42,21 +42,30 @@
       "items": [
         {
           "title": "Beat matching and tempo sync",
-          "body": "Two songs at different speeds cannot share a timeline. Tempo sync stretches or compresses one track — usually by a few percent, rarely more than about 8% without the song audibly dragging — until both drum patterns land on the same grid. Once the grid matches, the kick drum of one song hits at the same moment as the other's, which is what your ear reads as 'one song'. Beat matching is the oldest DJ skill in the book, and in a mashup it is done with software rather than by hand."
+          "body": "Two songs at different speeds cannot share a timeline. Tempo sync stretches one track — usually a few percent, rarely more than about 8% before it audibly drags — until both drum patterns land on the same grid and the kicks hit together: what your ear reads as 'one song'. In a mashup, software does this rather than your hands."
         },
         {
           "title": "Key detection and harmonic mixing",
-          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key; harmonic mixing then pairs songs whose keys are close on the circle of fifths, so the vocal's notes land on chords that support them. Mixed In Key popularised writing this as a number-plus-letter code (for example 8A), and DJ.Studio and Moises both build key detection into their workflow today. If two songs are a semitone or two apart, a small pitch shift can bring them into line without changing the melody."
+          "body": "Every song sits in a key, and some keys grind when they meet. Key detection names a track's key; harmonic mixing pairs songs close on the circle of fifths — the 8A-style code Mixed In Key popularised, now built into DJ.Studio and Moises — so the vocal's notes land on supporting chords. Songs a semitone apart come into line with a small pitch shift."
         },
         {
           "title": "Structure and the dj transition",
-          "body": "A mashup is arranged, not just layered. Most run 2 to 4 minutes and follow the pop shape: a short intro on one instrumental, the vocal entrance as the drop, a middle section that swaps which song leads, and an outro. The dj transition between sections is where amateur mixes fall apart — a well-placed crossfade, a beat-cut, or a quick filter sweep hides the seam. Cutting vocals so each phrase ends on the beat matters as much as the fade itself."
+          "body": "A mashup is arranged, not just layered: most run 2 to 4 minutes, with a short intro, the vocal entrance as the drop, a middle section that swaps which song leads, then an outro. A crossfade, beat-cut or filter sweep hides the seam, and cutting vocals so each phrase ends on the beat matters as much as the fade."
         },
         {
           "title": "Reading the audio waveform",
-          "body": "Editing software shows each track as an audio waveform, the drawn shape of its loudness over time. The waveform is where you work: aligned peaks mean the beats line up, a tall block marks a chorus worth lifting, and a quiet stretch marks a natural place to drop the beat or fade. BPM detection reads that same timing data automatically, which is why modern tools can propose a sync before you touch anything."
-        }
-      ],
+          "body": "Editing software draws each track's loudness over time as a waveform: aligned peaks mean the beats line up, a tall block marks a chorus worth lifting, a quiet stretch marks a place to drop the beat or fade. BPM detection reads the same timing data, which is why tools can propose a sync before you touch anything."
+    }
+  ],
+  "table": {
+    "caption": "How far you can bend a song's tempo before it stops sounding like itself",
+    "columns": ["Tempo shift", "What you hear"],
+    "rows": [
+      { "cells": ["0–2%", "Imperceptible — vocals and instruments stay natural"] },
+      { "cells": ["3–8%", "Workable; on longer tracks the timing starts to drag"] },
+      { "cells": ["Over 8%", "Audible warble — pick a different vocal instead of stretching further"] }
+    ]
+  },
       "image": {
         "src": "/images/hero-studio.png",
         "alt": "A man working on music at a desk in a dim bedroom at night",

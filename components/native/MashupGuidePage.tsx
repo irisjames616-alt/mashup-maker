@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig, type Route } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { richText } from "@/lib/rich-text";
+import GuideTable from "./GuideTable";
 import Link from "next/link";
 
 // Guide page: same family as DocPage (reading column, sections, FAQ as
@@ -42,6 +43,7 @@ export default async function MashupGuidePage({
             <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
               {section.body && <p>{richText(section.body)}</p>}
+              {section.table && <GuideTable table={section.table} />}
               {section.steps && (
                 <ol className="mm-doc-steps">
                   {section.steps.map((step) => (
