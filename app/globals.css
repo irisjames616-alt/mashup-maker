@@ -280,7 +280,7 @@ body {
   padding-inline: 24px;
 }
 .mm-hero {
-  padding: 56px 0 32px;
+  padding: 36px 0 24px;
 }
 .mm-hero h1 {
   font-family: var(--font-display), sans-serif;
@@ -306,7 +306,7 @@ body {
 
 /* Tool band */
 .mm-toolband {
-  padding: 0 0 56px;
+  padding: 0 0 40px;
 }
 .mm-tool {
   background: var(--surface);
@@ -589,7 +589,7 @@ body {
 .mm-sections {
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: 56px;
 }
 .mm-section { display: block; }
 .mm-section > .container {
@@ -601,14 +601,11 @@ body {
 .mm-section-inner {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px 32px;
   align-items: start;
 }
-/* A single child (body or FAQ list) reads full width; with two children the
-   short text leads in the narrow column and the visual (table, list, figure)
-   gets the wide one — no empty column beside either. */
-.mm-section-inner > :only-child { grid-column: 1 / -1; }
+.mm-section-inner > :only-child,
 .mm-section-inner > details { grid-column: 1 / -1; }
 .mm-section h2 {
   grid-column: 1 / -1;
@@ -622,21 +619,6 @@ body {
 .mm-section-body { font-size: 16px; line-height: 1.6; color: var(--text-quiet); }
 .mm-section-body > p { margin: 0 0 14px; max-width: var(--mm-measure); }
 .mm-section-body > :last-child { margin-bottom: 0; }
-.mm-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.mm-points li {
-  padding-left: 22px;
-  position: relative;
-  color: var(--text);
-  max-width: var(--mm-measure);
-}
-.mm-points li::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 0.55em;
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-}
 .mm-steps-list { margin: 0; padding: 0 0 0 20px; color: var(--text-quiet); display: flex; flex-direction: column; gap: 8px; }
 .mm-steps-list li { padding-left: 6px; }
 .mm-table-wrap { overflow-x: auto; }
@@ -691,7 +673,7 @@ body {
 .mm-closing {
   max-width: var(--mm-content);
   margin: 0 auto;
-  padding: 8px 24px 88px;
+  padding: 8px 24px 64px;
 }
 .mm-closing-line {
   background: var(--surface);
@@ -1077,7 +1059,7 @@ body {
 }
 .mm-hero-intro {
   max-width: 64ch;
-  margin: 0 0 56px;
+  margin: 0 0 40px;
   font-size: 16px;
   line-height: 1.55;
   color: var(--text-muted, #4a5450);

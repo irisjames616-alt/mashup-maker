@@ -36,6 +36,10 @@
         {
           "title": "An MP3 you can use",
           "body": "Export the finished mashup as an MP3 straight to your device."
+        },
+        {
+          "title": "A warning, not a guess",
+          "body": "When a tempo or key reading is uncertain, the tool says so instead of guessing silently — you decide whether to go on. The [how-to guide](/how-to-mashup-two-songs/) explains what the numbers mean."
         }
       ]
     },
@@ -59,72 +63,9 @@
       ]
     },
     {
-      "id": "detection",
-      "title": "What the tool does for you: BPM and key detection",
-      "body": "The analysis runs the moment a song lands in a deck, and every number is shown beside the track — you never set a tempo or key by hand.",
-      "table": {
-        "caption": "What the tool reads from each song, and what it does with it",
-        "columns": [
-          "What is detected",
-          "How",
-          "What the tool does with it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Tempo (BPM)",
-              "Beat tracking on the audio itself",
-              "Stretches the second song to the first one's tempo so the beats land together"
-            ]
-          },
-          {
-            "cells": [
-              "Musical key",
-              "Pitch detection, shown as a key name and Camelot code",
-              "Shows both keys so you can see how well the songs sit together"
-            ]
-          },
-          {
-            "cells": [
-              "Detection confidence",
-              "A plain-language note when the reading is uncertain",
-              "Warns you rather than guessing silently — you decide whether to go on"
-            ]
-          }
-        ]
-      }
-    },
-    {
       "id": "free-and-fair-use",
       "title": "Free, no sign-up, no upload — and where the line sits",
-      "body": "Mixing here costs nothing because your browser does the work: the standard web audio technology that [MDN documents](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) runs on your device, not on our servers. That is also the boundary — this mashup maker online does the mixing in your tab, and it does not store, upload or publish anything for you. A mashup built from commercial songs raises copyright questions of its own, and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/fair-index.html) is a plain-language place to start before you publish one.",
-      "table": {
-        "caption": "What free means here, and where the line sits",
-        "columns": [
-          "What it is",
-          "What it means for you"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free, no sign-up",
-              "The mixer runs on the first screen with no account and nothing to buy — your browser does the work"
-            ]
-          },
-          {
-            "cells": [
-              "Nothing is uploaded",
-              "Your songs are read in the tab and never sent anywhere — there is no server copy of your audio"
-            ]
-          },
-          {
-            "cells": [
-              "Publish with care",
-              "A mashup of commercial songs raises copyright questions — read the [copyright and fair use guide](/mashup-copyright-fair-use/) before you post one"
-            ]
-          }
-        ]
-      }
+      "body": "Mixing here costs nothing because your browser does the work: the standard web audio technology that [MDN documents](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) runs on your device, not on our servers. That is also the boundary — this mashup maker online does the mixing in your tab, and it does not store, upload or publish anything for you. A mashup built from commercial songs raises copyright questions of its own: read the [copyright and fair use guide](/mashup-copyright-fair-use/) and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/fair-index.html) before you publish one."
     },
     {
       "id": "export-and-guide",
