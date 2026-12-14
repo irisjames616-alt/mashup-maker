@@ -60,7 +60,16 @@
           "title": "Export the MP3",
           "body": "Download the finished mix and keep it, post it, or play it at the party you built it for."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What happens at each step",
+        "columns": ["Step", "What the tool does", "What you see"],
+        "rows": [
+          { "cells": ["1. Add your two songs", "Reads both files on your device", "Two decks fill in, ready to play"] },
+          { "cells": ["2. Let the tool blend them", "Detects each track's BPM and key, lines up the tempos and crossfades on the beat", "Tempo and key numbers beside each deck, plus a preview you can listen to"] },
+          { "cells": ["3. Export the MP3", "Encodes the finished mix locally", "A download that saves straight to your device"] }
+        ]
+      }
     },
     {
       "id": "free-and-fair-use",
@@ -70,7 +79,16 @@
     {
       "id": "export-and-guide",
       "title": "Export your MP3, then learn how to pick songs",
-      "body": "The download gives you a standard MP3 file that plays anywhere music does. When you want your next mix to fit better, the [how to mashup two songs](/how-to-mashup-two-songs/) guide walks through picking the pair — tempo gaps, keys and which song should lead — so the tool starts from two songs that already get along."
+      "body": "The download gives you a standard MP3 file that plays anywhere music does. When you want your next mix to fit better, the [how to mashup two songs](/how-to-mashup-two-songs/) guide walks through picking the pair — tempo gaps, keys and which song should lead — so the tool starts from two songs that already get along.",
+      "table": {
+        "caption": "What the MP3 export hands you",
+        "columns": ["What you get", "What it means"],
+        "rows": [
+          { "cells": ["A standard MP3 file", "Plays anywhere music does — phone, laptop, DJ software"] },
+          { "cells": ["Exactly what you previewed", "The mix you listened to before exporting is what downloads"] },
+          { "cells": ["A file that stays yours", "It is kept on your device — nothing is stored or published for you"] }
+        ]
+      }
     }
   ],
   "faq": [
