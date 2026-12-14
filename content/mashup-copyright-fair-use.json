@@ -85,6 +85,142 @@
           "body": "Splitting a song into parts does not escape copyright: the vocal and the instrumental are both protected recordings. Isolating a vocal for your mix is still using a substantial, recognizable portion of someone else's work. Acapellas sold as royalty-free, or vocals you record yourself, are the versions that carry no risk when you publish the result."
         }
       ]
+    },
+    {
+      "id": "flagged-uses",
+      "title": "Which uses get you in trouble first: public posting and commercial use",
+      "body": "The fastest way to run into mashup copyright trouble is to publish. A mix that never leaves your headphones asks nothing of the rights holders; the moment you post it publicly — or attach money to it — automated systems and rights holders have a reason to act. Most producers who ask \"can I upload mashups to YouTube?\" get their answer from Content ID rather than from a judge, and Content ID answers within minutes.",
+      "items": [
+        {
+          "title": "Public upload to YouTube, SoundCloud or TikTok",
+          "body": "The reference databases scan every upload. A recognizable blend of two commercial recordings usually matches both sides, so the video is claimed, muted, blocked in some regions or removed on request — sometimes all in the first hour."
+        },
+        {
+          "title": "Anything commercial",
+          "body": "Ads on the video, a paywall, a Bandcamp page, a DJ set you charge for: each one strengthens the rights holder's claim and gives them a concrete number to demand. Commercial use is the version of a mashup copyright dispute that almost never settles in your favor."
+        },
+        {
+          "title": "Private files and offline sets",
+          "body": "A mix exported to your own device and played at a closed event or in your bedroom does not trigger Content ID, because nothing was uploaded to scan. This is also the safest space to learn the craft before you decide what to publish."
+        }
+      ]
+    },
+    {
+      "id": "why-not-fair-use",
+      "title": "Why most mashups don't qualify as fair use",
+      "body": "\"Is it legal to make a mashup?\" and \"are mashups legal?\" get different answers depending on where the mix stops. Making one on your own machine for private listening is legal in most places. Publishing one built from two commercial songs usually is not, and the reason is the shape of a mashup itself: it takes large, recognizable portions of two creative works, it rarely comments on either of them, and it competes for the same listeners. Every one of the four factors above leans the wrong way at once. That is why \"mashup fair use\" is a defense producers hope never to need: courts have protected parody and commentary, but a seamless danceable blend whose whole point is that both songs sound good together is the textbook case the doctrine does not cover."
+    },
+    {
+      "id": "transformative-uses",
+      "title": "When transformative use holds up: commentary, parody and teaching",
+      "body": "Fair use music remix arguments do win in court, but only when the new work does something the originals do not. The cases the U.S. Copyright Office's Fair Use Index lists share one feature: the second work transforms the first — it comments on it, mocks it, or puts it in a new context — instead of repackaging it for the same listening experience.",
+      "items": [
+        {
+          "title": "Commentary and criticism",
+          "body": "A mix built to make a point about either song — its production, its lyrics, what it says about its moment — adds expression the originals lack. The stronger and more specific the comment, the better the argument reads."
+        },
+        {
+          "title": "Parody",
+          "body": "Courts have repeatedly protected works that ridicule the original. A parody mashup that plays one song's vocal against the other to comic effect has a real fair-use history behind it; an affectionate blend that just sounds nice does not."
+        },
+        {
+          "title": "Teaching and analysis",
+          "body": "Playing short excerpts in a lesson, a video essay or a production breakdown, with the discussion doing most of the work, weighs far better than publishing the full blend as a track. The narrower the excerpt and the clearer the teaching purpose, the safer the ground."
+        }
+      ]
+    },
+    {
+      "id": "platform-handling",
+      "title": "How YouTube and other platforms handle mashups: takedowns, muting and revenue shifting",
+      "body": "You rarely meet a judge; you meet an automated system. Platforms do not evaluate whether your mix is fair use — they ask whether the rights holder objects, and the rights holder's tools decide what happens next.",
+      "items": [
+        {
+          "title": "YouTube: Content ID claims",
+          "body": "A claim redirects the video's ad revenue to the claimant, blocks it in some countries, or mutes the claimed portion. Three strikes against the channel in 90 days can end it. A disputed claim can be escalated, but for a hobby mix the dispute usually ends where it started."
+        },
+        {
+          "title": "SoundCloud and TikTok: takedowns and limits",
+          "body": "Both scan uploads against reference catalogs and remove or block matching tracks under their own terms. SoundCloud additionally restricts monetization on claimed material."
+        },
+        {
+          "title": "Spotify and stores: distribution refusal",
+          "body": "Distributors that push tracks to Spotify ask you to warrant you hold the rights. A mashup of commercial songs fails that warranty, so the release is refused — and if one slips through, a rights-holder notice pulls it and can cost you the account."
+        }
+      ]
+    },
+    {
+      "id": "pre-publish-checklist",
+      "title": "A pre-publish checklist: licenses, credit and alternative material",
+      "body": "\"Do I need permission to make a mashup?\" Not to make it — the mixing itself on your own device raises no issue. You need permission to publish it. Run this list before any upload, and if any answer is no, decide what you will do about it rather than hoping the scan misses you.",
+      "steps": [
+        {
+          "title": "Name the source of every sound",
+          "body": "Both songs, both masters and both compositions. If either side is royalty-free or your own recording, note which license it carries and what that license permits."
+        },
+        {
+          "title": "Decide the use: private or public, free or paid",
+          "body": "Publishing commercially needs sync and master licenses you almost certainly do not have. A non-commercial public upload is lower-risk but still infringement if the rights holder objects."
+        },
+        {
+          "title": "Credit both artists clearly",
+          "body": "Credit prevents an impersonation claim and is good practice, but it is not a license — it changes nothing about the underlying rights."
+        },
+        {
+          "title": "Prepare the alternative version",
+          "body": "Keep a second mix built from royalty-free or self-recorded material ready, so a takedown costs you the post, not the work."
+        },
+        {
+          "title": "Be ready to take it down",
+          "body": "When the rights holder asks, remove the mix without arguing. Fighting a takedown to test mashup copyright doctrine in public is rarely worth the strikes it can cost."
+        }
+      ]
+    },
+    {
+      "id": "local-vs-upload",
+      "title": "Mixing locally vs uploading: what a tool that never touches a server means",
+      "body": "Where your mix exists matters as much as what it contains. Mashup Maker runs entirely in your browser: you drop two audio files in, it reads BPM and key locally, blends them and exports an MP3 to your own device — nothing is uploaded to any server at any step, and no account is needed. That means the private, risk-free space this page keeps describing is the tool's normal mode: the mix you make is a file on your machine, not a post on a platform. The copyright question starts at the next step you take, when you choose to publish that file. So the workflow this page recommends is exactly the tool's: practice and iterate locally on the [mashup maker on the homepage](/), and treat publishing — not mixing — as the decision this whole guide is about."
+    },
+    {
+      "id": "getting-licenses",
+      "title": "Want to publish legally: three routes to mashup licensing",
+      "body": "If the plan is a public, monetized release, mashup licensing is the honest route, and it has three doors. All of them cost money or effort — none of them is a loophole — but each one ends with a mix you can promote without watching your inbox.",
+      "steps": [
+        {
+          "title": "License both sides",
+          "body": "Clear the composition right from the publisher (or a sync-licensing service) and the master right from the label that owns the recording. Two songs means two of each negotiation; this is the route professional mashup artists take, and it is why official mashups are rare."
+        },
+        {
+          "title": "Build from licensed or royalty-free material",
+          "body": "Source stems and tracks under licenses that permit derivative works and commercial use — CC0, CC BY with credit, or paid sample-pack licenses — plus your own recordings. The mixing skills are identical; the paperwork is done before you start."
+        },
+        {
+          "title": "Ask directly",
+          "body": "Independent artists and small labels often say yes to a credit and a link. A written permission from the actual rights holder is a real license for exactly what it grants. Major-label hits are the case this almost never works for."
+        }
+      ]
+    },
+    {
+      "id": "copyright-quick-answers",
+      "title": "Copyright quick answers",
+      "body": "The short versions of the questions above, to check yourself against before you publish.",
+      "items": [
+        {
+          "title": "Are mashups legal?",
+          "body": "Making one for yourself, yes. Publishing a blend of two commercial songs without permission, usually not — it is a derivative work of both, and fair use rarely covers it."
+        },
+        {
+          "title": "Do I need permission to make a mashup?",
+          "body": "Not to make it privately on your own device. You need permission from both rights holders — composition and master, for both songs — to publish, sell or monetize it."
+        },
+        {
+          "title": "Can I upload mashups to YouTube?",
+          "body": "You can, and Content ID will likely claim, mute, region-block or remove it. Non-commercial uploads with clear credit last longer; monetized ones are the first to go."
+        },
+        {
+          "title": "Is a mashup fair use?",
+          "body": "Almost never on its own. Fair use holds when the mix transforms the originals through commentary, parody or teaching; a seamless blend meant to be enjoyed as music does not."
+        }
+      ]
     }
   ],
   "schema": {
