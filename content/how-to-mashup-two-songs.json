@@ -1,197 +1,366 @@
 {
-  "title": "How to Mashup Two Songs: Step-by-Step Guide | Mashup Maker",
-  "description": "Learn how to mashup two songs: pick tracks that fit, match tempo and key, build a clean crossfade and export an MP3. Then run your own mix in the free browser tool.",
-  "h1": "How to Mashup Two Songs",
-  "heroText": "A mashup takes two songs, a tempo match and a key check. This guide walks the whole job step by step, and every step runs in the [free browser tool](/) — no account, no upload.",
-  "ctas": [
-    {
-      "label": "Make a mashup",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Read mashup tips",
-      "href": "/mashup-tips/",
-      "primary": false
-    }
-  ],
-  "sections": [
-    {
-      "id": "answer",
-      "title": "The short answer",
-      "body": "How do you mashup two songs? Pick two tracks that fit in tempo and key, decide which one carries the beat, let the tool align them, place the crossfade on a steady beat, and export the MP3 — five steps, all run in [the free browser tool](/): nothing is uploaded, the mixing happens on your own device."
-    },
-    {
-      "id": "picking-songs",
-      "title": "Pick two songs that can meet",
-      "body": "Most mashups fail before any software is opened: the two songs never had a chance to fit. Choose with three checks.",
-      "items": [
-        {
-          "title": "Tempo within about ten percent",
-          "body": "A song at 100 BPM and one at 110 BPM stretch well; 100 and 140 do not. Tap along to check a tempo yourself, or let the tool detect it."
-        },
-        {
-          "title": "Keys that sit together",
-          "body": "Songs in the same key, or in neighbouring keys, blend smoothly. When the keys clash, the mix sounds sour even when the beats are perfect."
-        },
-        {
-          "title": "Room in the arrangement",
-          "body": "A track with long instrumental passages gives the other song space. Two walls of vocals fight for the same air."
-        },
-        {
-          "title": "A shared job for each song",
-          "body": "Decide up front which song carries the beat and which carries the melody. Swapping roles halfway is how good mashups go muddy."
-        }
-      ]
-    },
-    {
-      "id": "keys-close",
-      "title": "Keys that sit close (and what counts as close)",
-      "body": "Key matching for mashups comes down to one question: when both songs play at once, do their notes agree or fight? Songs that go well together usually sit in the same key, in a relative key (C major and A minor share all seven notes), or one step away on the circle of fifths — a neighbour with one more or one fewer sharp or flat. On the wheel-based key notation many DJs use, that is the same number with 8A next to 9A. Those pairs are compatible songs for a mashup: the chords of one land on the chords of the other and nothing sounds sour. Two keys four or five steps apart, by contrast, clash on nearly every note the songs share, which is why the beat can be perfect and the mix still hurts to hear."
-    },
-    {
-      "id": "tempo-range",
-      "title": "Tempo: how many BPM apart is too much",
-      "body": "The bpm difference two songs can carry is smaller than most beginners expect. A gap of about eight to ten percent stretches well: a song at 100 BPM and one at 110 BPM still sound natural when one is nudged onto the other's grid. Beyond roughly fifteen percent the stretch starts to drag or race — the drums lose their snap and the vocals sag. Two escape hatches exist. Halving or doubling one tempo (a 140 BPM track read as 70 BPM) makes a huge gap usable when the rhythms genuinely line up. And a quiet bridge or intro forgives a tempo change that a full chorus would not. When in doubt, trust your ears over the raw numbers: tap along to both songs and listen for which one you would actually slow down."
-    },
-    {
-      "id": "energy-era",
-      "title": "Energy and era: why feel matters more than numbers",
-      "body": "Numbers say two tracks fit; feel decides whether anyone wants to hear it. A 2008 synth-pop song and a 2022 drill beat can agree on key and tempo and still refuse to meet — the drums swing differently, the vocals sit at different loudness, and the production eras announce themselves. Songs that go well together tend to come from the same decade or the same corner of the mood map: both laid-back, both aggressive, both built for dancing. Energy is the other half of the check. A whisper-quiet verse under a festival drop buries the quiet song; pairing similar energy levels means neither track has to be crushed to fit. Scan each candidate song for its busiest and calmest section and match those to each other, not just the averages."
-    },
-    {
-      "id": "tool-reads",
-      "title": "Let the tool read both tracks for you",
-      "body": "You do not have to do this arithmetic by hand. Drop two tracks into [the mashup maker on the homepage](/) and the tool reads both BPM and key automatically, shows the numbers for each song, and does the tempo-matched blend for you — one track is aligned onto the other's grid while the keys are checked side by side. What used to take a DJ's ear and a beatgrid editor takes a few seconds of listening on your own device, with nothing uploaded anywhere. Use the tool's readout as the fast version of checks one and two above, then spend your judgement where it actually pays off: on energy, era and arrangement."
-    },
-    {
-      "id": "swap-carries",
-      "title": "When a pair almost works: swap which song carries",
-      "body": "Nearly-fit pairs are worth a second pass before you abandon them. The most common fix is to swap which song carries: if the two tracks clash when song A holds the beat and song B holds the melody, try it the other way round. The drums of one song fight the drums of the other far more than either fights a melody line, so putting the busier rhythm on the bottom and letting the other song's vocal float on top often turns a muddy blend into a clean one. Second fix: change the section, not the song — a clash that fills a chorus may vanish in an instrumental verse, because fewer shared notes are sounding at once. If both swaps still sound sour, the keys themselves are the problem, and that pairing belongs on the shelf."
-    },
-    {
-      "id": "steps",
-      "title": "Mashup two songs, step by step",
-      "body": "Each step below runs in the tool, and the tool does the parts that used to need DJ software.",
-      "steps": [
-        {
-          "title": "Load the two files",
-          "body": "Open [the mashup maker](/) and add the two audio files straight from your device. Nothing is uploaded — the mixing runs in your browser — so the tracks load as fast as your disk reads them. Grab the cleanest copies you have: the tool matches beats, not background hiss, and a mashup can only sound as clean as its sources. An MP3 next to a WAV is fine; both load and both mix."
-        },
-        {
-          "title": "Check the detected tempo and key",
-          "body": "The tool reads each track's BPM (beats per minute) and musical key from the sound itself and shows both. Note the numbers before you commit. If the tempos sit far apart, imagine the faster song slowed to the slower one's tempo: if that version would sound draggy, the pairing needs a rethink. Changing songs now costs a minute; discovering it after the mix costs the whole session."
-        },
-        {
-          "title": "Decide which song leads",
-          "body": "Give one track the rhythm role and the other the melody role. In practice, the busier drum pattern keeps the beat while the song with the hook you actually love sits on top. Decide before you blend — a mashup with two leaders sounds like an argument, and the listener hears it within seconds. If neither song clearly leads, preview both arrangements and keep the one that sounds intentional."
-        },
-        {
-          "title": "Plan the structure",
-          "body": "A mashup does not need both songs from start to finish. A verse from one song, a chorus from the other, and a short instrumental loop from either one underneath is a complete piece. Sketch the order: intro, first blend, main section, outro. Short is normal — a verse, a chorus and a loop make a finished track, and nobody asks for the missing third verse."
-        },
-        {
-          "title": "Build the crossfade",
-          "body": "Let the tool line up the beats, then place the join where both songs are rhythmically steady: the end of a verse, not the middle of a sentence. Preview the blend and move the crossfade earlier or later until the handover feels like a DJ transition. A join that lands on a downbeat hides itself. A join that lands on a vocal syllable announces itself every time, no matter how well the keys match."
-        },
-        {
-          "title": "Export and listen twice",
-          "body": "Download the finished mashup as an MP3 and listen to it twice before you share it. First on headphones, where the seams between the songs show themselves. Then on whatever your audience will actually use — usually a phone speaker, which forgives more than you expect. Fix what the headphones found, export again, and the track is ready."
-        }
-      ],
-      "image": {
-        "src": "/images/dj-controller-hands.png",
-        "alt": "A hand moving a fader on a small mixing controller",
-        "credit": "Anna Pou via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-using-a-music-mixer-8132710/"
-      }
-    },
-    {
-      "id": "export-and-share",
-      "title": "Export, share, and mind the rights",
-      "body": "The export is an MP3 file saved to your device, ready for any platform that accepts audio. What needs care is the publishing side, not the mixing.",
-      "items": [
-        {
-          "title": "The file is yours",
-          "body": "It was made on your device from your files, and no account or watermark attaches to it."
-        },
-        {
-          "title": "Publishing a mashup publicly",
-          "body": "A mashup built from commercial songs can raise copyright questions when you post it publicly. The plain-language starting point is the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/), and our [copyright and fair use guide](/mashup-copyright-fair-use/) walks through the mashup-specific points."
-        },
-        {
-          "title": "Private use",
-          "body": "Playing a mashup at home, in the car, or at a private party raises none of the publishing questions. Mix freely."
-        }
-      ]
-    },
-    {
-      "id": "faq",
-      "title": "Questions people ask",
-      "body": "One question belongs with rights rather than mixing: whether you may publish the mashup you make. The [copyright and fair use guide](/mashup-copyright-fair-use/) answers it in plain language.",
-      "items": [
-        {
-          "title": "What happens if the two songs have different keys?",
-          "body": "The tool detects and shows each song's key, and it matches the beats regardless. The keys themselves are not forced together — if the pair sounds sour, that is the keys clashing, and the fix is a different pairing or a different section of each song."
-        }
-      ]
-    },
-    {
-      "id": "start",
-      "title": "Your turn",
-      "body": "The guide is six steps, and the tool runs most of them for you: it detects each song's BPM and musical key automatically, checks that the two tracks' keys sit together before you blend, aligns the beats, and exports the finished MP3 in your browser. [Open the free mashup maker](/) and load your two songs."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://site.example/how-to-mashup-two-songs/#article",
-        "headline": "How to Mashup Two Songs: Step-by-Step Guide",
-        "description": "A step-by-step guide to mashing up two songs: choosing tracks, matching tempo and key, building the crossfade and exporting an MP3.",
-        "author": {
-          "@type": "Organization",
-          "name": "Mashup Maker"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Mashup Maker",
-          "@id": "https://site.example/#org"
-        },
-        "mainEntityOfPage": "https://site.example/how-to-mashup-two-songs/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://site.example/how-to-mashup-two-songs/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Mashup Maker",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "How to Mashup Two Songs"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/how-to-mashup-two-songs/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What happens if the two songs have different keys?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The tool detects and shows each song's key, and it matches the beats regardless. The keys themselves are not forced together — if the pair sounds sour, that is the keys clashing, and the fix is a different pairing or a different section of each song."
-            }
-          }
-        ]
-      }
-    ]
+ "title": "How to Mashup Two Songs: Step-by-Step Guide | Mashup Maker",
+ "description": "Learn how to mashup two songs: pick tracks that fit, match tempo and key, build a clean crossfade and export an MP3. Then run your own mix in the free browser tool.",
+ "h1": "How to Mashup Two Songs",
+ "heroText": "A mashup takes two songs, a tempo match and a key check. This guide walks the whole job step by step, and every step runs in the [free browser tool](/) — no account, no upload.",
+ "ctas": [
+  {
+   "label": "Make a mashup",
+   "href": "/",
+   "primary": true
+  },
+  {
+   "label": "Read mashup tips",
+   "href": "/mashup-tips/",
+   "primary": false
   }
+ ],
+ "sections": [
+  {
+   "id": "answer",
+   "title": "The short answer",
+   "body": "How do you mashup two songs? Pick two tracks that fit in tempo and key, decide which one carries the beat, let the tool align them, place the crossfade on a steady beat, and export the MP3 — five steps, all run in [the free browser tool](/): nothing is uploaded, the mixing happens on your own device."
+  },
+  {
+   "id": "picking-songs",
+   "title": "Pick two songs that can meet",
+   "body": "Most mashups fail before any software is opened: the two songs never had a chance to fit. Choose with three checks.",
+   "items": [
+    {
+     "title": "Tempo within about ten percent",
+     "body": "A song at 100 BPM and one at 110 BPM stretch well; 100 and 140 do not. Tap along to check a tempo yourself, or let the tool detect it."
+    },
+    {
+     "title": "Keys that sit together",
+     "body": "Songs in the same key, or in neighbouring keys, blend smoothly. When the keys clash, the mix sounds sour even when the beats are perfect."
+    },
+    {
+     "title": "Room in the arrangement",
+     "body": "A track with long instrumental passages gives the other song space. Two walls of vocals fight for the same air."
+    },
+    {
+     "title": "A shared job for each song",
+     "body": "Decide up front which song carries the beat and which carries the melody. Swapping roles halfway is how good mashups go muddy."
+    }
+   ]
+  },
+  {
+   "id": "keys-close",
+   "title": "Keys that sit close (and what counts as close)",
+   "body": "Key matching for mashups comes down to one question: when both songs play at once, do their notes agree or fight? The pairs below blend; anything farther apart clashes on nearly every note the songs share, which is why the beat can be perfect and the mix still hurts to hear.",
+   "table": {
+    "caption": "Which keys sit close enough to blend",
+    "columns": [
+     "Key relationship",
+     "Blend?"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Same key",
+       "Yes — the chords of one land on the chords of the other"
+      ]
+     },
+     {
+      "cells": [
+       "Relative key (C major with A minor)",
+       "Yes — they share all seven notes"
+      ]
+     },
+     {
+      "cells": [
+       "One step on the circle of fifths (8A next to 9A on the wheel notation)",
+       "Yes — the usual compatible-songs pairing"
+      ]
+     },
+     {
+      "cells": [
+       "Four or five steps apart",
+       "No — clashes on nearly every shared note"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tempo-range",
+   "title": "Tempo: how many BPM apart is too much",
+   "body": "The BPM gap two songs can carry is smaller than most beginners expect — the table below is the quick read. Two escape hatches exist when the gap is too big: halve or double one tempo (a 140 BPM track read as 70 BPM) when the rhythms genuinely line up, and use a quiet bridge or intro, which forgives a tempo change that a full chorus would not. When in doubt, tap along to both songs and trust your ears over the raw numbers.",
+   "table": {
+    "caption": "How big a tempo gap two songs can carry",
+    "columns": [
+     "Tempo gap",
+     "What it sounds like"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Up to about 10%",
+       "Stretches naturally — a song at 100 BPM and one at 110 still sound natural on each other's grid"
+      ]
+     },
+     {
+      "cells": [
+       "About 10–15%",
+       "Possible, but the stretch starts to drag — the drums lose their snap and the vocals sag"
+      ]
+     },
+     {
+      "cells": [
+       "Beyond roughly 15%",
+       "Drags or races — halve or double one tempo, or change the section instead of the song"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "energy-era",
+   "title": "Energy and era: why feel matters more than numbers",
+   "body": "Numbers say two tracks fit; feel decides whether anyone wants to hear it. A 2008 synth-pop song and a 2022 drill beat can agree on key and tempo and still refuse to meet — the drums swing differently and the production eras announce themselves. Pair songs from the same decade or the same corner of the mood map, with similar energy levels so neither track has to be crushed to fit, and match each song's busiest and calmest sections to each other, not just the averages.",
+   "table": {
+    "caption": "Pairings that tend to work, and why",
+    "columns": [
+     "Pairing",
+     "Why it blends"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Same decade, similar energy",
+       "The drums swing the same way and neither track has to be crushed to fit"
+      ]
+     },
+     {
+      "cells": [
+       "Same corner of the mood map",
+       "The production eras agree, so the blend sounds like one record"
+      ]
+     },
+     {
+      "cells": [
+       "Busiest sections matched to busiest, calm to calm",
+       "Each song's peaks land together instead of fighting"
+      ]
+     },
+     {
+      "cells": [
+       "2008 synth-pop over a 2022 drill beat",
+       "Usually refuses to meet — different swing, different era, even when key and tempo agree"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "tool-reads",
+   "title": "Let the tool read both tracks for you",
+   "body": "You do not have to do this arithmetic by hand. Drop two tracks into [the mashup maker on the homepage](/) and the tool reads both BPM and key automatically, shows the numbers for each song, and does the tempo-matched blend for you — one track is aligned onto the other's grid while the keys are checked side by side. What used to take a DJ's ear and a beatgrid editor takes a few seconds of listening on your own device, with nothing uploaded anywhere. Use the tool's readout as the fast version of checks one and two above, then spend your judgement where it actually pays off: on energy, era and arrangement."
+  },
+  {
+   "id": "swap-carries",
+   "title": "When a pair almost works: swap which song carries",
+   "body": "Nearly-fit pairs deserve a second pass. First fix: swap which song carries — drums fight drums far more than either fights a melody, so putting the busier rhythm underneath and letting the other song's vocal float on top often turns a muddy blend into a clean one. Second fix: change the section, not the song — a clash that fills a chorus may vanish in an instrumental verse, where fewer shared notes are sounding. If both swaps still sound sour, the keys themselves are the problem, and that pairing belongs on the shelf.",
+   "table": {
+    "caption": "Three passes for a pair that almost works",
+    "columns": [
+     "Pass",
+     "What you change",
+     "Move on when"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Swap the roles",
+       "Put the busier rhythm underneath, let the other vocal float on top",
+       "The mud clears — drums fight drums more than either fights a melody"
+      ]
+     },
+     {
+      "cells": [
+       "Change the section",
+       "Move the join to an instrumental verse where fewer shared notes sound",
+       "The clash that filled a chorus vanishes"
+      ]
+     },
+     {
+      "cells": [
+       "Shelve the pairing",
+       "Neither swap helps",
+       "The keys themselves are the problem"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "steps",
+   "title": "Mashup two songs, step by step",
+   "body": "Each step below runs in the tool, and the tool does the parts that used to need DJ software.",
+   "steps": [
+    {
+     "title": "Load the two files",
+     "body": "Open [the mashup maker](/) and add the two audio files straight from your device. Nothing is uploaded — the mixing runs in your browser — so the tracks load as fast as your disk reads them. Grab the cleanest copies you have: the tool matches beats, not background hiss, and a mashup can only sound as clean as its sources. An MP3 next to a WAV is fine; both load and both mix."
+    },
+    {
+     "title": "Check the detected tempo and key",
+     "body": "The tool reads each track's BPM (beats per minute) and musical key from the sound itself and shows both. Note the numbers before you commit. If the tempos sit far apart, imagine the faster song slowed to the slower one's tempo: if that version would sound draggy, the pairing needs a rethink. Changing songs now costs a minute; discovering it after the mix costs the whole session."
+    },
+    {
+     "title": "Decide which song leads",
+     "body": "Give one track the rhythm role and the other the melody role. In practice, the busier drum pattern keeps the beat while the song with the hook you actually love sits on top. Decide before you blend — a mashup with two leaders sounds like an argument, and the listener hears it within seconds. If neither song clearly leads, preview both arrangements and keep the one that sounds intentional."
+    },
+    {
+     "title": "Plan the structure",
+     "body": "A mashup does not need both songs from start to finish. A verse from one song, a chorus from the other, and a short instrumental loop from either one underneath is a complete piece. Sketch the order: intro, first blend, main section, outro. Short is normal — a verse, a chorus and a loop make a finished track, and nobody asks for the missing third verse."
+    },
+    {
+     "title": "Build the crossfade",
+     "body": "Let the tool line up the beats, then place the join where both songs are rhythmically steady: the end of a verse, not the middle of a sentence. Preview the blend and move the crossfade earlier or later until the handover feels like a DJ transition. A join that lands on a downbeat hides itself. A join that lands on a vocal syllable announces itself every time, no matter how well the keys match."
+    },
+    {
+     "title": "Export and listen twice",
+     "body": "Download the finished mashup as an MP3 and listen to it twice before you share it. First on headphones, where the seams between the songs show themselves. Then on whatever your audience will actually use — usually a phone speaker, which forgives more than you expect. Fix what the headphones found, export again, and the track is ready."
+    }
+   ],
+   "image": {
+    "src": "/images/dj-controller-hands.png",
+    "alt": "A hand moving a fader on a small mixing controller",
+    "credit": "Anna Pou via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/a-person-using-a-music-mixer-8132710/"
+   },
+   "table": {
+    "caption": "How you know each step is done",
+    "columns": [
+     "Step",
+     "Done when"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "Load the two files",
+       "Both tracks show a waveform and a detected BPM/key"
+      ]
+     },
+     {
+      "cells": [
+       "Check tempo and key",
+       "The gap is within the ranges above, or you picked different songs"
+      ]
+     },
+     {
+      "cells": [
+       "Decide which song leads",
+       "One rhythm role, one melody role — no two leaders"
+      ]
+     },
+     {
+      "cells": [
+       "Plan the structure",
+       "Intro, first blend, main section, outro sketched"
+      ]
+     },
+     {
+      "cells": [
+       "Build the crossfade",
+       "The join lands on a downbeat and sounds like a DJ transition"
+      ]
+     },
+     {
+      "cells": [
+       "Export and listen twice",
+       "Headphone pass clean, phone-speaker pass still holds up"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "export-and-share",
+   "title": "Export, share, and mind the rights",
+   "body": "The export is an MP3 file saved to your device, ready for any platform that accepts audio. What needs care is the publishing side, not the mixing.",
+   "items": [
+    {
+     "title": "The file is yours",
+     "body": "It was made on your device from your files, and no account or watermark attaches to it."
+    },
+    {
+     "title": "Publishing a mashup publicly",
+     "body": "A mashup built from commercial songs can raise copyright questions when you post it publicly. The plain-language starting point is the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/), and our [copyright and fair use guide](/mashup-copyright-fair-use/) walks through the mashup-specific points."
+    },
+    {
+     "title": "Private use",
+     "body": "Playing a mashup at home, in the car, or at a private party raises none of the publishing questions. Mix freely."
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "title": "Questions people ask",
+   "body": "One question belongs with rights rather than mixing: whether you may publish the mashup you make. The [copyright and fair use guide](/mashup-copyright-fair-use/) answers it in plain language.",
+   "items": [
+    {
+     "title": "What happens if the two songs have different keys?",
+     "body": "The tool detects and shows each song's key, and it matches the beats regardless. The keys themselves are not forced together — if the pair sounds sour, that is the keys clashing, and the fix is a different pairing or a different section of each song."
+    }
+   ]
+  },
+  {
+   "id": "start",
+   "title": "Your turn",
+   "body": "The guide is six steps, and the tool runs most of them for you: it detects each song's BPM and musical key automatically, checks that the two tracks' keys sit together before you blend, aligns the beats, and exports the finished MP3 in your browser. [Open the free mashup maker](/) and load your two songs."
+  }
+ ],
+ "schema": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "Article",
+    "@id": "https://site.example/how-to-mashup-two-songs/#article",
+    "headline": "How to Mashup Two Songs: Step-by-Step Guide",
+    "description": "A step-by-step guide to mashing up two songs: choosing tracks, matching tempo and key, building the crossfade and exporting an MP3.",
+    "author": {
+     "@type": "Organization",
+     "name": "Mashup Maker"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Mashup Maker",
+     "@id": "https://site.example/#org"
+    },
+    "mainEntityOfPage": "https://site.example/how-to-mashup-two-songs/"
+   },
+   {
+    "@type": "BreadcrumbList",
+    "@id": "https://site.example/how-to-mashup-two-songs/#breadcrumb",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Mashup Maker",
+      "item": "https://site.example/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How to Mashup Two Songs"
+     }
+    ]
+   },
+   {
+    "@type": "FAQPage",
+    "@id": "https://site.example/how-to-mashup-two-songs/#faq",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "What happens if the two songs have different keys?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "The tool detects and shows each song's key, and it matches the beats regardless. The keys themselves are not forced together — if the pair sounds sour, that is the keys clashing, and the fix is a different pairing or a different section of each song."
+      }
+     }
+    ]
+   }
+  ]
+ }
 }

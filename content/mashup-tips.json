@@ -38,38 +38,55 @@
       "id": "techniques",
       "title": "Techniques that lift a mix",
       "body": "Each technique below is a concrete move you can make on your next mix. Read two or three, then try them on the tool while they are fresh; [how the pieces fit together](/what-is-a-mashup/) explains the theory behind each one.",
+      "table": {
+        "caption": "Fade or hard cut? Each transition answers a different question",
+        "columns": [
+          "Transition",
+          "When to use it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Crossfade",
+              "The default: a few seconds with the old track easing out and the new one easing in, so the ear follows — a chorus handing to a verse, or a busy drop calming into a bridge"
+            ]
+          },
+          {
+            "cells": [
+              "Hard cut",
+              "A moment built on purpose: lands exactly on a downbeat with both tracks loud and full — right after a fill, or on the first beat of a new section. When in doubt, fade"
+            ]
+          }
+        ]
+      },
       "steps": [
         {
           "title": "Check the BPM gap before you commit",
-          "body": "Run your BPM detection on both tracks and look at the difference. A gap under about 5 percent stretches naturally; beyond that, vocals start to drag or stutter. If the gap is too wide, pick a different pairing rather than fighting it — a mismatched pair is the most common reason a mashup falls apart."
+          "body": "A gap under about 5 percent stretches naturally; beyond that, vocals drag or stutter. A mismatched pair is the most common reason a mashup falls apart — pick a different pairing rather than fighting it."
         },
         {
           "title": "Pick keys that share notes",
-          "body": "Use key detection on both songs and compare: identical keys, relative minors, and fifths all blend comfortably. If the keys are unrelated, either keep only one song's melodic parts or let the tracks alternate by section. Many great mashups are instrumental-plus-vocal precisely because harmony never has to agree."
+          "body": "Identical keys, relative minors and fifths blend comfortably. If the keys are unrelated, keep one song's melodic parts or let the tracks alternate — many great mashups are instrumental-plus-vocal precisely because harmony never has to agree."
         },
         {
           "title": "Clear the road for the vocal",
-          "body": "A vocal sits badly on a busy beat. Lower the bed's parts in the vocal's range — usually the mid frequencies — or choose an instrumental version. Where you only have the full track, brief dips under the vocal lines read as intentional and keep the words clear."
+          "body": "A vocal sits badly on a busy beat. Lower the bed's mid frequencies under the vocal lines, or choose an instrumental version — brief dips read as intentional and keep the words clear."
         },
         {
           "title": "Isolate a vocal for a cleaner top line",
-          "body": "Stem separation, or vocal isolation, pulls the singing away from the drums and instruments so it can ride on another song's beat. Work from an isolated vocal against a clean instrumental when you can: the result sounds deliberate instead of crowded."
-        },
-        {
-          "title": "Use the crossfade, not the mute button",
-          "body": "The two transitions answer different questions, and each has its moment. A fade is the default: a few seconds of crossfade — the old track easing out while the new one eases in — lets the ear follow you, and it suits every join between different sections, a chorus handing over to a verse or a busy drop calming into a bridge. A hard cut suits a moment you built on purpose: it lands exactly on a downbeat, both tracks are loud and full, and the switch itself is the point — right after a fill, or on the first beat of a new section. When in doubt, fade; cut only where the beat carries you."
+          "body": "Stem separation pulls the singing away from drums and instruments so it rides cleanly on another song's beat. Work from an isolated vocal against a clean instrumental when you can."
         },
         {
           "title": "Loop the good four bars",
-          "body": "When one song's chorus sits perfectly on the other's verse, loop that stretch and build around it. Loops also buy you time: while the loop plays, you can decide how the next section enters instead of scrambling to line it up."
+          "body": "When one chorus sits perfectly on the other's verse, loop that four bars and build around it — loops also buy time to decide how the next section enters."
         },
         {
           "title": "Plan the energy curve",
-          "body": "Write down the order of sections before you mix: where the verses go, where the drop hits, where it breathes. Two choruses back to back exhaust the listener; a verse between them sets the second one up to land."
+          "body": "Note the section order before you mix: where verses go, where the drop hits, where it breathes. Two choruses back to back exhaust the listener; a verse between them sets the second up to land."
         },
         {
           "title": "Export and listen away from the screen",
-          "body": "Export the finished mix as an MP3 and play it on your phone, in the kitchen, on the bus. Problems that hide behind the screen — a vocal slightly late, a bassline fighting a kick — stand out immediately on ordinary speakers. Fix them, then export again."
+          "body": "Export the MP3 and play it on your phone, in the kitchen, on the bus — a vocal slightly late or a bassline fighting a kick stands out immediately on ordinary speakers. Fix, then export again."
         }
       ],
       "image": {
@@ -83,7 +100,27 @@
       "id": "common-failures",
         "title": "Common failures: what went wrong, and the fix",
         "body": "Most bad mashups fail the same two ways. Reading the failure against the fix is the fastest mashup tip there is.",
-        "items": [
+   "table": {
+    "caption": "The two failures, and what fixes each",
+    "columns": ["What you hear", "Why it happens", "The fix"],
+    "rows": [
+     {
+      "cells": [
+       "Two vocals arguing",
+       "Both songs keep their full vocal",
+       "One song carries the beat as an instrumental bed, the other's vocal floats on top — or alternate verse and chorus"
+      ]
+     },
+     {
+      "cells": [
+       "Beats line up, blend still sour",
+       "Keys clash, or eras and energy fight",
+       "Check keys first, try swapping which song carries the beat, move the join to a sparser section"
+      ]
+     }
+    ]
+   },
+   "items": [
           {
             "title": "Failure 1: both songs sing at once",
             "body": "The reason: two full tracks, each with its own vocal, share the same air, and the listener hears an argument instead of a song. The fix: pick roles before you blend — one song carries the beat as an instrumental-style bed, the other's vocal floats on top. If you cannot lower or isolate the bed's vocal, let the two songs alternate by section instead of overlapping: verse from one, chorus from the other."

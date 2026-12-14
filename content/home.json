@@ -23,26 +23,26 @@
       "items": [
         {
           "title": "Beat matching without math",
-          "body": "Each track's BPM is read straight from the audio, so two songs recorded at different speeds still line up beat for beat."
+          "body": "Each track's BPM is read straight from the audio, so two songs at different speeds line up beat for beat."
         },
         {
           "title": "Key detection",
-          "body": "The musical key of each song is detected automatically and shown alongside the tempo, so you know exactly what was matched."
+          "body": "The key of each song is detected automatically and shown beside the tempo."
         },
         {
           "title": "A crossfade, not a hard cut",
-          "body": "The join between the two songs is blended over the beat, so it sounds like a DJ transition rather than an abrupt switch."
+          "body": "The join is blended over the beat, like a DJ transition rather than an abrupt switch."
         },
         {
           "title": "An MP3 you can use",
-          "body": "Export the finished mashup as an MP3 file and save it straight to your device."
+          "body": "Export the finished mashup as an MP3 straight to your device."
         }
       ]
     },
     {
       "id": "three-steps",
       "title": "Three steps to blend two songs into one",
-      "body": "Making a mashup here takes three moves, and this free mashup maker does the hardest one — the beat match — for you. The whole loop from load to export runs on your own device, with no queue, no account and nothing uploaded.",
+      "body": "Three moves, and the hardest one — the beat match — is done for you. The whole loop from load to export runs on your own device: no queue, no account, nothing uploaded.",
       "steps": [
         {
           "title": "Add your two songs",
@@ -61,7 +61,7 @@
     {
       "id": "detection",
       "title": "What the tool does for you: BPM and key detection",
-      "body": "The analysis runs the moment a song lands in a deck, and every number it reads is shown beside the track. You never set a tempo or a key by hand.",
+      "body": "The analysis runs the moment a song lands in a deck, and every number is shown beside the track — you never set a tempo or key by hand.",
       "table": {
         "caption": "What the tool reads from each song, and what it does with it",
         "columns": [
@@ -98,35 +98,38 @@
       "id": "free-and-fair-use",
       "title": "Free, no sign-up, no upload — and where the line sits",
       "body": "Mixing here costs nothing because your browser does the work: the standard web audio technology that [MDN documents](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) runs on your device, not on our servers. That is also the boundary — this mashup maker online does the mixing in your tab, and it does not store, upload or publish anything for you. A mashup built from commercial songs raises copyright questions of its own, and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/fair-index.html) is a plain-language place to start before you publish one.",
-      "items": [
-        {
-          "title": "Free, no sign-up",
-          "body": "The mixer runs on the first screen with no account and no payment: your browser does the work, and nothing leaves your device."
-        },
-        {
-          "title": "Nothing is uploaded",
-          "body": "Your songs are read in the tab and never sent anywhere — there is no server copy of your audio at any point."
-        },
-        {
-          "title": "Publish with care",
-          "body": "Before you post a mashup, read the plain-language guide to [mashup copyright and fair use](/mashup-copyright-fair-use/)."
-        }
-      ]
+      "table": {
+        "caption": "What free means here, and where the line sits",
+        "columns": [
+          "What it is",
+          "What it means for you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free, no sign-up",
+              "The mixer runs on the first screen with no account and nothing to buy — your browser does the work"
+            ]
+          },
+          {
+            "cells": [
+              "Nothing is uploaded",
+              "Your songs are read in the tab and never sent anywhere — there is no server copy of your audio"
+            ]
+          },
+          {
+            "cells": [
+              "Publish with care",
+              "A mashup of commercial songs raises copyright questions — read the [copyright and fair use guide](/mashup-copyright-fair-use/) before you post one"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "export-and-guide",
       "title": "Export your MP3, then learn how to pick songs",
-      "body": "The download gives you a standard MP3 file that plays anywhere music does. When you want your next mix to fit better, the [how to mashup two songs](/how-to-mashup-two-songs/) guide walks through picking the pair — tempo gaps, keys and which song should lead — so the tool starts from two songs that already get along.",
-      "items": [
-        {
-          "title": "Standard MP3 out",
-          "body": "The export is an MP3 you can keep, post or play anywhere music plays — no watermark, no sign-in to download it."
-        },
-        {
-          "title": "Then pick better songs",
-          "body": "The guide to [how to mashup two songs](/how-to-mashup-two-songs/) teaches choosing a pair that fits: which song carries the beat, which carries the vocal, and how close the keys should sit."
-        }
-      ]
+      "body": "The download gives you a standard MP3 file that plays anywhere music does. When you want your next mix to fit better, the [how to mashup two songs](/how-to-mashup-two-songs/) guide walks through picking the pair — tempo gaps, keys and which song should lead — so the tool starts from two songs that already get along."
     }
   ],
   "faq": [
