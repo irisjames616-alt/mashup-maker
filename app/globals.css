@@ -51,7 +51,7 @@
 /* ============ Mashup Maker: light mix-desk system ============ */
 
 :root {
-  --mm-measure: 68ch;
+  --mm-measure: 640px; /* one reading measure everywhere, headings take the content width */
   --mm-content: 1168px; /* box incl. 2 × 24px padding — content edge = 1120px */
 
   /* Aliases the page CSS reads; same values as the recipe. */
@@ -167,15 +167,32 @@ body {
 .mm-points li,
 .mm-steps li {
   margin: 0;
-  line-height: 1.7;
+  line-height: 1.55;
   background: var(--surface-alt);
   border-radius: 12px;
   padding: 0 14px;
 }
 .mm-points li strong,
 .mm-steps li strong {
-  margin-bottom: 6px;
+  margin-bottom: 2px;
   font-family: var(--font-display), sans-serif;
+}
+/* Steps carry their number in the card, so each item is one scannable unit. */
+ol.mm-steps { counter-reset: mmstep; }
+ol.mm-steps li { counter-increment: mmstep; padding: 12px 14px; }
+ol.mm-steps li::before {
+  content: counter(mmstep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-weight: 700;
+  font-size: 14px;
 }
 
 /* Skip link */
@@ -281,29 +298,30 @@ body {
   padding-inline: 24px;
 }
 .mm-hero {
-  padding: 36px 0 24px;
+  padding: 16px 0 16px;
 }
 .mm-hero h1 {
   font-family: var(--font-display), sans-serif;
   font-size: clamp(34px, 5vw, 52px);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  margin: 0 0 16px;
-  max-width: 21ch;
+  margin: 0 0 8px;
   text-wrap: balance;
   color: var(--text);
 }
 .mm-lede {
   font-size: 18px;
   color: var(--text-quiet);
-  max-width: 52ch;
+  max-width: var(--mm-measure);
   margin: 0;
 }
 .mm-last-updated {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
+  max-width: var(--mm-measure);
   font-size: 13px;
   color: var(--text-quiet);
 }
+.mm-example-credit { max-width: var(--mm-measure); }
 
 /* Tool band */
 .mm-toolband {
@@ -695,6 +713,8 @@ body {
   padding: 8px 24px 64px;
 }
 .mm-closing-line {
+  max-width: 720px;
+  margin: 0 auto;
   background: var(--surface);
   border-radius: 16px;
   padding: 36px 32px;
@@ -706,6 +726,7 @@ body {
 }
 .mm-closing-line p {
   margin: 0;
+  max-width: var(--mm-measure);
   font-family: var(--font-display), sans-serif;
   font-size: 24px;
   font-weight: 700;
@@ -965,15 +986,18 @@ body {
   font-size: 17px;
   max-width: 62ch;
 }
+/* Guide/doc pages: centre the reading column in the container when a section
+   has nothing composed beside it, so no screen leaves a wide empty edge. */
+.mm-doc > * { max-width: 720px; margin-inline: auto; }
 .mm-doc-section { margin-bottom: 0; }
 /* One spacing token between same-level doc sections, so the rhythm of the
    page does not swing between 48px and 250px+. */
 .mm-doc-section + .mm-doc-section { margin-top: var(--space-section, 64px); }
 /* Reading measure: keep every doc reading block between 45 and ~90
    characters a line, on legal, guide and pricing pages alike. */
-.mm-doc :is(p, li, dd, dt) { max-width: 70ch; text-wrap: pretty; }
-.mm-pricing :is(p, li, dd) { max-width: 70ch; text-wrap: pretty; }
-.mm-section-body { max-width: 70ch; text-wrap: pretty; }
+.mm-doc :is(p, li, dd, dt) { max-width: var(--mm-measure); text-wrap: pretty; }
+.mm-pricing :is(p, li, dd) { max-width: var(--mm-measure); text-wrap: pretty; }
+.mm-section-body { max-width: var(--mm-measure); text-wrap: pretty; }
 .mm-doc h2, .mm-doc h3, .mm-doc-lede, .mm-lede { text-wrap: balance; }
 .mm-contact-grid h2 {
   font-family: var(--font-display), sans-serif;
@@ -981,8 +1005,8 @@ body {
   line-height: 1.2;
 }
 .mm-doc-items { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.mm-doc-steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: mmstep; display: flex; flex-direction: column; gap: 20px; }
-.mm-doc-steps li { counter-increment: mmstep; position: relative; padding-left: 48px; }
+.mm-doc-steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: mmstep; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.mm-doc-steps li { counter-increment: mmstep; position: relative; padding: 12px 14px 12px 48px; background: var(--surface-alt); border-radius: 12px; }
 .mm-doc-steps li::before { content: counter(mmstep); position: absolute; left: 0; top: 2px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-a); color: #fff; font-weight: 700; font-size: 15px; }
 .mm-doc-steps li strong { display: block; margin-bottom: 4px; }
 .mm-doc-steps li span { color: var(--text-quiet); line-height: 1.6; }.mm-doc-item { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; }
@@ -1077,7 +1101,7 @@ body {
   line-height: 1.15;
 }
 .mm-hero-intro {
-  max-width: 64ch;
+  max-width: var(--mm-measure);
   margin: 0 0 40px;
   font-size: 16px;
   line-height: 1.55;

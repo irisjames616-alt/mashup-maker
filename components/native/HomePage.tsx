@@ -26,10 +26,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <div className="container">
             <MashupTool strings={t} />
           </div>
+          <div className="container">
+            <p className="mm-hero-intro">{richText(content.heroText)}</p>
+          </div>
         </section>
-        <div className="container">
-          <p className="mm-hero-intro">{richText(content.heroText)}</p>
-        </div>
         <div className="mm-sections">
           {content.sections.map((section) => (
             <Fragment key={section.id}>
