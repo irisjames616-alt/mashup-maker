@@ -33,7 +33,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         <div className="mm-sections">
           {content.sections.map((section) => (
             <Fragment key={section.id}>
-            {section.id === "export-and-guide" && content.faq && content.faq.length > 0 && (
+            {section.id === "start-mixing" && content.faq && content.faq.length > 0 && (
               <section className="mm-section" id="faq">
                 <div className="container">
                   <h2>FAQ</h2>
@@ -85,7 +85,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     </ol>
                   )}
                   {section.table && (
-                    <table>
+                    <div className="mm-table-wrap">
+                    <table className="mm-table">
                       <caption>{section.table.caption}</caption>
                       <thead>
                         <tr>
@@ -104,6 +105,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   )}
                 </div>
               </div>

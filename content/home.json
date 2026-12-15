@@ -44,7 +44,7 @@
       ]
     },
     {
-      "id": "three-steps",
+      "id": "how-it-works",
       "title": "Three steps to blend two songs into one",
       "body": "Three moves, and the hardest one — the beat match — is done for you. The whole loop from load to export runs on your own device: no queue, no account, nothing uploaded.",
       "steps": [
@@ -63,11 +63,33 @@
       ],
       "table": {
         "caption": "What happens at each step",
-        "columns": ["Step", "What the tool does", "What you see"],
+        "columns": [
+          "Step",
+          "What the tool does",
+          "What you see"
+        ],
         "rows": [
-          { "cells": ["1. Add your two songs", "Reads both files on your device", "Two decks fill in, ready to play"] },
-          { "cells": ["2. Let the tool blend them", "Detects each track's BPM and key, lines up the tempos and crossfades on the beat", "Tempo and key numbers beside each deck, plus a preview you can listen to"] },
-          { "cells": ["3. Export the MP3", "Encodes the finished mix locally", "A download that saves straight to your device"] }
+          {
+            "cells": [
+              "1. Add your two songs",
+              "Reads both files on your device",
+              "Two decks fill in, ready to play"
+            ]
+          },
+          {
+            "cells": [
+              "2. Let the tool blend them",
+              "Detects each track's BPM and key, lines up the tempos and crossfades on the beat",
+              "Tempo and key numbers beside each deck, plus a preview you can listen to"
+            ]
+          },
+          {
+            "cells": [
+              "3. Export the MP3",
+              "Encodes the finished mix locally",
+              "A download that saves straight to your device"
+            ]
+          }
         ]
       }
     },
@@ -77,16 +99,34 @@
       "body": "Mixing here costs nothing because your browser does the work: the standard web audio technology that [MDN documents](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) runs on your device, not on our servers. That is also the boundary — this mashup maker online does the mixing in your tab, and it does not store, upload or publish anything for you. A mashup built from commercial songs raises copyright questions of its own: read the [copyright and fair use guide](/mashup-copyright-fair-use/) and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/fair-index.html) before you publish one."
     },
     {
-      "id": "export-and-guide",
+      "id": "start-mixing",
       "title": "Export your MP3, then learn how to pick songs",
       "body": "The download gives you a standard MP3 file that plays anywhere music does. When you want your next mix to fit better, the [how to mashup two songs](/how-to-mashup-two-songs/) guide walks through picking the pair — tempo gaps, keys and which song should lead — so the tool starts from two songs that already get along.",
       "table": {
         "caption": "What the MP3 export hands you",
-        "columns": ["What you get", "What it means"],
+        "columns": [
+          "What you get",
+          "What it means"
+        ],
         "rows": [
-          { "cells": ["A standard MP3 file", "Plays anywhere music does — phone, laptop, DJ software"] },
-          { "cells": ["Exactly what you previewed", "The mix you listened to before exporting is what downloads"] },
-          { "cells": ["A file that stays yours", "It is kept on your device — nothing is stored or published for you"] }
+          {
+            "cells": [
+              "A standard MP3 file",
+              "Plays anywhere music does — phone, laptop, DJ software"
+            ]
+          },
+          {
+            "cells": [
+              "Exactly what you previewed",
+              "The mix you listened to before exporting is what downloads"
+            ]
+          },
+          {
+            "cells": [
+              "A file that stays yours",
+              "It is kept on your device — nothing is stored or published for you"
+            ]
+          }
         ]
       }
     }

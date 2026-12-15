@@ -161,7 +161,8 @@ body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 16px;
+  gap: 8px;
+  align-items: start;
 }
 .mm-points li,
 .mm-steps li {
@@ -169,7 +170,7 @@ body {
   line-height: 1.7;
   background: var(--surface-alt);
   border-radius: 12px;
-  padding: 16px 18px;
+  padding: 0 14px;
 }
 .mm-points li strong,
 .mm-steps li strong {
@@ -488,16 +489,6 @@ body {
   background: var(--accent);
   transition: width 0.3s ease;
 }
-.mm-steps {
-  color: var(--text-quiet);
-  font-size: 13px;
-  margin-top: 8px;
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.mm-steps .done { color: var(--mint); }
-
 /* Error */
 .mm-error {
   margin-top: 16px;
@@ -643,6 +634,34 @@ body {
 .mm-table th { color: var(--text); font-weight: 600; white-space: nowrap; }
 .mm-table td { color: var(--text-quiet); }
 .mm-table td:first-child { color: var(--text); }
+
+/* Guide-page tables (GuideTable): same framing as .mm-table. */
+.mm-doc-table { overflow-x: auto; }
+.mm-doc-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.mm-doc-table caption {
+  text-align: left;
+  padding: 0 0 10px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+.mm-doc-table th, .mm-doc-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.mm-doc-table th { color: var(--text); font-weight: 600; }
+.mm-doc-table td { color: var(--text-quiet); }
+.mm-doc-table td:first-child { color: var(--text); }
+.mm-doc-table tbody tr:nth-child(even) { background: var(--surface-alt); }
+@media (max-width: 640px) {
+  .mm-doc-table th:first-child, .mm-doc-table td:first-child { min-width: 10rem; }
+  .mm-table th:first-child, .mm-table td:first-child { min-width: 10rem; }
+}
 
 /* FAQ */
 .mm-faq { display: flex; flex-direction: column; gap: 8px; }
