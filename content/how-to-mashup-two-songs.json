@@ -18,7 +18,7 @@
  "sections": [
   {
    "id": "answer",
-   "title": "The short answer",
+   "title": "How do you mashup two songs?",
    "body": "How do you mashup two songs? Pick two tracks that fit in tempo and key, decide which one carries the beat, let the tool align them, place the crossfade on a steady beat, and export the MP3 — five steps, all run in [the free browser tool](/): nothing is uploaded, the mixing happens on your own device."
   },
   {
@@ -286,7 +286,7 @@
     },
     {
      "title": "Publishing a mashup publicly",
-     "body": "A mashup built from commercial songs can raise copyright questions when you post it publicly. The plain-language starting point is the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/), and our [copyright and fair use guide](/mashup-copyright-fair-use/) walks through the mashup-specific points."
+     "body": "Whether you may publish the mashup you make is a rights question, not a mixing one — the [copyright and fair use guide](/mashup-copyright-fair-use/) answers it in plain language."
     },
     {
      "title": "Private use",
