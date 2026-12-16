@@ -110,8 +110,38 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Public hashed CSS gets a second home in the edge cache: a deploy that
+// propagates before its visitors' caches do can 404 a stylesheet a page still
+// references (run_2873ca24-9c0-infra), so a production 200 text/css answer is
+// retained under its URL and the exact retained copy is restored on a 404.
+// Only the public static hashed CSS paths qualify; previews, non-GET or
+// ranged/authenticated requests, query strings and everything else pass
+// through untouched, and a cache failure never blocks asset delivery.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
@@ -130,9 +160,9 @@ export default {
         { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } },
       );
     }
-    const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const styled = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    const headers = new Headers(styled.headers);
+    const cacheControl = cacheControlFor(new URL(request.url).pathname, styled.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -156,7 +186,7 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
-      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
+      const routeKey = styled.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
@@ -166,7 +196,7 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const status = permanentRedirectStatus(styled.status);
+    return new Response(styled.body, { status, statusText: status === styled.status ? styled.statusText : "Permanent Redirect", headers });
   },
 };
