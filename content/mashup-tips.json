@@ -256,6 +256,22 @@
     {
       "question": "Do I need other software or plug-ins for these techniques?",
       "answer": "No. Beat matching, key detection and the mix itself run in the browser on the home page, and the techniques above are decisions you make about which parts of each song to use and when. A beginner can get a listenable result on the first try; the tips are what turn it into one people replay."
+    },
+    {
+      "question": "How long should a mashup be?",
+      "answer": "Most shareable mashups run 2–4 minutes — long enough to build and land, short enough that nobody skips it. The free tier caps each song at 3 minutes, which suits a tight two-track blend."
+    },
+    {
+      "question": "What BPM difference is too much for a mashup?",
+      "answer": "A gap under about 5% stretches naturally; beyond that, pick a different pairing. The tool auto-detects both BPMs so you can check before committing."
+    },
+    {
+      "question": "Do I need permission to post a mashup?",
+      "answer": "Usually yes for commercial songs. See the [copyright & fair use guide](/mashup-copyright-fair-use/) linked below for what fair use does and does not cover."
+    },
+    {
+      "question": "Do I need software to make a mashup?",
+      "answer": "No. Mashup Maker runs in the browser, matches tempo and key automatically and exports an MP3, no install or account needed for the free tier."
     }
   ]
 }
