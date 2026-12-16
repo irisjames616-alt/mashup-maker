@@ -146,9 +146,7 @@ body {
 }
 
 .mm-points li strong,
-.mm-points li span,
-.mm-steps li strong,
-.mm-steps li span {
+.mm-steps li strong {
   display: block;
 }
 

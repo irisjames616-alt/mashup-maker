@@ -42,11 +42,11 @@
       "items": [
         {
           "title": "Beat matching and tempo sync",
-          "body": "Tempo sync stretches or compresses one track — usually by a few percent — until both drum patterns land on the same grid; how far a song can bend before it audibly drags is the next section's subject. Once the grid matches, the kick drum of one song hits at the same moment as the other's, which is what your ear reads as 'one song'. Beat matching is the oldest DJ skill in the book, and in a mashup it is done with software rather than by hand."
+          "body": "Beat matching is the oldest DJ skill in the book, and how far a song's tempo can bend before it distorts is the next section's subject."
         },
         {
           "title": "Key detection and harmonic mixing",
-          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key; harmonic mixing then pairs songs whose keys are compatible, so the vocal's notes land on chords that support them. Mixed In Key popularised writing this as a number-plus-letter code (for example 8A), and DJ.Studio and Moises both build key detection into their workflow today. If two songs are a semitone or two apart, a small pitch shift can bring them into line without changing the melody."
+          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key — the next section covers what that number-plus-letter code means for picking a pair."
         },
         {
           "title": "Structure and the dj transition",
