@@ -1021,6 +1021,20 @@ ol.mm-steps li::before {
   margin: 24px 0 8px;
 }
 .mm-guide-cta-note { font-weight: 600; color: var(--text); }
+/* A lone quiet CTA in the row is a text link, not a padded button, so its
+   text starts on the same left edge as the page's headings and body blocks. */
+.mm-guide-cta-row .mm-secondary {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.mm-guide-cta-row .mm-secondary:hover { color: var(--accent); }
 
 /* Contact page */
 /* Contact page: the short "reach" section leads above the form; both sit in
