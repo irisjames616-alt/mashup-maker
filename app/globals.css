@@ -998,7 +998,7 @@ ol.mm-steps li::before {
 .mm-pricing :is(p, li, dd) { max-width: var(--mm-measure); text-wrap: pretty; }
 .mm-section-body { max-width: var(--mm-measure); text-wrap: pretty; }
 .mm-doc h2, .mm-doc h3, .mm-doc-lede, .mm-lede { text-wrap: balance; }
-.mm-contact-grid h2 {
+.mm-contact-side h2 {
   font-family: var(--font-display), sans-serif;
   font-size: var(--type-title);
   line-height: 1.2;
@@ -1023,17 +1023,20 @@ ol.mm-steps li::before {
 .mm-guide-cta-note { font-weight: 600; color: var(--text); }
 
 /* Contact page */
-.mm-contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 40px;
-  align-items: start;
-  margin-bottom: 56px;
+/* Contact page: the short "reach" section leads above the form; both sit in
+   one reading-measure column — no half-empty side column at desktop widths. */
+.mm-contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  margin-bottom: 40px;
 }
 .mm-form {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-width: 720px;
 }
 .mm-field {
   display: flex;
@@ -1084,7 +1087,6 @@ ol.mm-steps li::before {
 @media (max-width: 900px) {
   .mm-section > .container { grid-template-columns: 1fr; gap: 12px; }
   .mm-section-inner { grid-template-columns: 1fr; gap: 12px; }
-  .mm-contact-grid { grid-template-columns: 1fr; }
   .mm-doc-item { grid-template-columns: 1fr; gap: 4px; }
   .mm-page { padding: 40px 24px 72px; }
 }

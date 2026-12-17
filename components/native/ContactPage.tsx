@@ -62,8 +62,27 @@ export default function ContactPage() {
       <main id="main">
         <div className="container mm-page">
           <h1 className="mm-page-title">{c.h1}</h1>
-          <div className="mm-contact-grid">
-            <form className="mm-form" data-shipsite-contact onSubmit={onSubmit}>
+          {/* The short "reach" section leads; the form follows full-measure
+              below — no half-empty side column at desktop widths. */}
+          {reach && (
+            <div className="mm-contact-side">
+              <section aria-labelledby={`contact-${reach.id}`} id={reach.id}>
+                <h2 id={`contact-${reach.id}`}>{reach.title}</h2>
+                <p className="mm-page-body">{richText(reach.body)}</p>
+                {reach.items && reach.items.length > 0 && (
+                  <ul className="mm-points">
+                    {reach.items.map((item) => (
+                      <li key={item.title}>
+                        <strong>{item.title}.</strong> {richText(item.body)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </div>
+          )}
+
+          <form className="mm-form" data-shipsite-contact onSubmit={onSubmit}>
               <div className="mm-field">
                 <label htmlFor="contact-name">Your name</label>
                 <input
@@ -102,25 +121,6 @@ export default function ContactPage() {
                 {status}
               </p>
             </form>
-
-            <div className="mm-contact-side">
-              {reach && (
-                <section aria-labelledby={`contact-${reach.id}`} id={reach.id}>
-                  <h2 id={`contact-${reach.id}`}>{reach.title}</h2>
-                  <p className="mm-page-body">{richText(reach.body)}</p>
-                  {reach.items && reach.items.length > 0 && (
-                    <ul className="mm-points">
-                      {reach.items.map((item) => (
-                        <li key={item.title}>
-                          <strong>{item.title}.</strong> {richText(item.body)}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </section>
-              )}
-            </div>
-          </div>
 
           {rest.map((section) => (
             <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`contact-${section.id}`}>
