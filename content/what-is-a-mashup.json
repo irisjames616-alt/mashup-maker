@@ -46,7 +46,7 @@
         },
         {
           "title": "Key detection and harmonic mixing",
-          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key — the next section covers what that number-plus-letter code means for picking a pair."
+          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key — the next section shows how to read that number-plus-letter code."
         },
         {
           "title": "Structure and the dj transition",
@@ -99,7 +99,7 @@
     {
       "id": "key-matching",
       "title": "Key detection and harmonic mixing",
-      "body": "Every song sits in a key, and some keys grind when they meet. Key detection names a track's key; harmonic mixing pairs songs close on the circle of fifths — the 8A-style code Mixed In Key popularised, now built into DJ.Studio and Moises — so the vocal's notes land on supporting chords. Songs a semitone apart come into line with a small pitch shift."
+      "body": "Every song sits in a key, and some keys grind when they meet. Key detection names a track's key; harmonic mixing pairs songs close on the circle of fifths — the 8A-style code Mixed In Key popularised, now built into DJ.Studio and Moises — so the vocal's notes land on supporting chords. To read the code: the number is the track's position on the circle of fifths, and the letter is its mode — B for major, A for minor. Numbers 1 apart make compatible mixes; +2 on the number gives the blend an energy lift, −1 a mood shift; and the same number in both letters (8A and 8B) pairs well with a small pitch shift — the same trick songs a semitone apart need. The [mashup maker on the homepage](/) prints this code next to each track's key once it has analysed your files."
     },
     {
       "id": "faq",
