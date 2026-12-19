@@ -981,8 +981,11 @@ ol.mm-steps li::before {
   color: var(--text);
   text-wrap: balance;
 }
-.mm-doc-lede {
-  margin: 0 0 48px;
+.mm-doc .mm-doc-lede {
+  /* Sit on the same left edge as the page's other blocks (the 720px reading
+     column), keeping the 62ch measure for the text itself. The .mm-doc > *
+     centre rule below would otherwise re-centre it. */
+  margin: 0 0 48px max(0px, calc((100% - 720px) / 2));
   color: var(--text-quiet);
   font-size: 17px;
   max-width: 62ch;
@@ -1011,7 +1014,7 @@ ol.mm-steps li::before {
   line-height: 1.2;
 }
 .mm-doc-items { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-.mm-doc-steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: mmstep; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; align-items: start; }
+.mm-doc-steps { margin: 24px 0 0; padding: 0; list-style: none; counter-reset: mmstep; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 16px; align-items: start; }
 .mm-doc-steps li { counter-increment: mmstep; position: relative; padding: 12px 14px 12px 48px; background: var(--surface-alt); border-radius: 12px; }
 .mm-doc-steps li::before { content: counter(mmstep); position: absolute; left: 0; top: 2px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-a); color: #fff; font-weight: 700; font-size: 15px; }
 .mm-doc-steps li strong { display: block; margin-bottom: 4px; }

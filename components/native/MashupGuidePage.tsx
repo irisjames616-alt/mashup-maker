@@ -58,7 +58,7 @@ export default async function MashupGuidePage({
               );
             }
             return (
-            <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
+            <section key={section.id} id={section.id} className={`mm-doc-section${section.steps ? " mm-doc-section-wide" : ""}`} aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
               {section.body && <p>{richText(section.body)}</p>}
               {section.table && section.tableFirst && <GuideTable table={section.table} />}
