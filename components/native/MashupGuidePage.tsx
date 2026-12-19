@@ -63,7 +63,7 @@ export default async function MashupGuidePage({
               {section.body && <p>{richText(section.body)}</p>}
               {section.table && section.tableFirst && <GuideTable table={section.table} />}
               {section.steps && (
-                <ol className="mm-doc-steps">
+                <ol className={`mm-doc-steps${section.stepsLayout === "compact" ? " mm-doc-steps-compact" : ""}`}>
                   {section.steps.map((step) => (
                     <li key={step.title}>
                       <strong>{step.title}</strong>
