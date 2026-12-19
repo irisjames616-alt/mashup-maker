@@ -997,6 +997,11 @@ ol.mm-steps li::before {
 /* Reading measure: keep every doc reading block between 45 and ~90
    characters a line, on legal, guide and pricing pages alike. */
 .mm-doc :is(p, li, dd, dt) { max-width: var(--mm-measure); text-wrap: pretty; }
+/* A step list is a grid of scannable cards, not a column of paragraphs: let it
+   span the content width (the 720px cap above is for reading prose), and let
+   each card fill its grid column. */
+.mm-doc > .mm-doc-section-wide { max-width: var(--mm-content); }
+.mm-doc .mm-doc-steps li { max-width: none; }
 .mm-pricing :is(p, li, dd) { max-width: var(--mm-measure); text-wrap: pretty; }
 .mm-section-body { max-width: var(--mm-measure); text-wrap: pretty; }
 .mm-doc h2, .mm-doc h3, .mm-doc-lede, .mm-lede { text-wrap: balance; }
