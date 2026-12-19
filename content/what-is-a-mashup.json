@@ -42,11 +42,11 @@
       "items": [
         {
           "title": "Beat matching and tempo sync",
-          "body": "Beat matching is the oldest DJ skill in the book, and how far a song's tempo can bend before it distorts is the next section's subject."
+          "body": "Beat matching is the oldest DJ skill in the book, and how far a song's tempo can bend before it distorts is what the [beat matching section](#beat-matching) below takes on."
         },
         {
           "title": "Key detection and harmonic mixing",
-          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key — the next section shows how to read that number-plus-letter code."
+          "body": "Every song sits in a musical key, and some keys sit well together while others grind. Key detection reads a track's chords and names its key — the [key code section](#key-code) shows how to read that number-plus-letter code."
         },
         {
           "title": "Structure and the dj transition",
@@ -61,34 +61,7 @@
     {
       "id": "beat-matching",
       "title": "Beat matching and tempo sync",
-      "body": "Two songs at different speeds cannot share a timeline. Tempo sync stretches one track — usually a few percent, rarely more than about 8% before it audibly drags — until both drum patterns land on the same grid and the kicks hit together: what your ear reads as 'one song'. In a mashup, software does this rather than your hands.",
-      "table": {
-        "caption": "How far you can bend a song's tempo before it stops sounding like itself",
-        "columns": [
-          "Tempo shift",
-          "What you hear"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "0–2%",
-              "Imperceptible — vocals and instruments stay natural"
-            ]
-          },
-          {
-            "cells": [
-              "3–8%",
-              "Workable; on longer tracks the timing starts to drag"
-            ]
-          },
-          {
-            "cells": [
-              "Over 8%",
-              "Audible warble — pick a different vocal instead of stretching further"
-            ]
-          }
-        ]
-      },
+      "body": "Two songs at different speeds cannot share a timeline. Tempo sync stretches one track — usually a few percent, rarely more than about 8% before it audibly drags — until both drum patterns land on the same grid and the kicks hit together: what your ear reads as 'one song'. In a mashup, software does this rather than your hands. The bend is progressive: a couple of percent is imperceptible, up to about 8% stays workable on longer tracks, and each step past that drags the timing a little more until the vocal starts to warble. The [BPM-difference guide](/how-to-mashup-two-songs/#tempo-range) has the full table of what each gap sounds like, plus the two escape hatches (halving a tempo, or a quiet bridge) when the gap is too big to stretch across.",
       "image": {
         "src": "/images/hero-studio.png",
         "alt": "A man working on music at a desk in a dim bedroom at night",
@@ -99,7 +72,53 @@
     {
       "id": "key-matching",
       "title": "Key detection and harmonic mixing",
-      "body": "Every song sits in a key, and some keys grind when they meet. Key detection names a track's key; harmonic mixing pairs songs close on the circle of fifths — the 8A-style code Mixed In Key popularised, now built into DJ.Studio and Moises — so the vocal's notes land on supporting chords. To read the code: the number is the track's position on the circle of fifths, and the letter is its mode — B for major, A for minor. Numbers 1 apart make compatible mixes; +2 on the number gives the blend an energy lift, −1 a mood shift; and the same number in both letters (8A and 8B) pairs well with a small pitch shift — the same trick songs a semitone apart need. The [mashup maker on the homepage](/) prints this code next to each track's key once it has analysed your files."
+      "body": "Every song sits in a key, and some keys grind when they meet. Key detection names a track's key; harmonic mixing pairs songs close on the circle of fifths — the 8A-style code Mixed In Key popularised, now built into DJ.Studio and Moises — so the vocal's notes land on supporting chords. The two sections below show how to read the code, and which pairings sit well together."
+    },
+    {
+      "id": "key-code",
+      "title": "How to read the key code: what 8A means",
+      "body": "The [mashup maker on the homepage](/) prints this code next to each track's key once it has analysed your files. Reading it takes one minute:",
+      "items": [
+        {
+          "title": "The number is the circle-of-fifths position",
+          "body": "1 to 12: each step around the circle is one musical neighbour. Neighbouring numbers share most of their notes, which is why they mix."
+        },
+        {
+          "title": "The letter is the mode: B major, A minor",
+          "body": "8B is B major, 8A is A minor. The letter tells you the mood of the chord the vocal is built on."
+        },
+        {
+          "title": "Numbers 1 apart mix",
+          "body": "8A blends cleanly with 7A and 9A. Move one step on the circle and the shared notes still hold the harmony together."
+        },
+        {
+          "title": "+2 lifts energy, −1 shifts mood",
+          "body": "Two numbers up (8A into 10A) brightens a chorus; one down (8A into 7A) darkens it. Use it deliberately, at a section change."
+        },
+        {
+          "title": "Same number, both letters",
+          "body": "8A and 8B pair with a small pitch shift — the same trick songs a semitone apart need."
+        }
+      ]
+    },
+    {
+      "id": "key-pairings",
+      "title": "Pairing keys: adjacent, same, and relative minor",
+      "body": "Three pairings never fight, no matter the songs:",
+      "items": [
+        {
+          "title": "Adjacent keys (one number apart)",
+          "body": "8A with 7A or 9A — the smoothest crossfade, because neighbouring keys share all but one note."
+        },
+        {
+          "title": "Same key",
+          "body": "Identical codes (8A on 8A) is the safest pair: vocals and chords were built in the same key, so nothing moves when they overlap."
+        },
+        {
+          "title": "Relative minor (swap the letter)",
+          "body": "8A and 8B are each other's relative major and minor — they share all seven notes, and a small pitch shift lands the blend. The way to pair a song a semitone away without transposing it far."
+        }
+      ]
     },
     {
       "id": "faq",
