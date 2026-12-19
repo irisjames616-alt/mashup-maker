@@ -193,6 +193,7 @@
       "id": "pre-publish-checklist",
       "title": "A pre-publish checklist: licenses, credit and alternative material",
       "tableFirst": true,
+      "stepsLayout": "compact",
       "body": "\"Do I need permission to make a mashup?\" Not to make it — mixing on your own device raises no issue. You need permission to publish it. Run this list before any upload.",
       "steps": [
         {

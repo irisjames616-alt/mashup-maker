@@ -65,6 +65,7 @@ export type PageSection = {
   table?: PageTable;
   tableFirst?: boolean;
   steps?: { title: string; body: string; image?: PageImage }[];
+  stepsLayout?: "compact";
 };
 
 export type PageContent = {

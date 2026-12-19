@@ -1018,7 +1018,13 @@ ol.mm-steps li::before {
 .mm-doc-steps li { counter-increment: mmstep; position: relative; padding: 12px 14px 12px 48px; background: var(--surface-alt); border-radius: 12px; }
 .mm-doc-steps li::before { content: counter(mmstep); position: absolute; left: 0; top: 2px; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-a); color: #fff; font-weight: 700; font-size: 15px; }
 .mm-doc-steps li strong { display: block; margin-bottom: 4px; }
-.mm-doc-steps li span { color: var(--text-quiet); line-height: 1.6; }.mm-doc-item { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; }
+.mm-doc-steps li span { color: var(--text-quiet); line-height: 1.6; }
+  /* Compact variant: each step reads as one aligned title-left / body-right row
+     (the site's .mm-doc-item measure), so a list of steps can be scanned. */
+  .mm-doc-steps-compact { display: block; }
+  .mm-doc-steps-compact li { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; align-items: start; }
+  .mm-doc-steps-compact li strong { margin-bottom: 0; }
+  .mm-doc-item { display: grid; grid-template-columns: minmax(140px, 2fr) 8fr; gap: 16px; }
 .mm-doc-item dt { color: var(--text); font-weight: 600; margin: 0; }
 .mm-doc-item dd { color: var(--text-quiet); margin: 0; font-size: 16px; line-height: 1.6; }
 
