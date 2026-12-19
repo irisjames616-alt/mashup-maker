@@ -1117,7 +1117,7 @@ ol.mm-steps li::before {
 @media (max-width: 900px) {
   .mm-section > .container { grid-template-columns: 1fr; gap: 12px; }
   .mm-section-inner { grid-template-columns: 1fr; gap: 12px; }
-  .mm-doc-item { grid-template-columns: 1fr; gap: 4px; }
+  .mm-doc-item, .mm-doc-steps-compact li { grid-template-columns: 1fr; gap: 4px; }
   .mm-page { padding: 40px 24px 72px; }
 }
 
