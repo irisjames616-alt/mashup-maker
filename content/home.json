@@ -17,48 +17,95 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "What the tool does",
       "body": "Two audio files go in; one mashup comes out. Tempo sync, key matching, the crossfade and the MP3 export all happen in this tab, on your device.",
+      "id": "tool",
       "items": [
         {
-          "title": "Beat matching without math",
-          "body": "Each track's BPM is read straight from the audio, so two songs at different speeds line up beat for beat."
+          "body": "Each track's BPM is read straight from the audio, so two songs at different speeds line up beat for beat.",
+          "title": "Beat matching without math"
         },
         {
-          "title": "Key detection",
-          "body": "The key of each song is detected automatically and shown beside the tempo."
+          "body": "The key of each song is detected automatically and shown beside the tempo.",
+          "title": "Key detection"
         },
         {
-          "title": "A crossfade, not a hard cut",
-          "body": "The join is blended over the beat, like a DJ transition rather than an abrupt switch."
+          "body": "The join is blended over the beat, like a DJ transition rather than an abrupt switch.",
+          "title": "A crossfade, not a hard cut"
         },
         {
-          "title": "An MP3 you can use",
-          "body": "Export the finished mashup as an MP3 straight to your device."
+          "body": "Export the finished mashup as an MP3 straight to your device.",
+          "title": "An MP3 you can use"
         },
         {
-          "title": "A warning, not a guess",
-          "body": "When a tempo or key reading is uncertain, the tool says so instead of guessing silently — you decide whether to go on. The [how-to guide](/how-to-mashup-two-songs/) explains what the numbers mean."
+          "body": "When a tempo or key reading is uncertain, the tool says so instead of guessing silently — you decide whether to go on. The [how-to guide](/how-to-mashup-two-songs/) explains what the numbers mean.",
+          "title": "A warning, not a guess"
         }
-      ]
+      ],
+      "title": "What the tool does"
     },
     {
-      "id": "how-it-works",
-      "title": "Three steps to blend two songs into one",
-      "body": "Three moves, and the hardest one — the beat match — is done for you. The whole loop from load to export runs on your own device: no queue, no account, nothing uploaded.",
+      "body": "This ai mashup maker is the embedded Mashup tool on this page: upload two songs and it detects BPM and key automatically in your browser, lines up the beats, crossfades the two tracks into one mix and exports an MP3 — no sign-up, nothing uploaded to any server.",
+      "id": "ai-mashup-maker-work",
+      "items": [
+        {
+          "body": "Each song's tempo is read straight from the audio, so two tracks at different speeds still line up beat for beat.",
+          "title": "Reads BPM automatically"
+        },
+        {
+          "body": "The key of every track is detected and shown beside its tempo, so you can see why the pair fits before you mix.",
+          "title": "Recognises the key"
+        },
+        {
+          "body": "The tempos are aligned and the crossfade lands on the beat — the hardest part of a mashup is done for you.",
+          "title": "Aligns the beats"
+        }
+      ],
+      "title": "What the tool does for you: automatic BPM reading, key detection and beat alignment"
+    },
+    {
+      "body": "No — and it doesn't need to be. The term \"ai mashup generator\" usually means a model that invents new audio, which you can't preview or trust. This tool does the two things that actually make a mashup work: it listens to both songs and reads the tempo and key, then it does the fiddly part for you — aligning the beats and crossfading — so the export is exactly what you previewed. Deterministic audio processing, honest results.",
+      "id": "need-ai",
+      "title": "Do you need AI to make a mashup?"
+    },
+    {
+      "body": "A manual DJ beatmatch means tapping the tempo, nudging the pitch by ear and riding the fader through the transition. An automatic mashup maker reads the BPM and key from the audio itself, lines up the two tempos and blends the join on the beat in seconds. You keep the judgement calls — which songs to pair and which one should lead — and the tool does the arithmetic. The [how-to guide](/how-to-mashup-two-songs/) covers the judgement part.",
+      "id": "automatic-vs-manual",
+      "title": "Automatic tool vs manual DJ beatmatching"
+    },
+    {
+      "body": "Give the tool two songs and it walks you through the whole loop in three moves — add the files, let it blend, export the MP3 — all on your own device.",
+      "id": "hand-over-three-steps",
       "steps": [
         {
-          "title": "Add your two songs",
-          "body": "Pick the audio files from your device and drop one into each deck. Nothing is uploaded, so work starts immediately even on long tracks."
+          "body": "Pick the audio files from your device and drop one into each deck. Nothing is uploaded, so work starts immediately even on long tracks.",
+          "title": "Add your two songs"
         },
         {
-          "title": "Let the tool blend them",
-          "body": "Each song's BPM and key are detected from the sound itself, the two tempos are lined up, and the crossfade joins the tracks on the beat. Listen to the preview before you commit."
+          "body": "The BPM and key are detected from the sound itself, the tempos are lined up and the crossfade joins the tracks on the beat. Listen to the preview before you commit.",
+          "title": "Let the tool blend them"
         },
         {
-          "title": "Export the MP3",
-          "body": "Download the finished mix and keep it, post it, or play it at the party you built it for."
+          "body": "Download the finished mix and keep it, post it, or play it at the party you built it for.",
+          "title": "Export the MP3"
+        }
+      ],
+      "title": "Hand your songs to the tool: the three steps, walked through"
+    },
+    {
+      "body": "Three moves, and the hardest one — the beat match — is done for you. The whole loop from load to export runs on your own device: no queue, no account, nothing uploaded.",
+      "id": "how-it-works",
+      "steps": [
+        {
+          "body": "Pick the audio files from your device and drop one into each deck. Nothing is uploaded, so work starts immediately even on long tracks.",
+          "title": "Add your two songs"
+        },
+        {
+          "body": "Each song's BPM and key are detected from the sound itself, the two tempos are lined up, and the crossfade joins the tracks on the beat. Listen to the preview before you commit.",
+          "title": "Let the tool blend them"
+        },
+        {
+          "body": "Download the finished mix and keep it, post it, or play it at the party you built it for.",
+          "title": "Export the MP3"
         }
       ],
       "table": {
@@ -91,17 +138,17 @@
             ]
           }
         ]
-      }
+      },
+      "title": "Three steps to blend two songs into one"
     },
     {
+      "body": "Mixing here costs nothing because your browser does the work: the standard web audio technology that [MDN documents](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) runs on your device, not on our servers. That is also the boundary — this mashup maker online does the mixing in your tab, and it does not store, upload or publish anything for you. A mashup built from commercial songs raises copyright questions of its own: read the [copyright and fair use guide](/mashup-copyright-fair-use/) and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/fair-index.html) before you publish one.",
       "id": "free-and-fair-use",
-      "title": "Free, no sign-up, no upload — and where the line sits",
-      "body": "Mixing here costs nothing because your browser does the work: the standard web audio technology that [MDN documents](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) runs on your device, not on our servers. That is also the boundary — this mashup maker online does the mixing in your tab, and it does not store, upload or publish anything for you. A mashup built from commercial songs raises copyright questions of its own: read the [copyright and fair use guide](/mashup-copyright-fair-use/) and the [U.S. Copyright Office's Fair Use Index](https://www.copyright.gov/fair-use/fair-index.html) before you publish one."
+      "title": "Free, no sign-up, no upload — and where the line sits"
     },
     {
-      "id": "start-mixing",
-      "title": "Export your MP3, then learn how to pick songs",
       "body": "The download gives you a standard MP3 file that plays anywhere music does. When you want your next mix to fit better, the [how to mashup two songs](/how-to-mashup-two-songs/) guide walks through picking the pair — tempo gaps, keys and which song should lead — so the tool starts from two songs that already get along.",
+      "id": "start-mixing",
       "table": {
         "caption": "What the MP3 export hands you",
         "columns": [
@@ -128,7 +175,8 @@
             ]
           }
         ]
-      }
+      },
+      "title": "Export your MP3, then learn how to pick songs"
     }
   ],
   "faq": [
