@@ -48,7 +48,7 @@
       "id": "ai-mashup-maker-work",
       "items": [
         {
-          "body": "Each song's tempo is read straight from the audio, so two tracks at different speeds still line up beat for beat.",
+          "body": "The reading takes seconds and needs no tapping-out by ear — the tempo number appears beside each deck as soon as the file is loaded.",
           "title": "Reads BPM automatically"
         },
         {
@@ -96,7 +96,7 @@
       "id": "how-it-works",
       "steps": [
         {
-          "body": "Pick the audio files from your device and drop one into each deck. Nothing is uploaded, so work starts immediately even on long tracks.",
+          "body": "Open the decks and load one song into each — a file picker or a drag both work, and the files stay on your machine while they play.",
           "title": "Add your two songs"
         },
         {
