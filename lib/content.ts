@@ -73,6 +73,7 @@ export type PageContent = {
   description?: string;
   eyebrow?: string;
   h1: string;
+  hint?: string;
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];

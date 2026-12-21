@@ -2,6 +2,7 @@
  "title": "How to Mashup Two Songs: Step-by-Step Guide | Mashup Maker",
  "description": "Learn how to mashup two songs: pick tracks that fit, match tempo and key, build a clean crossfade and export an MP3. Then run your own mix in the free browser tool.",
  "h1": "How to Mashup Two Songs",
+ "hint": "The mashup tool is embedded on this page: load the CC example pair below — or your own two songs — read each track's BPM and key, and beat-match them right here.",
  "heroText": "This guide walks the whole job step by step, and every step runs in the [free browser tool](/) — no account, no upload.",
  "ctas": [
   {
@@ -293,6 +294,82 @@
      "body": "Playing a mashup at home, in the car, or at a private party raises none of the publishing questions. Mix freely."
     }
    ]
+  },
+  {
+   "id": "example-pair",
+   "title": "Example: two CC songs, one mashup",
+   "body": "Every number in the rest of this guide comes from one real pair, so you can check each claim yourself: [\"Miss You\"](https://commons.wikimedia.org/wiki/File:PIKASONIC_-_Miss_You.ogg) and [\"New Start!\"](https://commons.wikimedia.org/wiki/File:PIKASONIC_-_New_Start!.ogg) by PIKASONIC, released under CC BY 3.0 on Wikimedia Commons and shipped as the tool's one-click example pair. They are the kind of songs that go well together for a first mashup — a steady beat to carry the mix, a clear melody to lay over it, and a licence that lets you publish what you make."
+  },
+  {
+   "id": "tool-reads-pair",
+   "title": "How the tool reads these two songs' BPM and key",
+   "body": "The mashup tool embedded on this page analysed both tracks the way it analyses your own files — no settings, no uploading. Load the example pair, or your own two songs, and the readouts appear on each deck:",
+   "table": {
+    "caption": "What the tool reports for the example pair",
+    "columns": [
+     "Track",
+     "BPM",
+     "Key",
+     "Wheel",
+     "Length"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "\"Miss You\" — PIKASONIC",
+       "73",
+       "D minor",
+       "7A",
+       "3:55"
+      ]
+     },
+     {
+      "cells": [
+       "\"New Start!\" — PIKASONIC",
+       "148",
+       "E major",
+       "12B",
+       "4:12"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wheel-landing",
+   "title": "Where the gap and the keys land on the wheel",
+   "body": "On the raw numbers, this pair looks impossible: 148 BPM against 73 is a gap far beyond the 15% limit in the tempo table above, and 7A against 12B is five steps apart on the Camelot wheel — outside the close range in the key table too. The gap dissolves on the halved grid: 148 ÷ 2 = 74, and 74 sits within about 1.4% of 73, comfortably inside the 10% stretch range, so the tool can beat-match the two songs without audible dragging. The key distance does not dissolve — it is managed, not fixed, and that is the \"shared job\" check from picking songs for a mashup: one song carries the beat while the other contributes its melodic and vocal sections over instrumental passages, so the clashing chords never sound at the same time."
+  },
+  {
+   "id": "five-steps-real",
+   "title": "Five steps, walked through with real numbers",
+   "steps": [
+    {
+     "title": "Load the pair",
+     "body": "Tap the two example buttons in the tool above (\"Miss You\", \"New Start!\"). Within seconds the decks show 73 BPM, D minor (7A), 3:55 on one and 148 BPM, E major (12B), 4:12 on the other."
+    },
+    {
+     "title": "Read the tempo gap",
+     "body": "148 against 73 reads as far too wide until you halve it: 148 ÷ 2 = 74, and 74 is about 1.4% from 73 — well inside the 10% range, so the pair stretches naturally."
+    },
+    {
+     "title": "Place the pair on the wheel",
+     "body": "7A and 12B sit five steps apart, so plan a role split rather than a chord blend: \"Miss You\" (73 BPM, 7A) carries the beat, \"New Start!\" (148 BPM, 12B) plays its melodic sections over the instrumental passages."
+    },
+    {
+     "title": "Beat-match two songs",
+     "body": "The tool aligns the two grids at the shared tempo for you; your job is to listen to the preview and confirm the kick of one song lands on the kick of the other."
+    },
+    {
+     "title": "Build the join and export",
+     "body": "Put the crossfade on a steady beat, listen twice, and export the MP3 — made entirely on your device, with nothing uploaded."
+    }
+   ]
+  },
+  {
+   "id": "load-the-pair",
+   "title": "Load this example pair and try it yourself",
+   "body": "Scroll to the tool at the top of this page, tap the two example buttons, and watch the readouts appear: 73 BPM / D minor (7A) and 148 BPM / E major (12B). Every number in this guide is one you can re-derive there in under a minute — then clear the decks, load your own two songs, and run the same five steps. \"Miss You\" and \"New Start!\" by PIKASONIC are licensed CC BY 3.0."
   },
   {
    "id": "faq",

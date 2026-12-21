@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig, type Route } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { richText } from "@/lib/rich-text";
+import MashupTool from "./MashupTool";
 import GuideTable from "./GuideTable";
 import Link from "next/link";
 
@@ -25,6 +26,7 @@ export default async function MashupGuidePage({
       <main id="main">
         <div className="container mm-doc">
           <h1>{c.h1}</h1>
+          {c.hint ? <p className="mm-doc-hint">{c.hint}</p> : null}
           <p className="mm-doc-lede">{richText(c.heroText)}</p>
           {route.lastModified && (
             <p className="mm-last-updated">
@@ -39,6 +41,13 @@ export default async function MashupGuidePage({
               </Link>
             </p>
           )}
+        </div>
+        <section className="mm-toolband" id="tool" aria-label="Mashup tool">
+          <div className="container">
+            <MashupTool strings={t} />
+          </div>
+        </section>
+        <div className="container mm-doc">
           {(() => {
             let renderedFaq = false;
             return (c.sections ?? []).map((section) => {
