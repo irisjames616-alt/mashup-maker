@@ -990,6 +990,12 @@ ol.mm-steps li::before {
   font-size: 17px;
   max-width: 62ch;
 }
+.mm-doc .mm-doc-hint {
+  margin: 0 0 8px max(0px, calc((100% - 720px) / 2));
+  color: var(--text-quiet);
+  font-size: 15px;
+  max-width: 62ch;
+}
 /* Guide/doc pages: centre the reading column in the container when a section
    has nothing composed beside it, so no screen leaves a wide empty edge. */
 .mm-doc > * { max-width: 720px; margin-inline: auto; }
