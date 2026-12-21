@@ -100,8 +100,8 @@
           "title": "Add your two songs"
         },
         {
-          "body": "Each song's BPM and key are detected from the sound itself, the two tempos are lined up, and the crossfade joins the tracks on the beat. Listen to the preview before you commit.",
-          "title": "Let the tool blend them"
+          "body": "Detection runs on each file as it loads: tempo and key appear beside the deck, the second track is nudged to match the first, and the crossfade carries one song into the other on the beat. Hear it in the preview before you export.",
+          "title": "Watch the tracks line up"
         },
         {
           "body": "Download the finished mix and keep it, post it, or play it at the party you built it for.",
@@ -125,7 +125,7 @@
           },
           {
             "cells": [
-              "2. Let the tool blend them",
+              "2. Watch the tracks line up",
               "Detects each track's BPM and key, lines up the tempos and crossfades on the beat",
               "Tempo and key numbers beside each deck, plus a preview you can listen to"
             ]
