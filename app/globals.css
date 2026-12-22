@@ -729,6 +729,7 @@ ol.mm-steps li::before {
   max-width: var(--mm-content);
   margin: 0 auto;
   padding: 8px 0 64px;
+  text-align: left;
 }
 .mm-closing-line {
   max-width: 720px;
