@@ -313,7 +313,8 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
         <Deck slot="b" />
       </div>
 
-      <div className="mm-examples">
+      <details className="mm-examples mm-more">
+        <summary className="mm-more-summary">{t.moreOptions}</summary>
         <button
           type="button"
           className="mm-quiet-link"
@@ -336,7 +337,7 @@ export default function MashupTool({ strings: t }: { strings: UiStrings }) {
             {t.exampleCreditSource}
           </a>
         </p>
-      </div>
+      </details>
 
       <div className="mm-action">
         <button

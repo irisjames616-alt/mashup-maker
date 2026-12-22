@@ -47,6 +47,7 @@ const primary = {
   exampleB: "Load an example song for Track B",
   exampleCredit: "“Miss You” & “New Start!” by PIKASONIC, CC BY 3.0 —",
   exampleCreditSource: "Wikimedia Commons",
+  moreOptions: "More options",
 
   // Primary action
   primaryNotReady: "Add both songs",
