@@ -25,7 +25,7 @@ export default async function MashupGuidePage({
       <main id="main">
         <div className="container mm-doc">
           <h1>{c.h1}</h1>
-          {c.hint ? <p className="mm-doc-hint">{c.hint}</p> : null}
+          {c.hint ? <p className="mm-doc-hint">{richText(c.hint)}</p> : null}
           <p className="mm-doc-lede">{richText(c.heroText)}</p>
           {route.lastModified && (
             <p className="mm-last-updated">

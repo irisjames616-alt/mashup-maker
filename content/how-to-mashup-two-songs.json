@@ -303,7 +303,7 @@
   {
    "id": "tool-reads-pair",
    "title": "How the tool reads these two songs' BPM and key",
-   "body": "The mashup tool embedded on this page analysed both tracks the way it analyses your own files — no settings, no uploading. Load the example pair, or your own two songs, and the readouts appear on each deck:",
+   "body": "The mashup tool on the homepage analysed both tracks the way it analyses your own files — no settings, no uploading. Open the mixer there, load this example pair or your own two songs, and the readouts appear on each deck:",
    "table": {
     "caption": "What the tool reports for the example pair",
     "columns": [
