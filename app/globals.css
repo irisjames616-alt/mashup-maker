@@ -460,6 +460,24 @@ ol.mm-steps li::before {
   font-variant-numeric: tabular-nums;
 }
 
+/* Examples fold behind one quiet toggle so the first screen keeps the
+   main path only (inputs + start). */
+.mm-more { margin-top: 16px; }
+.mm-more-summary {
+  cursor: pointer;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 2px;
+}
+.mm-more-summary::marker { content: ""; }
+.mm-more-summary::-webkit-details-marker { display: none; }
+.mm-more-summary::before { content: "+ "; color: var(--accent); font-weight: 700; }
+.mm-more[open] .mm-more-summary::before { content: "– "; }
+.mm-more > .mm-example-credit { margin-top: 10px; }
+
 /* Primary action */
 .mm-action {
   margin-top: 20px;
@@ -677,7 +695,7 @@ ol.mm-steps li::before {
 .mm-doc-table td:first-child { color: var(--text); }
 .mm-doc-table tbody tr:nth-child(even) { background: var(--surface-alt); }
 @media (max-width: 640px) {
-  .mm-doc-table th:first-child, .mm-doc-table td:first-child { min-width: 10rem; }
+  .mm-doc-table th:first-child, .mm-doc-table td:first-child { min-width: 13rem; }
   .mm-table th:first-child, .mm-table td:first-child { min-width: 10rem; }
 }
 
@@ -710,7 +728,7 @@ ol.mm-steps li::before {
 .mm-closing {
   max-width: var(--mm-content);
   margin: 0 auto;
-  padding: 8px 24px 64px;
+  padding: 8px 0 64px;
 }
 .mm-closing-line {
   max-width: 720px;

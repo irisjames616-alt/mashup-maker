@@ -3,7 +3,6 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig, type Route } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { richText } from "@/lib/rich-text";
-import MashupTool from "./MashupTool";
 import GuideTable from "./GuideTable";
 import Link from "next/link";
 
@@ -42,11 +41,6 @@ export default async function MashupGuidePage({
             </p>
           )}
         </div>
-        <section className="mm-toolband" id="tool" aria-label="Mashup tool">
-          <div className="container">
-            <MashupTool strings={t} />
-          </div>
-        </section>
         <div className="container mm-doc">
           {(() => {
             let renderedFaq = false;
