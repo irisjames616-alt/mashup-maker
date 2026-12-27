@@ -97,6 +97,7 @@ export default async function MashupGuidePage({
                   ))}
                 </dl>
               )}
+              {section.closing && <p className="mm-doc-closing">{richText(section.closing)}</p>}
             </section>
             );
             });

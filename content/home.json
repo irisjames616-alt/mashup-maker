@@ -18,7 +18,7 @@
   "sections": [
     {
       "body": "Two audio files go in; one mashup comes out. Tempo sync, key matching, the crossfade and the MP3 export all happen in this tab, on your device.",
-      "id": "tool",
+      "id": "what-the-tool-does",
       "items": [
         {
           "body": "Each track's BPM is read straight from the audio, so two songs at different speeds line up beat for beat.",

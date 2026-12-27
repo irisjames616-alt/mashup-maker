@@ -299,6 +299,46 @@
           }
         ]
       }
+    },
+    {
+      "id": "getting-permission",
+      "title": "Getting permission for a mashup",
+      "body": "Permission for a mashup is not one phone call. Two rights live in every commercial song: the sound recording (the master), owned by the record label or whoever holds the master, and the composition (the songwriting), owned or administered by the music publisher. A legal mashup needs the blessing of both rights for both songs — up to four rights holders — and each one is found and asked separately.",
+      "table": {
+        "caption": "Who holds which right, and how to find them",
+        "columns": [
+          "Right",
+          "Who to contact",
+          "How to find them"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sound recording (master)",
+              "The record label or master owner of the original track",
+              "The label name is usually in the YouTube description's music credits, on Spotify's song credits (tap the three-dot menu), or on the back cover of the release. Contact the label's licensing or sync department through its website."
+            ]
+          },
+          {
+            "cells": [
+              "Composition (publishing)",
+              "The music publisher of the songwriters",
+              "Songwriter and publisher names appear in Spotify's credits and YouTube's music credits. Look the song up in the ASCAP repertory search (ascap.com/repertory) or BMI's repertoire search (bmi.com/repertoire) — both are free and public — and the entry names the publisher; the publisher's site or the PRO listing gives the contact."
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "What to ask for",
+          "body": "Ask each rights holder for a sync-style license that covers use of their material in your mashup — a synchronization license for the master, and the matching publishing license for the composition. Be ready with the song titles, the artists, a description of your mix and where you will publish it. Labels and publishers evaluate these requests case by case, and many simply say no to mashups of their artists; independents and small labels say yes far more often than the majors."
+        },
+        {
+          "title": "What happens when a platform takes a mashup down",
+          "body": "Two different things get called a takedown. A Content ID claim is automated: the system matches your upload against a reference database and the claimant can take the ad revenue, block regions or mute the claimed part — the video usually stays up and no strike is issued. A copyright strike is a DMCA takedown filed by a rights holder: the video comes down and the strike sits on your channel. Your options are to accept the claim, take the video down yourself, or dispute — and dispute only if you actually hold the licenses, because a failed dispute over claimed material can escalate to a strike. Three strikes in 90 days can end a YouTube channel and everything else on it."
+        }
+      ],
+      "closing": "If licensing both songs is out of reach — and for a hobby producer it usually is — the low-risk practice path remains royalty-free sources: [how to mashup two songs](/how-to-mashup-two-songs/) walks through it step by step."
     }
   ],
   "schema": {
