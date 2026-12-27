@@ -156,7 +156,21 @@
   {
    "id": "tool-reads",
    "title": "Let the tool read both tracks for you",
-   "body": "You do not have to do this arithmetic by hand. Drop two tracks into [the mashup maker on the homepage](/) and the tool reads both BPM and key automatically, shows the numbers for each song, and does the tempo-matched blend for you — one track is aligned onto the other's grid while the keys are checked side by side. What used to take a DJ's ear and a beatgrid editor takes a few seconds of listening on your own device, with nothing uploaded anywhere. Use the tool's readout as the fast version of checks one and two above, then spend your judgement where it actually pays off: on energy, era and arrangement."
+   "body": "You do not have to do this arithmetic by hand. Drop two tracks into [the mashup maker on the homepage](/) and the tool does the reading for you:",
+   "items": [
+    {
+     "title": "Reads both BPM and key automatically",
+     "body": "The numbers show for each song, and the tool does the tempo-matched blend for you — one track is aligned onto the other's grid while the keys are checked side by side."
+    },
+    {
+     "title": "A few seconds on your own device",
+     "body": "What used to take a DJ's ear and a beatgrid editor takes a few seconds of listening, with nothing uploaded anywhere."
+    },
+    {
+     "title": "The fast version of checks one and two",
+     "body": "Use the tool's readout for tempo and key, then spend your judgement where it actually pays off: on energy, era and arrangement."
+    }
+   ]
   },
   {
    "id": "swap-carries",
