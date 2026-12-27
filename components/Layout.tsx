@@ -37,8 +37,9 @@
 
 import "../app/frame.css";
 import { Children, Fragment, isValidElement } from "react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
+import { ShipsiteHeaderMenu } from "./ShipsiteHeaderMenu";
 import { ShipsitePlanAction } from "./ShipsitePlanAction";
 import { SiteEvents } from "./SiteEvents";
 
@@ -57,7 +58,9 @@ export function Container({ children, className }: { children: ReactNode; classN
 }
 
 export type HeroToolProps = {
-  /** The page's H1: one compact line that reads as the tool's title (it is all that sits above the tool). */
+  /** Optional ToolResults below the full-size tool, never an extra hero above it. */
+  examples?: ReactNode;
+  /** Inline content for the page's H1. The kit renders the heading element. */
   title: ReactNode;
   /** The tool (a ToolFrame), placed on the feature line right under the H1. */
   children: ReactNode;
@@ -73,17 +76,37 @@ const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 /** Link targets copy may carry: site-relative, http(s), mailto; anything else (javascript:, data:) stays plain text. */
 const SAFE_HREF = /^(?:[/#?]|https?:\/\/|mailto:)/i;
 
-/** Copy as the plan wrote it: its markdown links ([Write to us](/contact/)) are links; anything not a string passes through. */
+// A paired marker in prose, not an exponent, identifier or an unfinished price.
+// Match within one line, never inside a link target. React escapes the text.
+const EMPHASIS = /(?<![\w*~\\])(\*\*|~~)([^\s*~\n](?:[^*~\n]{0,238}[^\s*~\n])?)\1(?![\w*~])/g;
+function emphasis(text: string, offset: number): ReactNode {
+  if (!text.includes("**") && !text.includes("~~")) return text;
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(EMPHASIS)) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    const Tag = match[1] === "**" ? "strong" : "del";
+    parts.push(<Tag key={offset + match.index}>{match[2]}</Tag>);
+    last = match.index + match[0].length;
+  }
+  if (!last) return text;
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+/** Plain text, paired emphasis and safe markdown links. Site markup passes through. */
 export function inline(node: ReactNode): ReactNode {
-  if (typeof node !== "string" || !node.includes("](")) return node;
+  if (typeof node !== "string") return node;
+  if (!node.includes("](")) return emphasis(node, 0);
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of node.matchAll(MARKDOWN_LINK)) {
-    if (match.index > last) parts.push(node.slice(last, match.index));
-    parts.push(SAFE_HREF.test(match[2]) ? <a key={match.index} href={match[2]}>{match[1]}</a> : match[1]);
+    if (match.index > last) parts.push(emphasis(node.slice(last, match.index), last));
+    const label = emphasis(match[1], match.index);
+    parts.push(SAFE_HREF.test(match[2]) ? <a key={match.index} href={match[2]}>{label}</a> : label);
     last = match.index + match[0].length;
   }
-  if (last < node.length) parts.push(node.slice(last));
+  if (last < node.length) parts.push(emphasis(node.slice(last), last));
   return parts;
 }
 
@@ -92,16 +115,33 @@ const paragraph = (node: ReactNode) => (typeof node === "string" || typeof node 
   ? <>{String(node).split(/\n{2,}/).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
   : node);
 
+// A nested heading closes its parent in the HTML parser, leaving an empty
+// labelled heading and breaking hydration. Keep the kit's level and anchor.
+// Older sites may supply a heading with inline formatting or its own link target.
+function headingContent(node: ReactNode, sectionId?: string): ReactNode {
+  if (Array.isArray(node)) return Children.map(node, child => headingContent(child, sectionId));
+  if (!isValidElement<HTMLAttributes<HTMLSpanElement>>(node)) return node;
+  if (node.type === Fragment) return headingContent(node.props.children, sectionId);
+  if (typeof node.type !== "string" || !/^h[1-6]$/.test(node.type)) return node;
+  const { id, children, ...attributes } = node.props;
+  const anchor = sectionId && (id === sectionId || id === sectionId + "-title") ? undefined : id;
+  const content = headingContent(children, sectionId);
+  return anchor || Object.keys(attributes).length
+    ? <span id={anchor} {...attributes}>{content}</span>
+    : content;
+}
+
 /** The first screen, first under the header: the H1 and the tool, nothing else above it; the short answer under the tool. */
-export function HeroTool({ title, intro, lead, children, id, className }: HeroToolProps) {
+export function HeroTool({ title, intro, lead, children, id, className, examples }: HeroToolProps) {
   const titleId = id ? `${id}-title` : undefined;
   const below = [lead, intro].filter((node) => node !== undefined && node !== null && node !== false && node !== "");
   return (
     <section id={id} aria-labelledby={titleId} className={join("ss-hero ss-lines", className)}>
       <div className="ss-hero-head">
-        <h1 id={titleId}>{title}</h1>
+        <h1 id={titleId}>{headingContent(title, id)}</h1>
       </div>
       <div className="ss-hero-tool">{children}</div>
+      {examples ? <div className="ss-tool-examples">{examples}</div> : null}
       {below.length ? <div className="ss-hero-intro">{below.map((node, index) => <Fragment key={index}>{paragraph(node)}</Fragment>)}</div> : null}
     </section>
   );
@@ -250,7 +290,7 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
       <div className="ss-container">
         {title || lead ? (
           <div className="ss-head">
-            {title ? <Heading id={titleId}>{title}</Heading> : null}
+            {title ? <Heading id={titleId}>{headingContent(title, id)}</Heading> : null}
             {lead ? <p className="ss-lead lead">{inline(lead)}</p> : null}
           </div>
         ) : null}
@@ -274,13 +314,28 @@ export function pointColumns(count: number): number {
   return count === 2 || count === 4 ? 2 : 3;
 }
 
-/** A list whose markers sit on their item's first line, in two or three columns by its own width. */
+// At three columns a description has room for roughly 35 Latin characters
+// per line. Avoid a column of seven or more lines beside one half its depth.
+// Count the visible label of an inline link, never its URL.
+function pointTrio(items: readonly Point[]) {
+  if (items.length !== 3) return undefined;
+  const lengths = items.map(({ title, text }) => {
+    if (!textOf(title).trim()) return 0;
+    return textOf(inline(text)).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
+  });
+  const shortest = Math.min(...lengths);
+  const longest = Math.max(...lengths);
+  if (!shortest) return undefined;
+  return longest >= 240 && longest >= shortest * 1.5 ? "rows" : "columns";
+}
+
+/** A list whose markers sit on their item's first line. */
 export function Points({ items, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
   if (!items.length) return null;
   const List = ordered ? "ol" : "ul";
   return (
     <div className="ss-set">
-      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))}>
+      <List className={join("ss-points", className)} data-columns={String(pointColumns(items.length))} data-trio={pointTrio(items)}>
         {items.map((item, index) => (
           <li key={item.key ?? index}>
             <div className="ss-point">
@@ -372,7 +427,7 @@ export function PlanCard({ name, price, period, terms, features, action, feature
 }) {
   return (
     <article className={join("ss-plan", className)} data-featured={featured ? "" : undefined} data-billing={billing}>
-      <h3 className="ss-plan-name">{name}</h3>
+      <h3 className="ss-plan-name">{headingContent(name)}</h3>
       <p className="ss-plan-price"><span className="ss-plan-amount">{price}</span>{period ? <span className="ss-plan-period">{period}</span> : null}</p>
       {terms ? <p className="ss-plan-terms">{inline(terms)}</p> : null}
       {features?.length ? <ul className="ss-plan-features">{features.map((feature, index) => <li key={index}>{inline(feature)}</li>)}</ul> : null}
@@ -384,9 +439,12 @@ export function PlanCard({ name, price, period, terms, features, action, feature
 
 /** The site's name with its mark on one line, linking home: Header's `brand`. */
 export function Brand({ name, logo, href = "/", className }: { name: ReactNode; logo?: ReactNode; href?: string; className?: string }) {
+  // siteConfig.brandLogo is the builder's public path. Other strings may be initials.
+  // ReactNode includes iterables, so the path has to be a string before it is an img src.
+  const mark = typeof logo === "string" && logo === "/brand/logo.svg" ? <img src={logo} alt="" width={32} height={32} /> : logo;
   return (
     <a className={join("ss-brand", className)} href={href}>
-      {logo ? <span className="ss-brand-mark" aria-hidden="true">{logo}</span> : null}
+      {mark ? <span className="ss-brand-mark" aria-hidden="true">{mark}</span> : null}
       <span className="ss-brand-name">{name}</span>
     </a>
   );
@@ -445,22 +503,22 @@ export function Header({ brand, links, group, actions, menuLabel = "Menu", class
           <nav className="ss-header-nav">
             {row}
             {group && more.length ? (
-              <details className="ss-header-group">
+              <ShipsiteHeaderMenu className="ss-header-group">
                 <summary>{group.label}</summary>
                 <div className="ss-header-drop">{more}</div>
-              </details>
+              </ShipsiteHeaderMenu>
             ) : null}
           </nav>
         ) : null}
         <div className="ss-header-actions">
           {actions}
           {all.length || more.length ? (
-            <details className="ss-header-menu">
+            <ShipsiteHeaderMenu className="ss-header-menu">
               <summary aria-label={menuLabel}>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
               </summary>
               <nav className="ss-header-drawer" aria-label={menuLabel}>{all}{Children.toArray(group?.links)}</nav>
-            </details>
+            </ShipsiteHeaderMenu>
           ) : null}
         </div>
       </div>
