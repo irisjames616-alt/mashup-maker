@@ -338,7 +338,7 @@
   {
    "id": "wheel-landing",
    "title": "Where the gap and the keys land on the wheel",
-   "body": "On the raw numbers, this pair looks impossible: 148 BPM against 73 is a gap far beyond the 15% limit in the tempo table above, and 7A against 12B is five steps apart on the Camelot wheel — outside the close range in the key table too. The gap dissolves on the halved grid: 148 ÷ 2 = 74, and 74 sits within about 1.4% of 73, comfortably inside the 10% stretch range, so the tool can beat-match the two songs without audible dragging. The key distance does not dissolve — it is managed, not fixed, and that is the \"shared job\" check from picking songs for a mashup: one song carries the beat while the other contributes its melodic and vocal sections over instrumental passages, so the clashing chords never sound at the same time."
+   "body": "On the raw numbers, this pair looks impossible: 148 BPM against 73 is a gap far beyond the 15% limit in the tempo table above, and 7A against 12B is five steps apart on the Camelot wheel — outside the close range in the key table too.\n\nThe tempo gap dissolves on the halved grid: 148 ÷ 2 = 74, and 74 sits within about 1.4% of 73, comfortably inside the 10% stretch range, so the tool can beat-match the two songs without audible dragging.\n\nThe key distance does not dissolve — it is managed, not fixed. That is the \"shared job\" check from picking songs for a mashup: one song carries the beat while the other contributes its melodic and vocal sections over instrumental passages, so the clashing chords never sound at the same time."
   },
   {
    "id": "five-steps-real",

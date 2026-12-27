@@ -2,7 +2,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig, type Route } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
-import { richText } from "@/lib/rich-text";
+import { richText, richParagraphs } from "@/lib/rich-text";
 import GuideTable from "./GuideTable";
 import Link from "next/link";
 
@@ -50,7 +50,7 @@ export default async function MashupGuidePage({
               return (
                 <section key={section.id} id={section.id} className="mm-doc-section" aria-labelledby={`doc-${section.id}`}>
                   <h2 id={`doc-${section.id}`}>{section.title}</h2>
-                  {section.body && <p>{richText(section.body)}</p>}
+                  {section.body && richParagraphs(section.body)}
                   {c.faq.map((item) => (
                     <details key={item.question} className="mm-faq-item">
                       <summary>{item.question}</summary>
@@ -63,7 +63,7 @@ export default async function MashupGuidePage({
             return (
             <section key={section.id} id={section.id} className={`mm-doc-section${section.steps ? " mm-doc-section-wide" : ""}`} aria-labelledby={`doc-${section.id}`}>
               <h2 id={`doc-${section.id}`}>{section.title}</h2>
-              {section.body && <p>{richText(section.body)}</p>}
+              {section.body && richParagraphs(section.body)}
               {section.table && section.tableFirst && <GuideTable table={section.table} />}
               {section.steps && (
                 <ol className={`mm-doc-steps${section.stepsLayout === "compact" ? " mm-doc-steps-compact" : ""}`}>
