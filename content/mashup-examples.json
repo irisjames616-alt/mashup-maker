@@ -1,0 +1,152 @@
+{
+  "title": "Famous Mashup Examples and What Each One Teaches You – Mashup Maker",
+  "description": "Study well-known mashups: the tempo and key relationships behind each one, where the drop and the vocal-for-beat swap land, and how to rebuild each move in your browser.",
+  "h1": "Famous Mashup Examples (and What Each One Teaches You)",
+  "heroText": "Every famous mashup works the same way: one song's vocal carried by another song's beat, so the pairing sounds inevitable once you hear it. Below, four of the most cited mashups are broken down — the tempo and key relationship, the structural choices, and the transferable rule each one hands you — with a rebuild step for the browser tool. Copy the move, not the song.",
+  "ctas": [
+    {
+      "label": "Try the move in the tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the step-by-step guide",
+      "href": "/how-to-mashup-two-songs/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-read-these",
+      "title": "How to read these breakdowns",
+      "body": "Each example below follows the same shape: the pairing, the tempo and key relationship, the structure choices, and one transferable rule. Where a tempo or key figure is verifiable it is stated plainly; where it is not, the relationship is described qualitatively rather than invented — because guessing a BPM number teaches you nothing. What you are studying is the decision, not the songs: the same moves work on any pair you upload to the [mashup maker](/)."
+    },
+    {
+      "id": "grey-album",
+      "title": "The Grey Album — Danger Mouse: vocals as the lead instrument",
+      "body": "The most famous mashup ever built takes Jay-Z's a cappella vocals from The Black Album and lays them over instrumentals Danger Mouse reconstructed from The Beatles' White Album. Jay-Z recorded his verses to be lifted onto any beat — the a cappella was released openly for that purpose — and Danger Mouse treated the Beatles tracks as pure backing: drums, bass and guitar beds with the original vocals stripped away.",
+      "items": [
+        {
+          "title": "Tempo and key relationship",
+          "body": "The pairing works on rhythm more than on harmony: rap vocals ride a beat rather than a chord progression, so the vocal's key matters less than its flow landing on the drums. Danger Mouse nudged the Beatles instrumentals toward the vocal tempos, and where a track did not sit tonally, the instrumental's role as a groove kept the blend from clashing."
+        },
+        {
+          "title": "Structure choices",
+          "body": "The vocal enters early — bars into the intro rather than after a long build — which buys immediacy: the novelty of the pairing is the hook, so it arrives first. The outro resolves by letting the vocal finish its final verse over a fading beat, ending like a song rather than a loop."
+        },
+        {
+          "title": "What this teaches you",
+          "body": "Pick a vocal that leads and treat the backing track as accompaniment. If your vocal track carries the melody and the story, the backing track's key can be secondary — but its groove must be steady, because the vocal hangs on the beat."
+        },
+        {
+          "title": "Rebuild it yourself",
+          "body": "Upload a rap-vocal track and an instrumental-style backing track to the [browser tool](/). Read the detected BPM on each track and align them; if a detection shows a low-confidence warning, spot-check the tempo by ear before trusting it. Put the vocal entrance a few bars into the backing intro, and set the export fade after the vocal's last phrase resolves."
+        }
+      ]
+    },
+    {
+      "id": "boulevard-of-broken-songs",
+      "title": "Boulevard of Broken Songs — Dean Gray: the late swap",
+      "body": "This mashup pairs the slow, quiet verses of Green Day's \"Boulevard of Broken Dreams\" with Oasis's \"Wonderwall\" (with a Travis reference and an Eminem vocal moment woven in). It is the canonical example of a late swap: one song owns the opening, and the second takes over mid-track.",
+      "items": [
+        {
+          "title": "Tempo and key relationship",
+          "body": "Both songs sit in the same slow, downbeat tempo family, so the two backing grooves could be aligned with a small tempo adjustment rather than a hard speed change — the kind of small stretch that stays inaudible. Tonal compatibility comes from the mood match: both tracks share a similar minor-key melancholy, which is why the vocal of one can hand off to the guitar figure of the other without a jolt."
+        },
+        {
+          "title": "Structure choices",
+          "body": "The drop is the vocal entrance on the first instrumental, kept quiet and restrained. The vocal-for-beat swap lands where the beat resets — on a section boundary with a clean bar of space — so the listener hears a handoff, not a collision. The outro resolves by returning to the opening song's texture, closing the loop."
+        },
+        {
+          "title": "What this teaches you",
+          "body": "Put the swap where the beat resets. A section boundary — a bar of drums alone, a dropped-out verse — is a natural door between songs. Swapping mid-phrase forces you to hide the seam; swapping at a reset makes the seam part of the arrangement."
+        },
+        {
+          "title": "Rebuild it yourself",
+          "body": "Choose two slow tracks in a similar mood and upload them both. Check the detected BPM and key on each — same number on the circle-of-fifths code, or neighbours — and watch the confidence warning on any uncertain reading. Place the crossfade where the backing track has a bar of space, not in the middle of a vocal phrase, then export and listen for the handoff."
+        }
+      ]
+    },
+    {
+      "id": "every-car-you-chase",
+      "title": "Every Car You Chase — The Snowmen: one melody, two songs",
+      "body": "The Snowmen took Snow Patrol's \"Chasing Cars\" and laid it over The Police's \"Every Breath You Take\". It works because the two songs share a slow, spacious feel and The Police instrumental is harmonically patient — a simple repeating figure that leaves room for another melody on top.",
+      "items": [
+        {
+          "title": "Tempo and key relationship",
+          "body": "Both tracks move at a similar slow tempo, so alignment needed only a modest adjustment — the vocal never audibly drags. The key relationship is forgiving rather than exact: the backing track's repeated chord figure is simple enough that the vocal's melody sits over it like a second instrument, instead of competing with a dense chord progression."
+        },
+        {
+          "title": "Structure choices",
+          "body": "The drop comes early and gently — the vocal floats in over the backing's opening figure, buying an atmosphere-first entrance rather than a punchy one. The outro resolves by stripping back: the vocal fades and the backing's familiar bass line closes the track, so the last thing you hear is the most recognisable element."
+        },
+        {
+          "title": "What this teaches you",
+          "body": "Pick a backing track that leaves room. A sparse, repeating instrumental is the easiest thing in the world to put a vocal over — the backing holds the tempo and mood while the vocal supplies the melody. Dense backing tracks fight dense vocals; sparse ones welcome them."
+        },
+        {
+          "title": "Rebuild it yourself",
+          "body": "Find a backing-style track with a simple repeating figure and a vocal-style track in a similar tempo family. Upload both, compare the detected BPM and key, and if the key readings differ by one step on the circle-of-fifths code, that is a mixable neighbour — the [key matching page](/what-is-a-mashup/#key-pairings) explains why. Fade the vocal out before the backing so the outro ends on the recognisable element."
+        }
+      ]
+    },
+    {
+      "id": "blame-it-on-the-pop",
+      "title": "United State of Pop 2009 — DJ Earworm: tempo-match as the engine",
+      "body": "DJ Earworm's year-end megamixes fold a year's worth of pop hits into one track, and \"Blame It on the Pop\" is the most cited. Where the examples above pair two songs, this one layers many — which makes its core move, aggressive tempo matching, impossible to hide.",
+      "items": [
+        {
+          "title": "Tempo and key relationship",
+          "body": "A megamix cannot stretch every song to one tempo without wrecking some of them, so Earworm picks segments that already sit near the mix's target tempo and adjusts each by the small amount that stays clean. Vocals that did not fit tonally get re-pitched slightly, the same move a single vocal track gets when its key is close-but-not-exact — the [beat matching page](/what-is-a-mashup/#beat-matching) covers how far a tempo can bend before it drags."
+        },
+        {
+          "title": "Structure choices",
+          "body": "The drop is a chorus stack: the biggest hooks arrive together, so the mashup's peak is its opening statement. Swaps happen on downbeats — every transition lands where the beat resets — and the outro resolves by thinning the layers until one vocal and one beat close the song alone."
+        },
+        {
+          "title": "What this teaches you",
+          "body": "Tempo-match first, arrange second. Every seam in a multi-song mix hides behind a downbeat, and the best moment to show off is a chorus everyone recognises. If your swap feels rough, the problem is almost always placement, not the pair."
+        },
+        {
+          "title": "Rebuild it yourself",
+          "body": "Start with two tracks rather than ten: upload both to the tool, read the detected BPM and key on each, and let the alignment happen before you cut anything. If a reading carries the uncertain-confidence warning, listen to a few bars before committing. Then place the crossfade on a downbeat and export."
+        }
+      ]
+    },
+    {
+      "id": "what-the-tool-does",
+      "title": "What the tool mixes — and what it does not",
+      "body": "The examples above demonstrate technique. The tool on the homepage does not fetch songs from any platform: it mixes the audio files you upload yourself, in your browser, and exports the result. Where you source your files, and what you may publish once mixed, are separate questions — the [copyright and fair use page](/mashup-copyright-fair-use/) covers the publishing boundaries honestly and at length.",
+      "items": [
+        {
+          "title": "A worked pass, input to checked output",
+          "body": "Upload file one (your vocal-style track) and file two (your backing-style track). The tool reads each track's BPM and key automatically and prints them beside the waveform; an uncertain reading carries an explicit confidence warning rather than a confident wrong number. Align the tempos, place the crossfade where your example's swap would land, and export the finished audio — playable in any local player."
+        }
+      ]
+    },
+    {
+      "id": "pick-your-move",
+      "title": "Pick your move before you open the tool",
+      "body": "Four examples, three techniques. Match the move to the pair you already have:",
+      "items": [
+        {
+          "title": "Tempo-match",
+          "body": "Two tracks already close in BPM. The blend is mostly alignment and arrangement — the Earworm move. Fastest path to a clean result for beginners; the [step-by-step guide](/how-to-mashup-two-songs/) takes you through it."
+        },
+        {
+          "title": "Key-shift",
+          "body": "Right tempo, wrong key. One track is re-pitched a small amount — or you choose the mixable neighbour pairing instead. The [mashup tips page](/mashup-tips/) has the technique depth."
+        },
+        {
+          "title": "Late-swap",
+          "body": "One song owns the opening, the other takes over at a beat reset — the Dean Gray move. Needs the most arrangement judgement, and pays off with the most dynamic listen."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I listen to these mashups on this page?",
+      "answer": "No — this page breaks down how each mashup is built, it does not host or stream the tracks. The tool mixes audio files you upload yourself, so you can rebuild any of the moves above on your own songs in a few minutes."
+    }
+  ]
+}
