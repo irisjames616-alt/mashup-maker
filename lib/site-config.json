@@ -351,6 +351,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/mashup-examples/",
+      "contentKey": "mashup-examples",
+      "role": "article",
+      "title": "Famous Mashup Examples and What Each One Teaches You",
+      "description": "Study well-known mashups: the BPM and key relationships behind each one, how the drop, swap and outro are structured, and how to rebuild each move in your browser.",
+      "index": true,
+      "navLabel": "Mashup Examples",
+      "lastModified": "2026-12-29",
+      "canonical": "/mashup-examples/"
     }
   ],
   "nav": [
@@ -361,6 +372,10 @@
     {
       "label": "Tips",
       "href": "/mashup-tips/"
+    },
+    {
+      "label": "Mashup Examples",
+      "href": "/mashup-examples/"
     },
     {
       "label": "Pricing",
@@ -374,6 +389,10 @@
         {
           "label": "How to Mashup",
           "href": "/how-to-mashup-two-songs/"
+        },
+        {
+          "label": "Mashup Examples",
+          "href": "/mashup-examples/"
         },
         {
           "label": "Tips",
@@ -1384,6 +1403,10 @@
         {
           "label": "Mashup Tips",
           "href": "/mashup-tips/"
+        },
+        {
+          "label": "Mashup Examples",
+          "href": "/mashup-examples/"
         },
         {
           "label": "Copyright & Fair Use",
