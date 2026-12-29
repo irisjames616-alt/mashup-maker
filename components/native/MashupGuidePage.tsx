@@ -113,7 +113,7 @@ export default async function MashupGuidePage({
               ))}
             </section>
           )}
-          {primary && (
+          {primary && c.closingCta !== false && (
             <p className="mm-guide-cta-row">
               <span className="mm-guide-cta-note">{t.gotTwoSongs}</span>
               <Link className="mm-primary" href={primary.href}>

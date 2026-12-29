@@ -77,6 +77,8 @@ export type PageContent = {
   hint?: string;
   heroText: string;
   ctas: PageCta[];
+  /** When false, guide pages render the primary CTA only once, after the lede. */
+  closingCta?: boolean;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
