@@ -362,6 +362,17 @@
       "navLabel": "Mashup Examples",
       "lastModified": "2026-12-29",
       "canonical": "/mashup-examples/"
+    },
+    {
+      "path": "/where-to-find-acapellas-for-mashups/",
+      "contentKey": "where-to-find-acapellas-for-mashups",
+      "role": "tool_adjacent",
+      "title": "Where to Find Acapellas for Mashups: Free & Legal Sources",
+      "description": "Free and legal vocal sources for mashups — CC-licensed tracks, artist stems and remix competitions — plus how to check licenses and load an acapella into Mashup Maker.",
+      "index": true,
+      "navLabel": "Finding Acapellas",
+      "lastModified": "2026-12-30",
+      "canonical": "/where-to-find-acapellas-for-mashups/"
     }
   ],
   "nav": [
@@ -372,6 +383,10 @@
     {
       "label": "Tips",
       "href": "/mashup-tips/"
+    },
+    {
+      "label": "Finding Acapellas",
+      "href": "/where-to-find-acapellas-for-mashups/"
     },
     {
       "label": "Mashup Examples",
@@ -1407,6 +1422,10 @@
         {
           "label": "Mashup Examples",
           "href": "/mashup-examples/"
+        },
+        {
+          "label": "Finding Acapellas",
+          "href": "/where-to-find-acapellas-for-mashups/"
         },
         {
           "label": "Copyright & Fair Use",

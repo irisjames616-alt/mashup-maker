@@ -1,0 +1,114 @@
+{
+  "title": "Where to Find Acapellas for Mashups: Free & Legal Sources",
+  "description": "Free and legal vocal sources for mashups — CC-licensed tracks, artist stems and remix competitions — plus how to check licenses and load an acapella into Mashup Maker.",
+  "h1": "Where to Find Acapellas for Mashups: Free and Legal Vocal Sources",
+  "heroText": "The vocals for your next mashup are already out there — released free by artists, shared under Creative Commons licenses, or hiding inside full tracks you can separate yourself. This page lists where to find them, how to check you're allowed to use them, and how to load an acapella straight into Mashup Maker once you have one.",
+  "ctas": [
+    {
+      "label": "Make a mashup now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the step-by-step guide",
+      "href": "/how-to-mashup-two-songs/"
+    },
+    {
+      "label": "Learn blending techniques",
+      "href": "/mashup-tips/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sources",
+      "title": "Free and legal places to get vocals",
+      "body": "Three kinds of sources reliably give you vocals you can actually use in a mashup. All of them work the same way: you download an audio file yourself and upload it to whatever tool you use. Mashup Maker never pulls audio from streaming platforms — it only accepts files you upload — so every source below is something you save to your device first.",
+      "items": [
+        {
+          "title": "CC-licensed track libraries",
+          "body": "ccMixter, the Free Music Archive (FMA) and Freesound host music and sound clips released under Creative Commons licenses, many with isolated vocals or vocal-only parts attached. Search for 'acapella' or 'vocal stem', check the license tag on the track, and download the file. Because the license is stated upfront, these are the easiest sources to use cleanly."
+        },
+        {
+          "title": "Artist-released free stems",
+          "body": "Many artists and labels release official stems — the separated vocals, drums and instruments of a track — for free download, often to encourage remixes. Bandcamp pages, artist websites and label promotions are the usual places. An official stem is the highest-quality acapella you can get, because it was never mixed into the song in the first place."
+        },
+        {
+          "title": "Remix competitions",
+          "body": "Remix competitions run by artists and labels distribute the raw parts of a song — vocals included — to anyone who enters. Even if you don't submit, the downloaded stems remain yours to experiment with under the competition's stated terms. Read those terms before publishing anything outside the competition."
+        },
+        {
+          "title": "Your own music collection",
+          "body": "Full songs you already own can become acapellas too: vocal separation tools can lift the sung part out of a mixed track. That route is covered in its own section below, including what quality to expect."
+        }
+      ]
+    },
+    {
+      "id": "license-check",
+      "title": "How to check a vocal's license before you use it",
+      "body": "'Free to download' is not the same as 'free to use however you like'. Before you build a mashup on a downloaded vocal — and definitely before you publish it — check the license and write down what it says. This is the educational baseline; for the legal detail behind mashups and fair use, read the dedicated copyright page at [mashup copyright and fair use](/mashup-copyright-fair-use/).",
+      "items": [
+        {
+          "title": "Find the license, then record four things",
+          "body": "Wherever you downloaded the file, the license is usually stated on the track page or in a file that came with it. Note down: the license type (for Creative Commons, the exact combination like CC BY or CC BY-NC), where you got it, who created it, and what attribution it requires. A short text file next to the audio file is enough."
+        },
+        {
+          "title": "Read what each part of the license allows",
+          "body": "CC licenses are combinations: BY means you must credit the creator, NC means non-commercial use only, ND forbids altering the work, SA requires you to share your mashup under the same license. A mashup is an alteration, so ND-licensed material won't work for you; NC rules out anything you might monetise."
+        },
+        {
+          "title": "Give the credit the license asks for",
+          "body": "If the license requires attribution, put the creator's name, the track title and a link to the source in your video description, post caption or wherever you publish the mashup. Matching the required credit keeps you inside the license — and crediting well is also how the artists who give vocals away keep finding their way to new audiences."
+        }
+      ]
+    },
+    {
+      "id": "vocal-isolation",
+      "title": "No stem available? Separate the vocals yourself",
+      "body": "When a song has no official stem and no CC vocal twin, the third route is vocal isolation on a track you upload yourself. Mashup Maker's separation pulls the sung part out of a full mixed song, giving you an acapella plus an instrumental from the same file. Nothing is scraped or fetched — you supply the audio file, the tool works on it in your browser.",
+      "items": [
+        {
+          "title": "What the separation does",
+          "body": "Upload a full track and the tool splits it into its vocal layer and its instrumental layer. You can use both halves in the same mashup, or pair the new acapella with a different song's instrumental — which is exactly the search that brought you here."
+        },
+        {
+          "title": "What quality to expect",
+          "body": "Separated vocals are honest about their limits. Because the original song mixed the voice into the instruments, some residue stays: faint traces of drums or reverb behind the vocal, and occasional softness on breaths and high notes. It is plenty good for a mashup laid over another instrumental, but it will not sound like an official stem. For the cleanest possible vocal, prefer the artist-released stems in the sources above."
+        }
+      ]
+    },
+    {
+      "id": "load-and-build",
+      "title": "Load your acapella into Mashup Maker",
+      "body": "Once you have an acapella file and an instrumental file, the rest takes minutes. Open the [mashup maker on the homepage](/), upload both files, and the tool detects each track's BPM and musical key automatically — including confidence hints so you know how reliable each reading is — aligns them for you, and lets you export the finished blend as an MP3. No account, no install; everything runs in your browser.",
+      "items": [
+        {
+          "title": "Check the match before you commit",
+          "body": "After the automatic detection, glance at the BPM and key readings for both files. They are also your license-check trigger: a vocal you downloaded under a CC license may need the credit recorded in the license-check section above before you publish the export."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Build the mashup",
+      "body": "You now have the vocals and the tool. For the full walkthrough — picking compatible songs, handling tempo and key, arranging sections and exporting — read the guide on [how to mashup two songs](/how-to-mashup-two-songs/). Once you can build a basic blend, the blending techniques on [mashup tips](/mashup-tips/) show how to make it sound deliberate instead of layered. And when a new vocal catches your ear, bring it straight back to the [mashup maker](/) and make the next one."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use acapellas from songs I don't own the rights to?",
+      "answer": "Separating a vocal from a commercial track is technically possible with your own uploaded file, but the copyright status of the original song still governs what you can publish. Free and CC-licensed sources, artist stems and competition stems give you clear terms; anything else is a legal judgement covered on the [mashup copyright and fair use](/mashup-copyright-fair-use/) page."
+    },
+    {
+      "question": "Do I need an account to use Mashup Maker?",
+      "answer": "No. The tool runs entirely in your browser: upload your files, get automatic BPM and key detection, blend them, and export the MP3 — no sign-up at any step."
+    },
+    {
+      "question": "What files can I upload?",
+      "answer": "Standard audio files you have saved on your device — such as an MP3 or WAV of the track — work. The tool only accepts files you upload yourself; it does not fetch audio from streaming platforms."
+    },
+    {
+      "question": "Why does my separated vocal sound slightly cloudy?",
+      "answer": "Because it was lifted out of a full mix rather than recorded on its own. Some instrument residue and softened detail is normal, and it is usually hidden once the vocal sits on top of another instrumental. An official artist stem is the only way to get a perfectly clean acapella."
+    }
+  ]
+}
